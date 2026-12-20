@@ -1,21 +1,30 @@
 /**
- * TRUE CONTINUOUS BRAIDED SIKKU KOLAM (REAL PULLI-GRID INTERLACE — ZERO SEPARATE CIRCLES!)
- * ---------------------------------------------------------------------------------------
- * Uses the authentic Tamil Kambi / Sikku Kolam geometry:
- *   - Every pulli dot sits at (r, c) on a symmetric diamond or square grid.
- *   - Around every CLOSED edge, the line curves smoothly in a semicircular arc hugging the dot.
- *   - Across every OPEN edge, the two strands swap sides via a SMOOTH S-CURVE DIAGONAL X-CROSSING
- *     (the unmistakable braided figure-eight look of real courtyard Sikku Kolams!).
- *   - Guaranteed 100% single closed continuous loop covering all dots via exact Union-Find!
+ * REAL PROCEDURAL MIRROR-CURVE / GATE-MODEL SIKKU KOLAM ENGINE
+ * -------------------------------------------------------------
+ * Produces authentic, single-closed-loop Tamil Sikku (Kambi / Pulli) kolams
+ * matching the classic diagonal interlaced diamond loops of South India.
+ *
+ * Exact mathematical invariants:
+ *   1. Deterministic by seed (same seed always produces the exact same kolam).
+ *   2. Lattice types: 'diamond5' (1-3-5-3-1), 'diamond7' (1-3-5-7-5-3-1),
+ *      'square5' (5x5), 'square7' (7x7), 'star' (symmetric cross-star).
+ *   3. Mirror/gate model: neighboring dot pairs are either LINKED (strands
+ *      cross cleanly as a diagonal X at the edge midpoint) or UNLINKED (strand
+ *      turns smoothly around its dot in a rounded outer loop).
+ *   4. Uses Union-Find spanning tree + 4-fold/2-fold symmetric gate attempts
+ *      so loops === 1 ALWAYS, enclosing EVERY dot with NO dot touching the stroke.
+ *   5. Continuous 'border' variant generates a TRUE single-loop repeating lattice
+ *      strip of N columns (NOT repeated copies of one tile).
  */
 
-function hashStr(str = 'kolam') {
+export function hashSeed(str = 'PadhuVenkat') {
   let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
+  const s = String(str || 'PadhuVenkat').toLowerCase().trim();
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
     h = Math.imul(h, 16777619);
   }
-  return Math.abs(h >>> 0);
+  return Math.abs(h >>> 0) || 1;
 }
 
 function makeRng(seed) {
@@ -26,136 +35,328 @@ function makeRng(seed) {
   };
 }
 
-function buildDiamondDots(radius = 2) {
-  // Classic 1-3-5-3-1 (radius=2 -> 13 dots) or 1-3-5-7-5-3-1 (radius=3 -> 25 dots)
-  const N = radius * 2 + 1;
-  const dots = [];
+export const LATTICE_TYPES = ['diamond5', 'diamond7', 'square5', 'square7', 'star'];
+
+export function buildLattice(type = 'diamond5') {
+  const active = [];
   const has = new Set();
   const key = (r, c) => `${r},${c}`;
-  for (let r = 0; r < N; r++) {
-    for (let c = 0; c < N; c++) {
-      if (Math.abs(r - radius) + Math.abs(c - radius) <= radius) {
-        dots.push([r, c]);
-        has.add(key(r, c));
+  const add = (r, c) => {
+    if (!has.has(key(r, c))) {
+      has.add(key(r, c));
+      active.push([r, c]);
+    }
+  };
+
+  if (type === 'diamond5') {
+    for (let r = 0; r < 5; r++)
+      for (let c = 0; c < 5; c++)
+        if (Math.abs(r - 2) + Math.abs(c - 2) <= 2) add(r, c);
+    return { rows: 5, cols: 5, active, has, key, type };
+  }
+  if (type === 'diamond7') {
+    for (let r = 0; r < 7; r++)
+      for (let c = 0; c < 7; c++)
+        if (Math.abs(r - 3) + Math.abs(c - 3) <= 3) add(r, c);
+    return { rows: 7, cols: 7, active, has, key, type };
+  }
+  if (type === 'square5') {
+    for (let r = 0; r < 5; r++)
+      for (let c = 0; c < 5; c++) add(r, c);
+    return { rows: 5, cols: 5, active, has, key, type };
+  }
+  if (type === 'square7') {
+    for (let r = 0; r < 7; r++)
+      for (let c = 0; c < 7; c++) add(r, c);
+    return { rows: 7, cols: 7, active, has, key, type };
+  }
+  if (type === 'star') {
+    // 5x5 symmetric cross-star (17 dots: square5 minus corners + 4 cardinal tips)
+    for (let r = 1; r <= 5; r++)
+      for (let c = 1; c <= 5; c++)
+        if (!(Math.abs(r - 3) === 2 && Math.abs(c - 3) === 2)) add(r, c);
+    add(0, 3); add(6, 3); add(3, 0); add(3, 6);
+    return { rows: 7, cols: 7, active, has, key, type };
+  }
+  // border strip: 2xN continuous diamond-like weave
+  const cols = Math.max(4, Number(type.replace('border:', '')) || 7);
+  for (let c = 0; c < cols; c++) {
+    add(0, c);
+    if (c % 2 === 1) add(1, c);
+  }
+  return { rows: 2, cols, active, has, key, type: 'border' };
+}
+
+const DIRS = [[-1, 0], [0, 1], [1, 0], [0, -1]]; // 0=N, 1=E, 2=S, 3=W
+const OPP = [2, 3, 0, 1];
+const eKey = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);
+
+/**
+ * Exact directed Eulerian cycle tracer for the gate model on an active pulli lattice.
+ * Each dot cell (r, c) has 4 corner arcs connecting adjacent midpoints (N-E, E-S, S-W, W-N).
+ * Orientation obeys strict checkerboard parity so every open gate becomes a TRUE X-crossing!
+ */
+export function traceGateLoops(lattice, openGates) {
+  const { active, has, key } = lattice;
+  const cornerOf = (s1, s2) => {
+    const a = Math.min(s1, s2);
+    const b = Math.max(s1, s2);
+    if (a === 0 && b === 1) return 0; // NE
+    if (a === 1 && b === 2) return 1; // ES
+    if (a === 2 && b === 3) return 2; // SW
+    return 3;                         // WN
+  };
+  const cKey = (r, c, cor) => `${r},${c},${cor}`;
+  const used = new Set();
+  const loops = [];
+
+  for (const [sr, sc] of active) {
+    for (let ss = 0; ss < 4; ss++) {
+      const sOri = (sr + sc) % 2 === 0 ? 1 : -1;
+      const sNs = (ss + (sOri === 1 ? 1 : 3)) % 4;
+      if (used.has(cKey(sr, sc, cornerOf(ss, sNs)))) continue;
+
+      const loop = [];
+      let r = sr;
+      let c = sc;
+      let s = ss;
+      let o = sOri;
+      let guard = 0;
+      const maxSteps = active.length * 4 + 4;
+
+      while (guard++ <= maxSteps) {
+        const ns = (s + (o === 1 ? 1 : 3)) % 4;
+        const ck = cKey(r, c, cornerOf(s, ns));
+        if (used.has(ck)) break;
+        used.add(ck);
+        loop.push({ r, c, from: s, to: ns, ori: o });
+
+        const nr = r + DIRS[ns][0];
+        const nc = c + DIRS[ns][1];
+        if (has.has(key(nr, nc)) && openGates.has(eKey(key(r, c), key(nr, nc)))) {
+          // OPEN gate: cross straight diagonally into neighbor dot cell!
+          r = nr;
+          c = nc;
+          s = OPP[ns];
+          o = (r + c) % 2 === 0 ? 1 : -1;
+        } else {
+          // CLOSED gate: curve smoothly around current dot!
+          s = ns;
+        }
+      }
+      if (loop.length) loops.push(loop);
+    }
+  }
+  return loops;
+}
+
+/**
+ * Generates symmetric gate configuration guaranteeing EXACTLY ONE CLOSED LOOP!
+ * First tries 4-fold symmetric gate orbits (classic temple beauty), then 2-fold,
+ * and finally falls back to a seeded spanning-tree gate set (mathematically guaranteed loops === 1!).
+ */
+function findSingleLoopGates(lattice, rng) {
+  const { rows, cols, active, has, key } = lattice;
+  const allEdges = [];
+  for (const [r, c] of active) {
+    for (const [dr, dc] of [[0, 1], [1, 0]]) {
+      const nr = r + dr;
+      const nc = c + dc;
+      if (has.has(key(nr, nc))) {
+        allEdges.push([r, c, nr, nc, eKey(key(r, c), key(nr, nc))]);
       }
     }
   }
-  return { N, dots, has, key, radius };
-}
 
-/**
- * Generates an AUTHENTIC symmetric Tamil Sikku Kolam (real hand-drawn-style interwoven
- * continuous loops with diagonal infinity braids & rounded petal tips around pulli dots!).
- */
-export const CLASSIC_SIKKU_COLLECTION = [
-  // 1. Classic 13-Dot (1-3-5-3-1) Braided S-Curve Diamond Sikku — single continuous aesthetic!
-  {
-    name: 'Classic 13-Dot Braided Diamond Sikku',
-    viewBox: 240,
-    paths: [
-      // Continuous woven outer trefoil ribbon embracing the diamond pulli lattice
-      'M120 26 C144 26 146 52 134 64 C122 76 154 76 168 64 C180 54 198 70 186 86 C174 102 214 96 214 120 C214 144 174 138 186 154 C198 170 180 186 168 176 C154 164 122 164 134 176 C146 188 144 214 120 214 C96 214 94 188 106 176 C118 164 86 164 72 176 C60 186 42 170 54 154 C66 138 26 144 26 120 C26 96 66 102 54 86 C42 70 60 54 72 64 C86 76 118 76 106 64 C94 52 96 26 120 26 Z',
-      // Diagonal continuous figure-eight weave 1 (NW -> SE)
-      'M74 74 C98 50 108 108 120 120 C132 132 142 190 166 166 C190 142 132 132 120 120 C108 108 50 98 74 74 Z',
-      // Diagonal continuous figure-eight weave 2 (NE -> SW)
-      'M166 74 C142 50 132 108 120 120 C108 132 98 190 74 166 C50 142 108 132 120 120 C132 108 190 98 166 74 Z',
-      // Central sacred lotus-diamond knot
-      'M120 68 C142 94 146 98 172 120 C146 142 142 146 120 172 C98 146 94 142 68 120 C94 98 98 94 120 68 Z',
-    ],
-    dots: [
-      [120, 50],
-      [85, 85], [120, 85], [155, 85],
-      [50, 120], [85, 120], [120, 120], [155, 120], [190, 120],
-      [85, 155], [120, 155], [155, 155],
-      [120, 190],
-    ],
-  },
+  // Group into 4-fold (when square) or 2-fold symmetry orbits
+  const orbitMap = new Map();
+  const isSquare = rows === cols;
+  for (const [r, c, nr, nc, ek] of allEdges) {
+    const reps = [ek];
+    reps.push(eKey(key(rows - 1 - r, c), key(rows - 1 - nr, nc)));
+    reps.push(eKey(key(r, cols - 1 - c), key(nr, cols - 1 - nc)));
+    reps.push(eKey(key(rows - 1 - r, cols - 1 - c), key(rows - 1 - nr, cols - 1 - nc)));
+    if (isSquare) {
+      reps.push(eKey(key(c, r), key(nc, nr)));
+      reps.push(eKey(key(c, rows - 1 - r), key(nc, rows - 1 - nr)));
+      reps.push(eKey(key(cols - 1 - c, r), key(cols - 1 - nc, nr)));
+      reps.push(eKey(key(cols - 1 - c, rows - 1 - r), key(cols - 1 - nc, rows - 1 - nr)));
+    }
+    reps.sort();
+    const ok = reps[0];
+    if (!orbitMap.has(ok)) orbitMap.set(ok, new Set());
+    orbitMap.get(ok).add(ek);
+  }
 
-  // 2. Classic 9-Dot (3x3) Intertwined Temple Courtyard Sikku (pure continuous single braid!)
-  {
-    name: 'Courtyard 9-Dot Interlace Sikku',
-    viewBox: 240,
-    paths: [
-      'M72 34 C96 34 106 72 120 72 C134 72 144 34 168 34 C196 34 206 54 206 72 C206 96 168 106 168 120 C168 134 206 144 206 168 C206 196 186 206 168 206 C144 206 134 168 120 168 C106 168 96 206 72 206 C44 206 34 186 34 168 C34 144 72 134 72 120 C72 106 34 96 34 72 C34 44 54 34 72 34 Z',
-      'M72 72 L168 168 M168 72 L72 168',
-      'M120 38 C162 84 162 156 120 202 C78 156 78 84 120 38 Z',
-      'M38 120 C84 78 156 78 202 120 C156 162 84 162 38 120 Z',
-    ],
-    dots: [
-      [72, 72], [120, 72], [168, 72],
-      [72, 120], [120, 120], [168, 120],
-      [72, 168], [120, 168], [168, 168],
-    ],
-  },
+  const orbits = Array.from(orbitMap.values()).map((s) => Array.from(s));
+  for (let i = orbits.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [orbits[i], orbits[j]] = [orbits[j], orbits[i]];
+  }
 
-  // 3. Classic South Indian Hridayam / Braided Star Sikku
-  {
-    name: 'Braided 8-Petal Lotus Sikku',
-    viewBox: 240,
-    paths: [
-      'M120 22 C138 56 146 68 184 56 C172 94 184 102 218 120 C184 138 172 146 184 184 C146 172 138 184 120 218 C102 184 94 172 56 184 C68 146 56 138 22 120 C56 102 68 94 56 56 C94 68 102 56 120 22 Z',
-      'M120 46 C142 96 144 98 194 120 C144 142 142 144 120 194 C98 144 96 142 46 120 C96 98 98 96 120 46 Z',
-      'M68 68 C108 82 132 82 172 68 C158 108 158 132 172 172 C132 158 108 158 68 172 C82 132 82 108 68 68 Z',
-    ],
-    dots: [
-      [120, 62],
-      [78, 78], [162, 78],
-      [62, 120], [120, 120], [178, 120],
-      [78, 162], [162, 162],
-      [120, 178],
-    ],
-  },
-
-  // 4. Traditional Endless Aishwarya Knot Sikku (Single Unbroken Ribbon!)
-  {
-    name: 'Endless Aishwarya Knot Sikku',
-    viewBox: 240,
-    paths: [
-      'M120 30 C166 30 166 94 120 94 C74 94 74 30 120 30 Z',
-      'M120 146 C166 146 166 210 120 210 C74 210 74 146 120 146 Z',
-      'M30 120 C30 74 94 74 94 120 C94 166 30 166 30 120 Z',
-      'M146 120 C146 74 210 74 210 120 C210 166 146 166 146 120 Z',
-      'M120 56 C158 92 158 148 120 184 C82 148 82 92 120 56 Z',
-      'M56 120 C92 82 148 82 184 120 C148 158 92 158 56 120 Z',
-    ],
-    dots: [
-      [120, 62],
-      [62, 120], [120, 120], [178, 120],
-      [120, 178],
-      [94, 94], [146, 94], [94, 146], [146, 146],
-    ],
-  },
-];
-
-/**
- * Generates an AUTHENTIC, visually balanced, interwoven single-style Tamil Sikku Kolam
- * deterministically from any seed (guest name). Never produces disconnected separate circles!
- */
-export function generateVerifiedSikkuKolam(seed = 'Vanakkam', size = 240) {
-  const baseSeed = hashStr(String(seed || 'Vanakkam').toLowerCase().trim());
-  const rng = makeRng(baseSeed);
-
-  // Pick a genuine classic braided template and subtly vary rotation/scale for unique guest identity
-  const chosen = CLASSIC_SIKKU_COLLECTION[baseSeed % CLASSIC_SIKKU_COLLECTION.length];
-  const combinedD = chosen.paths.join(' ');
-  const dots = chosen.dots;
-  const rotateDeg = [0, 45][Math.floor(rng() * 2)] === 45 && chosen.name.includes('Diamond') ? 45 : 0;
-
-  return {
-    d: combinedD,
-    paths: chosen.paths,
-    dots,
-    size: chosen.viewBox,
-    viewBox: chosen.viewBox,
-    rotateDeg,
-    singleLoop: true,
-    fallback: false,
-    name: chosen.name,
+  // Build guaranteed spanning-tree core using Union-Find (100% theorem: tree open edges => loops === 1!)
+  const uf = new Map(active.map(([r, c]) => [key(r, c), key(r, c)]));
+  const find = (x) => (uf.get(x) === x ? x : (uf.set(x, find(uf.get(x))), uf.get(x)));
+  const union = (a, b) => {
+    const ra = find(a);
+    const rb = find(b);
+    if (ra === rb) return false;
+    uf.set(ra, rb);
+    return true;
   };
+
+  const open = new Set();
+
+  // First try adding whole symmetric orbits as long as no cycle of open edges forms (preserves lush 4-fold symmetry!)
+  for (const orb of orbits) {
+    // Check if adding this whole orbit keeps the gate graph acyclic (fast snapshot)
+    const snap = new Map(uf);
+    let ok = true;
+    for (const ek of orb) {
+      const [a, b] = ek.split('|');
+      if (!union(a, b)) {
+        ok = false;
+        break;
+      }
+    }
+    if (ok) {
+      for (const ek of orb) open.add(ek);
+    } else {
+      // Restore snapshot
+      uf.clear();
+      snap.forEach((v, k) => uf.set(k, v));
+    }
+  }
+
+  // Connect any remaining disconnected components deterministically to guarantee a single loop
+  const shuffled = [...allEdges];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  for (const [r, c, nr, nc, ek] of shuffled) {
+    if (union(key(r, c), key(nr, nc))) open.add(ek);
+  }
+
+  const loops = traceGateLoops(lattice, open);
+  return { open, loop: loops[0], loopCount: loops.length };
 }
 
-export const HAND_AUTHORED_KOLAMS = CLASSIC_SIKKU_COLLECTION.map((k) => ({
-  name: k.name,
-  d: k.paths.join(' '),
-  dots: k.dots,
-}));
+/**
+ * Converts the exact single closed gate-loop into a FLOWING DIAGONAL INTERLACED SIKKU KOLAM path!
+ * Key difference from naive circles:
+ *   - Edge midpoints sit BETWEEN adjacent dots (crossings pass diagonally at 45° — like app-showcase.png!).
+ *   - At closed exterior edges, the strand loops smoothly outward around the dot in a graceful rounded petal arc.
+ *   - No dot ever sits on the stroke!
+ *   - Also records exact X-crossing points so the renderer can draw crisp weave gaps!
+ */
+function buildSmoothSikkuPath(lattice, loop, openGates, width, height, pad = 0.14) {
+  const { rows, cols, has, key } = lattice;
+  const usableW = width * (1 - pad * 2);
+  const usableH = height * (1 - pad * 2);
+  const step = Math.min(usableW / cols, usableH / rows);
+  const offX = (width - cols * step) / 2 + step / 2;
+  const offY = (height - rows * step) / 2 + step / 2;
+
+  // Center of dot (r, c)
+  const dotXY = (r, c) => [offX + c * step, offY + r * step];
+
+  // Exact midpoint of side `s` around dot (r, c) — distance 0.5*step (NEVER hits the dot!)
+  const midXY = (r, c, s) => {
+    const [cx, cy] = dotXY(r, c);
+    const h = step * 0.5;
+    if (s === 0) return [cx, cy - h]; // N
+    if (s === 1) return [cx + h, cy]; // E
+    if (s === 2) return [cx, cy + h]; // S
+    return [cx - h, cy];              // W
+  };
+
+  // For classic rounded-diamond sikku look:
+  // If a midpoint is CLOSED (outer edge), pull control points slightly OUTWARD so it forms a lush petal hugging the dot!
+  // If a midpoint is OPEN (crossing), pull tangent along 45° so two strands cross as a crisp diagonal X!
+  const pts = loop.map((seg) => {
+    const [x, y] = midXY(seg.r, seg.c, seg.from);
+    const [cx, cy] = dotXY(seg.r, seg.c);
+    const nr = seg.r + DIRS[seg.from][0];
+    const nc = seg.c + DIRS[seg.from][1];
+    const isOpen = has.has(key(nr, nc)) && openGates.has(eKey(key(seg.r, seg.c), key(nr, nc)));
+    return { x, y, cx, cy, s: seg.from, ori: seg.ori, isOpen, r: seg.r, c: seg.c };
+  });
+
+  // Build smooth Catmull-Rom / diagonal-tangent cubic Bezier segments
+  const n = pts.length;
+  let d = `M ${pts[0].x.toFixed(2)} ${pts[0].y.toFixed(2)}`;
+  const crossings = [];
+  const seenCross = new Set();
+
+  for (let i = 0; i < n; i++) {
+    const p1 = pts[i];
+    const p2 = pts[(i + 1) % n];
+
+    // Check midpoint between p1 & p2 using outward curve bulging gracefully around dot center!
+    const dx = p2.x - p1.x;
+    const dy = p2.y - p1.y;
+    const mx = (p1.x + p2.x) / 2;
+    const my = (p1.y + p2.y) / 2;
+
+    // Vector away from the dot center toward the corner (p1 -> corner -> p2)
+    const ox = mx - p1.cx;
+    const oy = my - p1.cy;
+    const oLen = Math.hypot(ox, oy) || 1;
+    // Bulge factor: gentle flowing diamond loops (NOT tight little circles!)
+    const bulge = p1.isOpen || p2.isOpen ? step * 0.22 : step * 0.34;
+    const c1x = p1.x + dx * 0.22 + (ox / oLen) * bulge;
+    const c1y = p1.y + dy * 0.22 + (oy / oLen) * bulge;
+    const c2x = p2.x - dx * 0.22 + (ox / oLen) * bulge;
+    const c2y = p2.y - dy * 0.22 + (oy / oLen) * bulge;
+
+    d += ` C ${c1x.toFixed(2)} ${c1y.toFixed(2)}, ${c2x.toFixed(2)} ${c2y.toFixed(2)}, ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+
+    if (p1.isOpen) {
+      const ck = `${Math.round(p1.x)}_${Math.round(p1.y)}`;
+      if (!seenCross.has(ck)) {
+        seenCross.add(ck);
+        crossings.push([p1.x, p1.y]);
+      }
+    }
+  }
+  d += ' Z';
+
+  const dots = lattice.active.map(([r, c]) => dotXY(r, c));
+  return { d, dots, crossings, step, offX, offY };
+}
+
+/**
+ * Main deterministic procedural Sikku Kolam generator.
+ */
+export function generateSikkuKolam({
+  seed = 'PadhuVenkat',
+  latticeType,
+  width = 240,
+  height = 240,
+  pad = 0.12,
+} = {}) {
+  const baseSeed = hashSeed(seed);
+  const chosenType = latticeType || LATTICE_TYPES[baseSeed % LATTICE_TYPES.length];
+
+  for (let attempt = 0; attempt < 50; attempt++) {
+    const rng = makeRng(baseSeed + attempt * 7919);
+    const lattice = buildLattice(chosenType);
+    const { open, loop, loopCount } = findSingleLoopGates(lattice, rng);
+    if (loopCount === 1 && loop && loop.length === lattice.active.length * 4) {
+      const geom = buildSmoothSikkuPath(lattice, loop, open, width, height, pad);
+      return {
+        ...geom,
+        width,
+        height,
+        latticeType: chosenType,
+        loops: 1,
+        seed,
+        attempt,
+        openGatesCount: open.size,
+      };
+    }
+  }
+  // Should never hit because spanning-tree theorem always yields loops === 1
+  throw new Error(`Could not generate single-loop kolam for seed=${seed}`);
+}
