@@ -72,17 +72,17 @@ export function RsvpPage({ guestName = '', onUpdateGuestName }) {
         className: 'emerald-gold-tiles',
       }).addTo(map);
 
-      // Glowing Srirangam anchor
+      // Glowing wedding destination anchor
       const destIcon = L.divIcon({
         className: '',
         html: `<div style="width:18px;height:18px;border-radius:999px;background:#E6C76B;border:3px solid #7A1833;box-shadow:0 0 18px 6px rgba(230,199,107,0.75);"></div>`,
         iconSize: [18, 18],
         iconAnchor: [9, 9],
       });
-      L.marker(CONFIG.venueCoords, { icon: destIcon }).addTo(map).bindPopup(`<strong>${CONFIG.city}</strong>`);
+      L.marker(CONFIG.venueCoords, { icon: destIcon }).addTo(map).bindPopup(`<strong>${CONFIG.brideName} &amp; ${CONFIG.groomName}</strong>`);
 
-      // Golden arc route line from origin anchor (Bangalore) to Srirangam
-      if (CONFIG.originCoords) {
+      // Golden arc route line when origin anchor is configured
+      if (CONFIG.originName && CONFIG.originCoords) {
         L.polyline([CONFIG.originCoords, CONFIG.venueCoords], {
           color: '#E6C76B',
           weight: 2.5,

@@ -74,7 +74,7 @@ export async function renderBlessingCard({ guestName = 'Guest', blessing = '', l
   ctx.font = `600 46px "Cormorant Garamond", serif`;
   ctx.fillText(`${CONFIG.brideName} & ${CONFIG.groomName}`, 540, 1660);
   ctx.font = `400 30px "Inter", sans-serif`;
-  ctx.fillText(`${formattedDate} • ${CONFIG.city}`, 540, 1725);
+  ctx.fillText(`${formattedDate}${CONFIG.city ? ` • ${CONFIG.city}` : ''}`, 540, 1725);
 
   return canvas.toDataURL('image/png');
 }
@@ -172,7 +172,7 @@ export async function renderDigiPolaroid({
   ctx.fillText(`${guestName} with ${CONFIG.brideName} & ${CONFIG.groomName}`, 540, 1148);
   ctx.fillStyle = '#7A5B4B';
   ctx.font = `500 28px "Inter", sans-serif`;
-  ctx.fillText(`${formattedDate} • ${CONFIG.city}`, 540, 1218);
+  ctx.fillText(`${formattedDate}${CONFIG.city ? ` • ${CONFIG.city}` : ''}`, 540, 1218);
 
   return canvas.toDataURL('image/png');
 }
@@ -211,7 +211,7 @@ export async function renderSealedLetterCard({ guestName = 'Guest', formattedDat
 
   ctx.fillStyle = '#9E6B13';
   ctx.font = `400 28px "Inter", sans-serif`;
-  ctx.fillText(`${formattedDate} • ${CONFIG.city}`, 540, 1180);
+  ctx.fillText(`${formattedDate}${CONFIG.city ? ` • ${CONFIG.city}` : ''}`, 540, 1180);
 
   return canvas.toDataURL('image/png');
 }

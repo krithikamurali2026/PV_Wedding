@@ -4,7 +4,7 @@ import { LATTICE_TYPES, generateSikkuKolam } from '../utils/sikkuEngine.js';
 
 const SEEDS = [
   'Padhu', 'Venkat', 'PadhuVenkat', 'Krithika', 'Lakshmi', 'Subramanian',
-  'Meenakshi', 'Srirangam', 'Kaveri', 'Trichy', 'Bangalore', 'Kanjeevaram',
+  'Meenakshi', 'Lotus', 'Jasmine', 'Marigold', 'Silk', 'Kanjeevaram',
   'Mallipoo', 'Margazhi', 'Vanakkam', 'Vaazhga', 'Arundhati', 'Mandapam',
   'Oonjal', 'Kuthuvilakku', 'Thamboolam', 'Varmala', 'Vazhai', 'Kalasam',
 ];

@@ -17,7 +17,11 @@ const formattedDate = new Intl.DateTimeFormat('en-IN', {
 }).format(dt);
 
 const appTitle = `${wedding.bride.name} & ${wedding.groom.name} — ${formattedDate}`;
-const appDesc = `With the blessings of our elders, ${wedding.bride.name} & ${wedding.groom.name} invite you to celebrate their wedding on ${formattedDate} in ${wedding.city}.`;
+const citySuffix = wedding.city ? ` in ${wedding.city}` : '';
+const ogTitle = wedding.city
+  ? `${wedding.bride.name} & ${wedding.groom.name} • ${wedding.city}`
+  : `${wedding.bride.name} & ${wedding.groom.name}`;
+const appDesc = `With the blessings of our elders, ${wedding.bride.name} & ${wedding.groom.name} invite you to celebrate their wedding on ${formattedDate}${citySuffix}.`;
 
 export default defineConfig({
   plugins: [
@@ -28,7 +32,7 @@ export default defineConfig({
         return html
           .replace(/__APP_TITLE__/g, appTitle)
           .replace(/__APP_DESC__/g, appDesc)
-          .replace(/__APP_OG_TITLE__/g, `${wedding.bride.name} & ${wedding.groom.name} • ${wedding.city}`);
+          .replace(/__APP_OG_TITLE__/g, ogTitle);
       },
     },
   ],

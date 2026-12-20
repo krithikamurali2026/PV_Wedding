@@ -11,9 +11,9 @@
   "weddingDate": "2027-01-20",
   "timezone": "Asia/Kolkata",
   "muhurthamTime": "",
-  "city": "Srirangam",
-  "state": "Tamil Nadu",
-  "familiesOrigin": ["Trichy", "Bangalore"],
+  "city": "",
+  "state": "",
+  "familiesOrigin": [],
   "venue": {
     "name": "",
     "address": "",
@@ -21,7 +21,7 @@
     "coords": [10.8624, 78.6897]
   },
   "origin": {
-    "name": "Bangalore",
+    "name": "",
     "coords": [12.9716, 77.5946]
   },
   "builderName": "Krithika",
@@ -68,7 +68,7 @@
   ],
   "blessings": [
     "Vaazhga valamudan!",
-    "May your days together shine bright as dawn over the Kaveri.",
+    "May your days together shine bright as golden dawn.",
     "May grace, peace, and abundant joy always walk beside you.",
     "May laughter echo in your home like temple bells.",
     "May kindness be the gold border lining every chapter of your life."

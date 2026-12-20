@@ -318,7 +318,7 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
             <div className="text-center">
               <span className="inline-block w-3 h-3 rounded-full bg-[#E6C76B] shadow-[0_0_12px_#E6C76B]" />
               <div className="mt-1 text-xs font-semibold tracking-wide">
-                {CONFIG.familiesOrigin[0] || 'Trichy'}
+                {CONFIG.brideName}
               </div>
             </div>
             <div className="flex-1 h-[2px] bg-gradient-to-r from-[#E6C76B] via-[#FFF6D6] to-[#E6C76B] relative">
@@ -329,7 +329,7 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
             <div className="text-center">
               <span className="inline-block w-3 h-3 rounded-full bg-[#E6C76B] shadow-[0_0_12px_#E6C76B]" />
               <div className="mt-1 text-xs font-semibold tracking-wide">
-                {CONFIG.familiesOrigin[1] || 'Bangalore'}
+                {CONFIG.groomName}
               </div>
             </div>
           </div>

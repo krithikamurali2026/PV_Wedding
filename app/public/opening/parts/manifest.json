@@ -1,0 +1,296 @@
+{
+  "bride": {
+    "fullSize": [
+      372,
+      1030
+    ],
+    "hasClosedHead": true,
+    "parts": {
+      "body": {
+        "file": "bride-body.webp",
+        "box": [
+          59,
+          147,
+          274,
+          682
+        ]
+      },
+      "head": {
+        "file": "bride-head.webp",
+        "box": [
+          87,
+          2,
+          199,
+          221
+        ]
+      },
+      "headClosed": {
+        "file": "bride-head-closed.webp",
+        "box": [
+          87,
+          2,
+          199,
+          221
+        ]
+      },
+      "armLeft": {
+        "file": "bride-arm-left.webp",
+        "box": [
+          2,
+          214,
+          90,
+          406
+        ]
+      },
+      "armLeftUpper": {
+        "file": "bride-arm-left-upper.webp",
+        "box": [
+          2,
+          214,
+          90,
+          193
+        ]
+      },
+      "armLeftLower": {
+        "file": "bride-arm-left-lower.webp",
+        "box": [
+          2,
+          371,
+          90,
+          249
+        ]
+      },
+      "armRight": {
+        "file": "bride-arm-right.webp",
+        "box": [
+          281,
+          214,
+          89,
+          406
+        ]
+      },
+      "armRightUpper": {
+        "file": "bride-arm-right-upper.webp",
+        "box": [
+          281,
+          214,
+          89,
+          193
+        ]
+      },
+      "armRightLower": {
+        "file": "bride-arm-right-lower.webp",
+        "box": [
+          281,
+          371,
+          89,
+          249
+        ]
+      },
+      "hem": {
+        "file": "bride-hem.webp",
+        "box": [
+          52,
+          801,
+          261,
+          187
+        ]
+      },
+      "feet": {
+        "file": "bride-feet.webp",
+        "box": [
+          73,
+          965,
+          226,
+          63
+        ]
+      }
+    },
+    "anchors": {
+      "neckPivot": [
+        186,
+        196
+      ],
+      "leftShoulder": [
+        89,
+        247
+      ],
+      "rightShoulder": [
+        283,
+        247
+      ],
+      "leftElbow": [
+        58,
+        402
+      ],
+      "rightElbow": [
+        314,
+        402
+      ],
+      "leftWrist": [
+        28,
+        536
+      ],
+      "rightWrist": [
+        344,
+        536
+      ],
+      "shoulderGarlandL": [
+        115,
+        221
+      ],
+      "shoulderGarlandR": [
+        257,
+        221
+      ],
+      "feetCenterY": 1030
+    }
+  },
+  "groom": {
+    "fullSize": [
+      355,
+      1011
+    ],
+    "hasClosedHead": true,
+    "parts": {
+      "body": {
+        "file": "groom-body.webp",
+        "box": [
+          38,
+          167,
+          274,
+          648
+        ]
+      },
+      "head": {
+        "file": "groom-head.webp",
+        "box": [
+          101,
+          2,
+          154,
+          207
+        ]
+      },
+      "headClosed": {
+        "file": "groom-head-closed.webp",
+        "box": [
+          101,
+          2,
+          154,
+          207
+        ]
+      },
+      "armLeft": {
+        "file": "groom-arm-left.webp",
+        "box": [
+          2,
+          210,
+          79,
+          409
+        ]
+      },
+      "armLeftUpper": {
+        "file": "groom-arm-left-upper.webp",
+        "box": [
+          2,
+          210,
+          79,
+          194
+        ]
+      },
+      "armLeftLower": {
+        "file": "groom-arm-left-lower.webp",
+        "box": [
+          2,
+          368,
+          79,
+          251
+        ]
+      },
+      "armRight": {
+        "file": "groom-arm-right.webp",
+        "box": [
+          275,
+          210,
+          78,
+          409
+        ]
+      },
+      "armRightUpper": {
+        "file": "groom-arm-right-upper.webp",
+        "box": [
+          275,
+          210,
+          78,
+          194
+        ]
+      },
+      "armRightLower": {
+        "file": "groom-arm-right-lower.webp",
+        "box": [
+          275,
+          368,
+          78,
+          251
+        ]
+      },
+      "hem": {
+        "file": "groom-hem.webp",
+        "box": [
+          59,
+          787,
+          236,
+          173
+        ]
+      },
+      "feet": {
+        "file": "groom-feet.webp",
+        "box": [
+          49,
+          937,
+          252,
+          72
+        ]
+      }
+    },
+    "anchors": {
+      "neckPivot": [
+        178,
+        182
+      ],
+      "leftShoulder": [
+        75,
+        243
+      ],
+      "rightShoulder": [
+        280,
+        243
+      ],
+      "leftElbow": [
+        50,
+        404
+      ],
+      "rightElbow": [
+        305,
+        404
+      ],
+      "leftWrist": [
+        34,
+        536
+      ],
+      "rightWrist": [
+        321,
+        536
+      ],
+      "shoulderGarlandL": [
+        110,
+        202
+      ],
+      "shoulderGarlandR": [
+        245,
+        202
+      ],
+      "feetCenterY": 1011
+    }
+  }
+}

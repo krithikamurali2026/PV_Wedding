@@ -1,6 +1,6 @@
 # Padhu & Venkat — Tamil Wedding Website
 
-A mobile-first, cinematic South Indian wedding website celebrating **Padhu & Venkat** on **Wednesday, 20 January 2027** in **Srirangam, Tamil Nadu** (uniting Trichy & Bangalore families). Crafted with love by **Krithika**.
+A mobile-first, cinematic South Indian wedding website celebrating **Padhu & Venkat** on **Wednesday, 20 January 2027**. Crafted with love by **Krithika**.
 
 **Live URL:** https://padhu-venkat-wedding.krithika-bit22.workers.dev/
 

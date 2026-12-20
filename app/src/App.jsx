@@ -22,8 +22,11 @@ function WeddingApp() {
   const { t } = useI18n();
   const thankYouMode = isThankYouActive();
   const isKolamLab = ENV.isDev && typeof window !== 'undefined' && window.location.pathname === '/kolam-lab';
+  const debugParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+  const debugVarmala = debugParams?.get('debug') === 'varmala';
+  const debugTime = debugVarmala ? Number(debugParams.get('t') ?? '0') : null;
 
-  const [showOpening, setShowOpening] = useState(() => !getStored('wedding_opening_seen', false));
+  const [showOpening, setShowOpening] = useState(() => debugVarmala || !getStored('wedding_opening_seen', false));
   const [showNameModal, setShowNameModal] = useState(false);
   const [guestName, setGuestName] = useState(() => getGuestProfile().name || '');
   const [activeTab, setActiveTab] = useState('home');
@@ -117,6 +120,7 @@ function WeddingApp() {
           <VarmalaOpening
             onComplete={handleOpeningComplete}
             thankYouMode={thankYouMode}
+            debugTime={debugTime}
           />
         )}
       </AnimatePresence>

@@ -92,7 +92,7 @@ export function ThankYouPage({ guestName = '', onNavigate, onReplayOpening }) {
 
     ctx.fillStyle = '#D4AF37';
     ctx.font = '500 34px "Inter", sans-serif';
-    ctx.fillText(`${formattedDate} • ${CONFIG.city}`, 540, 1740);
+    ctx.fillText(`${formattedDate}${CONFIG.city ? ` • ${CONFIG.city}` : ''}`, 540, 1740);
 
     const a = document.createElement('a');
     a.href = canvas.toDataURL('image/png');
