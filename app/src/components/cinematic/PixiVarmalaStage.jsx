@@ -591,16 +591,17 @@ export function PixiVarmalaStage({
         const bOfferL = { x: bride.armLeft.sx + 18, y: bride.armLeft.sy + 68 };
         const bOfferR = { x: bride.armRight.sx + 96, y: bride.armRight.sy - 18 };
 
+        // Outward elbow bendDir: armLeft (+1 = left/outward), armRight (-1 = right/outward)
         if (t < 4.0) {
-          poseArm(bride.armLeft, bHoldL.x, bHoldL.y, -1);
-          poseArm(bride.armRight, bHoldR.x, bHoldR.y, 1);
+          poseArm(bride.armLeft, bHoldL.x, bHoldL.y, 1);
+          poseArm(bride.armRight, bHoldR.x, bHoldR.y, -1);
         } else if (t < 6.4) {
-          poseArm(bride.armLeft, lerp(bHoldL.x, bOfferL.x, brideLift), lerp(bHoldL.y, bOfferL.y, brideLift), -1);
-          poseArm(bride.armRight, lerp(bHoldR.x, bOfferR.x, brideLift), lerp(bHoldR.y, bOfferR.y, brideLift), 1);
+          poseArm(bride.armLeft, lerp(bHoldL.x, bOfferL.x, brideLift), lerp(bHoldL.y, bOfferL.y, brideLift), 1);
+          poseArm(bride.armRight, lerp(bHoldR.x, bOfferR.x, brideLift), lerp(bHoldR.y, bOfferR.y, brideLift), -1);
         } else {
           const restP = clamp01((t - 6.4) / 0.8);
-          poseArm(bride.armLeft, lerp(bHoldL.x, bride.armLeft.restWx, restP), lerp(bHoldL.y, bride.armLeft.restWy, restP), -1);
-          poseArm(bride.armRight, lerp(bHoldR.x, bride.armRight.restWx, restP), lerp(bHoldR.y, bride.armRight.restWy, restP), 1);
+          poseArm(bride.armLeft, lerp(bHoldL.x, bride.armLeft.restWx, restP), lerp(bHoldL.y, bride.armLeft.restWy, restP), 1);
+          poseArm(bride.armRight, lerp(bHoldR.x, bride.armRight.restWx, restP), lerp(bHoldR.y, bride.armRight.restWy, restP), -1);
         }
 
         const gHoldL = { x: groom.armLeft.sx - 22, y: groom.armLeft.sy + 156 };
@@ -609,15 +610,15 @@ export function PixiVarmalaStage({
         const gOfferR = { x: groom.armRight.sx - 18, y: groom.armRight.sy + 68 };
 
         if (t < 6.4) {
-          poseArm(groom.armLeft, gHoldL.x, gHoldL.y, -1);
-          poseArm(groom.armRight, gHoldR.x, gHoldR.y, 1);
+          poseArm(groom.armLeft, gHoldL.x, gHoldL.y, 1);
+          poseArm(groom.armRight, gHoldR.x, gHoldR.y, -1);
         } else if (t < 8.8) {
-          poseArm(groom.armLeft, lerp(gHoldL.x, gOfferL.x, groomLift), lerp(gHoldL.y, gOfferL.y, groomLift), -1);
-          poseArm(groom.armRight, lerp(gHoldR.x, gOfferR.x, groomLift), lerp(gHoldR.y, gOfferR.y, groomLift), 1);
+          poseArm(groom.armLeft, lerp(gHoldL.x, gOfferL.x, groomLift), lerp(gHoldL.y, gOfferL.y, groomLift), 1);
+          poseArm(groom.armRight, lerp(gHoldR.x, gOfferR.x, groomLift), lerp(gHoldR.y, gOfferR.y, groomLift), -1);
         } else {
           const restP = clamp01((t - 8.8) / 0.8);
-          poseArm(groom.armLeft, lerp(gHoldL.x, groom.armLeft.restWx, restP), lerp(gHoldL.y, groom.armLeft.restWy, restP), -1);
-          poseArm(groom.armRight, lerp(gHoldR.x, groom.armRight.restWx, restP), lerp(gHoldR.y, groom.armRight.restWy, restP), 1);
+          poseArm(groom.armLeft, lerp(gHoldL.x, groom.armLeft.restWx, restP), lerp(gHoldL.y, groom.armLeft.restWy, restP), 1);
+          poseArm(groom.armRight, lerp(gHoldR.x, groom.armRight.restWx, restP), lerp(gHoldR.y, groom.armRight.restWy, restP), -1);
         }
 
         // Convert world coordinates for Verlet garlands (always clear of faces!)
