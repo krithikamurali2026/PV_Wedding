@@ -1,113 +1,61 @@
+import wedding from '../wedding.json';
+
 /**
- * PUBLIC TEMPLATE CONFIGURATION (Sanitized for GitHub)
- * Personal details override automatically via gitignored `src/config.local.js`.
+ * Single source of truth derived strictly from committed `app/wedding.json`.
+ * Zero overrides, zero fallback placeholder names.
+ * Empty optional values (like muhurthamTime or venue.name) hide their UI cleanly.
  */
 
-const BASE_CONFIG = {
-  brideName: 'Aaradhya',
-  groomName: 'Karthik',
-  coupleMonogram: 'A & K',
-  coupleAlbumTitle: 'Aaradhya & Karthik Wedding Album',
-  couplePdfPrefix: 'Wedding-Album',
-  builderName: 'the wedding team',
-
-  weddingDateISO: '2027-01-20T09:00:00+05:30',
-  weddingDateDisplay: '20 January 2027',
-  thankYouAfterISO: '2027-01-22T00:00:00+05:30',
-
-  // Flexible date-wise RSVP options (edit dates anytime — no function names required!)
-  rsvpDates: [
-    { id: '2027-01-18', label: '18 Jan 2027', day: 'Monday' },
-    { id: '2027-01-19', label: '19 Jan 2027', day: 'Tuesday' },
-    { id: '2027-01-20', label: '20 Jan 2027', day: 'Wednesday • Wedding Day' },
-  ],
-
-  // Artwork paths (public defaults)
-  coupleImage: '/couple/demo-couple.png',
-  coupleFallbackImage: '/couple/demo-couple.png',
-  wallpaperEmerald: '/couple/demo-couple.png',
-  wallpaperMaroon: '/couple/demo-couple.png',
-  royalSilkBackdrop: '/og-cover.png',
-  ritualOonjalImage: '/og-cover.png',
-  ritualMuhurthamImage: '/og-cover.png',
-  customNadaswaramUrl: '/audio/nadaswaram.mp3',
-
-  // Clean royal mangalagaram palette reference
-  palette: {
-    ivory: '#FAF4E8',
-    kumkum: '#7A1833',
-    gold: '#C6972E',
-    turmeric: '#D99520',
-    peacock: '#1C5C69',
-    leaf: '#235A42',
-    sandal: '#2B1A13',
-  },
-
-  // Simple generic album filter tags (no split functions / no chapters!)
-  eventTags: [
-    { id: 'all', key: 'album.tagAll' },
-    { id: 'bride', key: 'album.tagBride' },
-    { id: 'groom', key: 'album.tagGroom' },
-    { id: 'candids', key: 'album.tagCandids' },
-    { id: 'look', key: 'album.tagLook' },
-    { id: 'venue', key: 'album.tagVenue' },
-    { id: 'feast', key: 'album.tagFeast' },
-    { id: 'rituals', key: 'album.tagRituals' },
-  ],
-
-  // Clean generic Photo Bingo 3x3 items
-  bingoKeys: [
-    'bingo.item1',
-    'bingo.item2',
-    'bingo.item3',
-    'bingo.item4',
-    'bingo.item5',
-    'bingo.item6',
-    'bingo.item7',
-    'bingo.item8',
-    'bingo.item9',
-  ],
-
-  // Sacred Tamil Wedding Rituals highlighted cinematically (no timeline!)
-  rituals: [
-    { id: 'kaashi', tamil: 'காசி யாத்ரா', title: 'Kaashi Yaatra', desc: 'A playful traditional procession where the bride’s family persuades the groom to embrace grihastha life.', imageKey: 'ritualOonjalImage' },
-    { id: 'maalai', tamil: 'மாலை மாற்றல்', title: 'Maalai Maatral', desc: 'Exchanging fragrant jasmine and rose garlands three times amidst laughter and cheers.', imageKey: 'ritualOonjalImage' },
-    { id: 'oonjal', tamil: 'ஊஞ்சல்', title: 'Oonjal', desc: 'Gently swaying on a flower-decked swing while elders sing traditional lullabies and bless the couple.', imageKey: 'ritualOonjalImage' },
-    { id: 'muhurtham', tamil: 'முகூர்த்தம்', title: 'Muhurtham & Thaali', desc: 'The sacred golden moment beneath the temple blessing, accompanied by auspicious Nadaswaram & Thavil.', imageKey: 'ritualMuhurthamImage' },
-    { id: 'saptapadi', tamil: 'சப்தபதி', title: 'Saptapadi', desc: 'Seven sacred steps together around the ceremonial fire, promising friendship, harmony, and lifelong grace.', imageKey: 'ritualMuhurthamImage' },
-    { id: 'arundhati', tamil: 'அருந்ததி', title: 'Arundhati', desc: 'Gazing skyward together towards the twin stars — timeless symbols of devotion and partnership.', imageKey: 'ritualMuhurthamImage' },
-  ],
-
-  // Traditional Sweet Recipe inside Digital Thamboolam Sealed Letter
-  familyRecipe: {
-    title: 'Sakkara Pongal (Temple Sweet Pongal)',
-    subtitle: 'Traditional Auspicious Celebration Sweet',
-    prepTime: '30 mins',
-    serves: '4 bowls',
-    ingredients: [
-      '1 cup raw rice + ¼ cup yellow moong dal',
-      '1½ cups powdered jaggery, melted & strained',
-      '4 tbsp pure cow ghee',
-      'Cashews, golden raisins, cardamom & a pinch of edible camphor',
-    ],
-    steps: [
-      'Dry roast moong dal until gently fragrant, then pressure cook with rice and 3½ cups water until soft.',
-      'Stir in warm strained jaggery syrup over low flame until glossy and rich.',
-      'Fold in cardamom powder, a tiny pinch of edible camphor, and golden ghee-roasted cashews & raisins.',
-      'Serve warm with auspicious blessings.',
-    ],
-    secretTip: 'Offered with love to celebrate bright new beginnings.',
-  },
-};
-
-const localModules = import.meta.glob('./config.local.js', { eager: true });
-const localOverride = localModules['./config.local.js']?.localConfig || {};
+export const WEDDING = wedding;
 
 export const CONFIG = {
-  ...BASE_CONFIG,
-  ...localOverride,
-  palette: { ...BASE_CONFIG.palette, ...(localOverride.palette || {}) },
-  familyRecipe: { ...BASE_CONFIG.familyRecipe, ...(localOverride.familyRecipe || {}) },
+  brideName: wedding.bride.name,
+  groomName: wedding.groom.name,
+  coupleMonogram: wedding.monogram,
+  coupleAlbumTitle: `${wedding.bride.name} & ${wedding.groom.name} Wedding Album`,
+  couplePdfPrefix: `${wedding.bride.name}${wedding.groom.name}-Wedding-Album`,
+  builderName: wedding.builderName,
+
+  weddingDate: wedding.weddingDate, // '2027-01-20'
+  timezone: wedding.timezone || 'Asia/Kolkata',
+  muhurthamTime: (wedding.muhurthamTime || '').trim(), // '' if unset
+  hasMuhurthamTime: Boolean((wedding.muhurthamTime || '').trim()),
+
+  city: wedding.city || '',
+  state: wedding.state || '',
+  familiesOrigin: wedding.familiesOrigin || [],
+
+  venueName: (wedding.venue?.name || '').trim(),
+  venueAddress: (wedding.venue?.address || '').trim(),
+  venueMapsUrl: (wedding.venue?.mapsUrl || '').trim(),
+  venueCoords: wedding.venue?.coords || [10.8624, 78.6897],
+
+  originName: (wedding.origin?.name || '').trim(),
+  originCoords: wedding.origin?.coords || [12.9716, 77.5946],
+
+  // IST target timestamp for countdown
+  countdownTargetISO: wedding.muhurthamTime
+    ? `${wedding.weddingDate}T${wedding.muhurthamTime}:00+05:30`
+    : `${wedding.weddingDate}T00:00:00+05:30`,
+
+  thankYouAfterISO: `${wedding.weddingDate}T23:59:59+05:30`,
+
+  coupleAssets: wedding.coupleAssets || {},
+  audioUrl: wedding.audio?.nadaswaram || '/audio/nadaswaram.mp3',
+
+  teams: {
+    bride: { id: 'bride', label: wedding.bride.teamLabel, color: '#7A1833', ring: '#A12649' },
+    groom: { id: 'groom', label: wedding.groom.teamLabel, color: '#15636E', ring: '#2B8392' },
+  },
+
+  cities: wedding.cities || [],
+  eventTags: wedding.eventTags || [],
+  blessings: wedding.blessings || [],
+  fortunes: wedding.fortunes || [],
+  trivia: wedding.trivia || [],
+  bingo: wedding.bingo || [],
+  thankYouNote: wedding.thankYouNote || '',
+  languageOrder: wedding.languageOrder || ['ta', 'en', 'kn', 'te', 'hi', 'ml'],
 };
 
 export const ENV = {
@@ -116,19 +64,47 @@ export const ENV = {
   publicAlbumFolderUrl: (import.meta.env.VITE_PUBLIC_ALBUM_FOLDER_URL || '').trim(),
   thankYouVideoDriveId: (import.meta.env.VITE_THANKYOU_VIDEO_DRIVE_ID || '').trim(),
   forceThankYouMode: String(import.meta.env.VITE_THANK_YOU_MODE || '').toLowerCase() === 'true',
+  isDev: Boolean(import.meta.env.DEV),
 };
 
-export function isThankYouActive() {
-  if (ENV.forceThankYouMode) return true;
-  return Date.now() >= new Date(CONFIG.thankYouAfterISO).getTime();
+export function formatWeddingDate(langCode = 'en') {
+  const localeMap = {
+    en: 'en-IN',
+    ta: 'ta-IN',
+    kn: 'kn-IN',
+    te: 'te-IN',
+    hi: 'hi-IN',
+    ml: 'ml-IN',
+  };
+  try {
+    const dt = new Date(`${CONFIG.weddingDate}T12:00:00+05:30`);
+    return new Intl.DateTimeFormat(localeMap[langCode] || 'en-IN', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: CONFIG.timezone,
+    }).format(dt);
+  } catch {
+    return 'Wednesday, 20 January 2027';
+  }
+}
+
+export function getIstDateParts(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: CONFIG.timezone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(date);
+  return parts; // YYYY-MM-DD
 }
 
 export function isWeddingDayActive() {
-  const now = new Date();
-  const wd = new Date(CONFIG.weddingDateISO);
-  return (
-    now.getFullYear() === wd.getFullYear() &&
-    now.getMonth() === wd.getMonth() &&
-    now.getDate() === wd.getDate()
-  );
+  return getIstDateParts() === CONFIG.weddingDate;
+}
+
+export function isThankYouActive() {
+  if (ENV.forceThankYouMode) return true;
+  return getIstDateParts() > CONFIG.weddingDate;
 }

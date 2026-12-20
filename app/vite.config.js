@@ -3,36 +3,21 @@ import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
 import path from 'node:path';
 
-/**
- * Safely reads optional gitignored personal meta for index.html Open Graph tags.
- * If config.local.js is absent (e.g., on the public GitHub clone), falls back to
- * generic template metadata with zero personal names.
- */
-function readLocalHtmlMeta() {
-  const defaults = {
-    title: 'Royal South Indian Wedding — Celebration & Memories',
-    description:
-      'An interactive, multilingual South Indian wedding invitation, live map RSVP, photo album, wishes board, and digital thamboolam.',
-    ogTitle: 'A Royal South Indian Wedding Celebration',
-  };
-  try {
-    const localPath = path.resolve(process.cwd(), 'src/config.local.js');
-    if (!fs.existsSync(localPath)) return defaults;
-    const raw = fs.readFileSync(localPath, 'utf8');
-    const bride = raw.match(/brideName:\s*['"]([^'"]+)['"]/)?.[1];
-    const groom = raw.match(/groomName:\s*['"]([^'"]+)['"]/)?.[1];
-    if (bride && groom) {
-      return {
-        title: `${bride} weds ${groom} — Wedding Celebration`,
-        description: `Celebrate the wedding of ${bride} & ${groom}. RSVP by date, share photos, leave wishes, and receive your digital Thamboolam.`,
-        ogTitle: `${bride} weds ${groom}`,
-      };
-    }
-  } catch {
-    // ignore and use defaults
-  }
-  return defaults;
-}
+const wedding = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), 'wedding.json'), 'utf8')
+);
+
+const dt = new Date(`${wedding.weddingDate}T12:00:00+05:30`);
+const formattedDate = new Intl.DateTimeFormat('en-IN', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: wedding.timezone || 'Asia/Kolkata',
+}).format(dt);
+
+const appTitle = `${wedding.bride.name} & ${wedding.groom.name} — ${formattedDate}`;
+const appDesc = `With the blessings of our elders, ${wedding.bride.name} & ${wedding.groom.name} invite you to celebrate their wedding on ${formattedDate} in ${wedding.city}.`;
 
 export default defineConfig({
   plugins: [
@@ -40,11 +25,10 @@ export default defineConfig({
     {
       name: 'inject-wedding-meta',
       transformIndexHtml(html) {
-        const meta = readLocalHtmlMeta();
         return html
-          .replace(/__APP_TITLE__/g, meta.title)
-          .replace(/__APP_DESC__/g, meta.description)
-          .replace(/__APP_OG_TITLE__/g, meta.ogTitle);
+          .replace(/__APP_TITLE__/g, appTitle)
+          .replace(/__APP_DESC__/g, appDesc)
+          .replace(/__APP_OG_TITLE__/g, `${wedding.bride.name} & ${wedding.groom.name} • ${wedding.city}`);
       },
     },
   ],
