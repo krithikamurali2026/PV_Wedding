@@ -1,317 +1,236 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Mic, Square, Video, Download, ArrowDown, Sparkles, X, Heart } from 'lucide-react';
-import { CONFIG } from '../config.js';
+import React, { useEffect, useState } from 'react';
+import { Plus, X, Mic, Video, MessageSquare, Check, AlertTriangle } from 'lucide-react';
+import { ENV } from '../config.js';
 import { useI18n } from '../i18n/index.jsx';
-import { fetchWishes, submitWish, uploadMediaChunked } from '../utils/api.js';
-import { getGuestProfile } from '../utils/storage.js';
-import { generateWishKeepsakePng, triggerDownload } from '../utils/canvasCards.js';
+import { fetchWishes, submitWish, IS_LIVE_BACKEND } from '../utils/api.js';
+import { MandapamScene } from '../components/mandapam/MandapamScene.jsx';
+import { LampLightVignette, SaptapadiLoader } from '../components/rituals/RitualVignettes.jsx';
 import { sound } from '../utils/sound.js';
 import { haptic } from '../utils/haptics.js';
 
 const NOTE_COLORS = [
-  { id: 'turmeric', bg: '#F9E8BE', ink: '#3D2709' },
-  { id: 'jasmine', bg: '#FFFCF5', ink: '#2B1A13' },
-  { id: 'kumkum', bg: '#F6DFE5', ink: '#5A1125' },
-  { id: 'peacock', bg: '#DFEEF0', ink: '#143C44' },
+  { id: 'turmeric', bg: '#FFF1B8', border: '#E0B42B' },
+  { id: 'jasmine', bg: '#FFFDF7', border: '#DDD1B8' },
+  { id: 'kumkum', bg: '#FCE0E6', border: '#D47B92' },
+  { id: 'mint', bg: '#DDF2EC', border: '#6FB09D' },
 ];
 
-const STICKERS = [
-  { id: 'lamp', icon: '🪔' },
-  { id: 'jasmine', icon: '🌼' },
-  { id: 'heart', icon: '💛' },
-  { id: 'kolam', icon: '✨' },
-];
-
-export function WishesPage({ onToast }) {
-  const { t, lang, fontForCanvas } = useI18n();
-  const profile = getGuestProfile();
-
+export function WishesPage({ guestName = '' }) {
+  const { t } = useI18n();
   const [wishes, setWishes] = useState([]);
+  const [loading, setLoading] = useState(IS_LIVE_BACKEND);
   const [composerOpen, setComposerOpen] = useState(false);
-  const [type, setType] = useState('text');
-  const [name, setName] = useState(profile.name || '');
-  const [text, setText] = useState('');
-  const [color, setColor] = useState('turmeric');
-  const [sticker, setSticker] = useState('lamp');
-  const [posting, setPosting] = useState(false);
-  const [keepsake, setKeepsake] = useState(null);
+  const [lampLit, setLampLit] = useState(false);
 
-  const [recording, setRecording] = useState(false);
-  const [audioBlob, setAudioBlob] = useState(null);
-  const [audioUrl, setAudioUrl] = useState('');
-  const mediaRecRef = useRef(null);
-  const [videoFile, setVideoFile] = useState(null);
-  const bottomRef = useRef(null);
+  const [name, setName] = useState(guestName);
+  const [note, setNote] = useState('');
+  const [color, setColor] = useState('turmeric');
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
+  const [sentDone, setSentDone] = useState(false);
+
+  const load = async () => {
+    if (!IS_LIVE_BACKEND) {
+      setLoading(false);
+      return;
+    }
+    try {
+      const list = await fetchWishes();
+      setWishes(Array.isArray(list) ? list : []);
+    } catch {
+      setWishes([]);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    fetchWishes().then(setWishes).catch(() => {});
+    load();
   }, []);
-
-  const startVoiceRecord = async () => {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const rec = new MediaRecorder(stream);
-      const chunks = [];
-      rec.ondataavailable = (e) => chunks.push(e.data);
-      rec.onstop = () => {
-        const blob = new Blob(chunks, { type: 'audio/webm' });
-        setAudioBlob(blob);
-        setAudioUrl(URL.createObjectURL(blob));
-        stream.getTracks().forEach((tr) => tr.stop());
-      };
-      rec.start();
-      mediaRecRef.current = rec;
-      setRecording(true);
-      setTimeout(() => {
-        if (mediaRecRef.current && mediaRecRef.current.state === 'recording') {
-          mediaRecRef.current.stop();
-          setRecording(false);
-        }
-      }, 20000);
-    } catch {
-      onToast?.('Microphone permission unavailable.');
-    }
-  };
-
-  const stopVoiceRecord = () => {
-    if (mediaRecRef.current && mediaRecRef.current.state === 'recording') {
-      mediaRecRef.current.stop();
-      setRecording(false);
-    }
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!name.trim()) return;
-    if (type === 'text' && !text.trim()) return;
-    setPosting(true);
+    if (!note.trim()) return;
+    setSending(true);
+    setError('');
     try {
-      let mediaFileId = '';
-      let mediaPreviewUrl = '';
-      if (type === 'voice' && audioBlob) {
-        const up = await uploadMediaChunked({
-          blob: audioBlob,
-          fileName: `voice_${Date.now()}.webm`,
-          mimeType: 'audio/webm',
-          name: name.trim(),
-          caption: text || 'Voice blessing',
-          target: 'wishes',
-        });
-        mediaFileId = up.fileId || '';
-        mediaPreviewUrl = up.previewUrl || audioUrl;
-      } else if (type === 'video' && videoFile) {
-        const up = await uploadMediaChunked({
-          blob: videoFile,
-          fileName: videoFile.name,
-          mimeType: videoFile.type || 'video/mp4',
-          name: name.trim(),
-          caption: text || 'Video wish',
-          target: 'wishes',
-        });
-        mediaFileId = up.fileId || '';
-        mediaPreviewUrl = up.previewUrl || '';
-      }
-
-      const wishPayload = {
-        name: name.trim(),
-        type,
-        text: text.trim() || (type === 'voice' ? 'Voice blessing' : 'Video wish'),
+      await submitWish({
+        name: name.trim() || guestName || 'Guest',
+        type: 'text',
+        message: note.trim(),
         color,
-        sticker,
-        mediaFileId,
-        mediaPreviewUrl,
-      };
-      await submitWish(wishPayload);
-      sound.playThunk();
-      haptic([16, 12]);
-      setComposerOpen(false);
-      setAudioBlob(null);
-      setVideoFile(null);
-
-      const colObj = NOTE_COLORS.find((c) => c.id === color) || NOTE_COLORS[0];
-      const card = await generateWishKeepsakePng({
-        name: wishPayload.name,
-        text: wishPayload.text,
-        color: colObj.bg,
-        langCode: lang,
-        fontFamily: fontForCanvas(lang),
       });
-      setKeepsake(card);
-      setText('');
-      fetchWishes().then(setWishes).catch(() => {});
-    } catch {
-      onToast?.(t('common.offlineMsg'));
+      setLampLit(true);
+      sound.playThunk?.();
+      sound.playBell?.();
+      haptic(20);
+      setSentDone(true);
+      setNote('');
+      load();
+    } catch (err) {
+      setError(err?.code === 'BACKEND_UNCONFIGURED' ? t('common.warmingUpDesc') : err.message || 'Could not pin wish.');
     } finally {
-      setPosting(false);
+      setSending(false);
     }
   };
 
-  const starters = [t('wishes.starter1'), t('wishes.starter2'), t('wishes.starter3'), t('wishes.starter4')];
-
   return (
-    <div
-      className="min-h-dvh pt-20 pb-28 px-4 sm:px-6"
-      style={{
-        backgroundImage: `linear-gradient(180deg, rgba(250,244,232,0.92) 0%, rgba(244,233,214,0.95) 100%), url("${CONFIG.royalSilkBackdrop}")`,
-        backgroundSize: 'cover',
-        backgroundAttachment: 'fixed',
-      }}
-    >
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-5">
-          <p className="text-[11px] uppercase tracking-[0.26em] text-gold-muted font-semibold">{CONFIG.brideName} &amp; {CONFIG.groomName}</p>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-kumkum mt-1">{t('wishes.title')}</h1>
-          <p className="text-sm text-sandal-soft mt-1">{t('wishes.subtitle')}</p>
-        </div>
-
-        <div className="flex items-center justify-center gap-3 mb-6 flex-wrap">
+    <div className="min-h-screen bg-[#E9DAC0] pb-28">
+      <MandapamScene variant="wishes" showMotes={false} className="pt-6 pb-8 px-4 text-center text-[#FAF3E3]">
+        <div className="max-w-lg mx-auto">
+          <div className="flex justify-center mb-1">
+            <LampLightVignette size={46} active={lampLit || wishes.length > 0} />
+          </div>
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#FFF9EC]">{t('wishes.title')}</h1>
+          <p className="mt-1 text-sm text-[#FBE9B2]">{t('wishes.subtitle')}</p>
           <button
             type="button"
-            onClick={() => setComposerOpen(true)}
-            className="tap-target btn-royal px-6 py-3.5 rounded-full card-kumkum font-bold text-sm inline-flex items-center gap-2"
+            onClick={() => { setSentDone(false); setComposerOpen(true); }}
+            className="mt-5 min-h-[54px] px-8 rounded-full bg-gradient-to-r from-[#C89B2B] via-[#E8C868] to-[#C89B2B] text-[#1E0C10] font-bold text-base shadow-lg inline-flex items-center gap-2"
           >
-            <Plus className="w-4 h-4 text-gold-bright" />
-            <span>{t('wishes.pinBtn')}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => bottomRef.current?.scrollIntoView({ behavior: 'smooth' })}
-            className="tap-target px-4 py-3 rounded-full card-royal text-xs font-semibold text-kumkum inline-flex items-center gap-1.5"
-          >
-            <ArrowDown className="w-3.5 h-3.5" />
-            <span>{t('wishes.jumpLatest')}</span>
+            <Plus className="w-5 h-5" />
+            {t('wishes.pinBtn')}
           </button>
         </div>
+      </MandapamScene>
 
-        {/* Warm Royal Parchment Bulletin Board */}
-        <div className="parchment-board rounded-3xl p-5 sm:p-8 border-2 border-gold-antique/55 shadow-royal-lg">
-          {wishes.length === 0 ? (
-            <p className="text-center py-12 font-display text-2xl text-kumkum">{t('wishes.emptyState')}</p>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {wishes.map((w, idx) => {
-                const c = NOTE_COLORS.find((n) => n.id === w.color) || NOTE_COLORS[idx % NOTE_COLORS.length];
-                const rot = [-1.8, 1.4, -0.9, 1.7, -1.2, 1.0][idx % 6];
-                const st = STICKERS.find((s) => s.id === w.sticker)?.icon || '🪔';
-                return (
-                  <motion.article
-                    key={w.id || idx}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    style={{ backgroundColor: c.bg, color: c.ink, transform: `rotate(${rot}deg)` }}
-                    className="relative rounded-sm p-5 pt-6 border border-gold-antique/30 shadow-[0_8px_18px_rgba(43,26,19,0.12)]"
-                  >
-                    <div className="washi-tape absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-5 rotate-[-1.5deg]" />
-                    <span className="absolute -top-1.5 right-4 w-3 h-3 rounded-full bg-kumkum border border-gold-bright shadow-sm" />
-                    <div className="flex items-start justify-between mb-2">
-                      <span className="text-lg">{st}</span>
-                      {w.type === 'voice' && <span className="text-[10px] uppercase tracking-wider font-bold text-kumkum">Voice</span>}
-                      {w.type === 'video' && <span className="text-[10px] uppercase tracking-wider font-bold text-peacock">Video</span>}
-                    </div>
-                    {w.type === 'voice' && (
-                      <div className="my-2 p-2.5 rounded-xl bg-black/5 flex items-center gap-1 justify-center">
-                        {[10, 22, 15, 26, 12, 24, 18, 22, 14].map((h, i) => (
-                          <span key={i} className="w-1.5 rounded-full bg-gold-antique" style={{ height: h }} />
-                        ))}
-                        {w.mediaPreviewUrl && <audio controls src={w.mediaPreviewUrl} className="w-full h-7 mt-1" />}
-                      </div>
-                    )}
-                    {w.type === 'video' && w.mediaPreviewUrl && (
-                      <div className="my-2 rounded-lg overflow-hidden bg-black aspect-video">
-                        <iframe src={w.mediaPreviewUrl} title={`Wish from ${w.name}`} className="w-full h-full border-0" />
-                      </div>
-                    )}
-                    <p className="font-hand text-[22px] leading-snug break-words">“{w.text}”</p>
-                    <p className="mt-3 text-xs font-semibold opacity-75">— {w.name}</p>
-                  </motion.article>
-                );
-              })}
-            </div>
-          )}
-          <div ref={bottomRef} />
-        </div>
+      <div className="max-w-3xl mx-auto px-4 mt-5">
+        {!IS_LIVE_BACKEND && ENV.isDev && (
+          <div className="mb-4 rounded-2xl bg-amber-100 border border-amber-400 text-amber-900 p-3 text-xs flex items-start gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+            <span><strong>DEV:</strong> VITE_APPS_SCRIPT_URL is empty. Wishes board requires the deployed Apps Script URL.</span>
+          </div>
+        )}
+
+        {loading ? (
+          <SaptapadiLoader label={t('common.loading')} />
+        ) : wishes.length === 0 ? (
+          <div className="rounded-3xl bg-[#FAF4E8] border-2 border-dashed border-[#B89246] p-10 text-center shadow-inner">
+            <p className="font-serif text-2xl font-bold text-[#3D0D1A]">
+              {IS_LIVE_BACKEND ? t('wishes.emptyState') : t('common.warmingUpTitle')}
+            </p>
+            <p className="mt-1.5 text-sm text-[#6B4A3A]">
+              {IS_LIVE_BACKEND ? t('wishes.emptyDesc') : t('common.warmingUpDesc')}
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {wishes.map((w, idx) => {
+              const palette = NOTE_COLORS.find((c) => c.id === w.color) || NOTE_COLORS[idx % NOTE_COLORS.length];
+              const rot = idx % 3 === 0 ? -1.5 : idx % 3 === 1 ? 1.5 : -0.6;
+              return (
+                <article
+                  key={w.id || idx}
+                  className="relative rounded-lg p-5 pt-7 shadow-[0_10px_24px_rgba(45,25,10,0.16)] border"
+                  style={{ background: palette.bg, borderColor: palette.border, transform: `rotate(${rot}deg)` }}
+                >
+                  {/* Washi tape pin */}
+                  <span
+                    className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-12 h-5 rounded-[2px] bg-[#D4AF37]/45 border border-[#A07A1C]/30"
+                    aria-hidden="true"
+                  />
+                  <p className="font-handwriting text-xl text-[#2E1A16] leading-snug break-words">
+                    {w.message}
+                  </p>
+                  <p className="mt-3 text-xs font-semibold text-[#6B4A3A] text-right">
+                    — {w.name || 'Guest'}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
 
-      {/* Pin Wish Composer */}
-      <AnimatePresence>
-        {composerOpen && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setComposerOpen(false)} className="fixed inset-0 z-[125] bg-sandal/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
-            <motion.form onSubmit={handleSubmit} initial={{ y: 36, opacity: 0 }} animate={{ y: 0, opacity: 1 }} onClick={(e) => e.stopPropagation()} className="w-full max-w-md card-royal rounded-3xl p-5 sm:p-6 max-h-[90dvh] overflow-y-auto space-y-4 border-2 border-gold-antique/60">
-              <div className="flex items-center justify-between">
-                <h2 className="font-display text-2xl font-bold text-kumkum">{t('wishes.pinBtn')}</h2>
-                <button type="button" onClick={() => setComposerOpen(false)} className="w-9 h-9 rounded-full hover:bg-kumkum/10 flex items-center justify-center text-sandal"><X className="w-5 h-5" /></button>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {[{ id: 'text', label: t('wishes.typeText'), icon: Sparkles }, { id: 'voice', label: t('wishes.typeVoice'), icon: Mic }, { id: 'video', label: t('wishes.typeVideo'), icon: Video }].map((opt) => {
-                  const Icon = opt.icon;
-                  return (
-                    <button key={opt.id} type="button" onClick={() => setType(opt.id)} className={`tap-target rounded-2xl py-2.5 text-xs font-semibold border flex flex-col items-center gap-1 ${type === opt.id ? 'bg-kumkum text-ivory border-gold-bright' : 'bg-ivory text-sandal-soft border-gold-antique/35'}`}>
-                      <Icon className="w-4 h-4" /> <span>{opt.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              <input required type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={t('album.yourName')} className="w-full rounded-2xl bg-ivory border border-gold-antique/45 px-4 py-3 text-sm text-sandal outline-none" />
-              <div className="flex items-center justify-between">
-                <div className="flex gap-2">
-                  {NOTE_COLORS.map((nc) => (
-                    <button key={nc.id} type="button" onClick={() => setColor(nc.id)} style={{ backgroundColor: nc.bg }} className={`w-8 h-8 rounded-full border-2 ${color === nc.id ? 'border-kumkum scale-110' : 'border-gold-antique/40'}`} />
-                  ))}
-                </div>
-                <div className="flex gap-1.5">
-                  {STICKERS.map((s) => (
-                    <button key={s.id} type="button" onClick={() => setSticker(s.id)} className={`w-9 h-9 rounded-full text-lg flex items-center justify-center border ${sticker === s.id ? 'bg-gold-pale border-kumkum' : 'border-transparent'}`}>{s.icon}</button>
-                  ))}
-                </div>
-              </div>
-              {type === 'text' && (
-                <>
-                  <textarea required rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder={t('wishes.writePlaceholder')} className="w-full rounded-2xl bg-ivory border border-gold-antique/45 px-4 py-3 text-sm text-sandal outline-none" />
-                  <div className="flex flex-wrap gap-1.5">
-                    {starters.map((st) => (
-                      <button key={st} type="button" onClick={() => setText((prev) => (prev ? `${prev} ${st}` : st))} className="text-[11px] px-2.5 py-1.5 rounded-full bg-ivory-silk border border-gold-antique/40 text-kumkum font-medium">{st}</button>
-                    ))}
-                  </div>
-                </>
-              )}
-              {type === 'voice' && (
-                <div className="p-4 rounded-2xl bg-ivory border border-gold-antique/40 text-center space-y-3">
-                  {!recording ? (
-                    <button type="button" onClick={startVoiceRecord} className="px-5 py-2.5 rounded-full bg-kumkum text-ivory text-xs font-semibold inline-flex items-center gap-2"><Mic className="w-4 h-4" /> {t('wishes.recordVoice')}</button>
-                  ) : (
-                    <button type="button" onClick={stopVoiceRecord} className="px-5 py-2.5 rounded-full bg-turmeric text-sandal text-xs font-semibold inline-flex items-center gap-2 animate-pulse"><Square className="w-4 h-4 fill-current" /> {t('wishes.stopRecording')}</button>
-                  )}
-                  {audioUrl && <audio controls src={audioUrl} className="w-full" />}
-                </div>
-              )}
-              {type === 'video' && (
-                <div className="p-4 rounded-2xl bg-ivory border border-gold-antique/40 text-center">
-                  <label className="cursor-pointer px-5 py-2.5 rounded-full bg-peacock text-ivory text-xs font-semibold inline-flex items-center gap-2">
-                    <Video className="w-4 h-4" /> <span>{videoFile ? videoFile.name : t('wishes.uploadVideo')}</span>
-                    <input type="file" accept="video/*" capture="user" onChange={(e) => setVideoFile(e.target.files?.[0] || null)} className="hidden" />
-                  </label>
-                </div>
-              )}
-              <button type="submit" disabled={posting} className="w-full tap-target btn-royal py-3.5 rounded-full card-kumkum font-bold disabled:opacity-50">{posting ? t('common.loading') : t('wishes.pinSubmit')}</button>
-            </motion.form>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Composer Modal */}
+      {composerOpen && (
+        <div className="fixed inset-0 z-[85] bg-black/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onClick={() => setComposerOpen(false)}>
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[#FAF4E8] p-5 border-t-2 sm:border-2 border-[#D4AF37]/60"
+          >
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="font-serif text-2xl font-bold text-[#3D0D1A]">{t('wishes.pinBtn')}</h2>
+              <button type="button" onClick={() => setComposerOpen(false)} aria-label={t('common.close')} className="w-10 h-10 rounded-full hover:bg-black/5 flex items-center justify-center">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
 
-      {/* Downloadable Wish Card Modal */}
-      <AnimatePresence>
-        {keepsake && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setKeepsake(null)} className="fixed inset-0 z-[130] bg-sandal/70 flex items-center justify-center p-4">
-            <motion.div initial={{ scale: 0.92 }} animate={{ scale: 1 }} onClick={(e) => e.stopPropagation()} className="max-w-xs w-full card-royal rounded-3xl p-5 text-center space-y-4">
-              <Heart className="w-7 h-7 text-kumkum mx-auto fill-kumkum" />
-              <img src={keepsake.dataUrl} alt="Your wish card" className="w-full rounded-2xl shadow-lg" />
-              <button type="button" onClick={() => triggerDownload(keepsake.blob, 'Wedding-Wish-Card.png')} className="w-full tap-target py-3 rounded-full card-kumkum font-bold text-sm inline-flex items-center justify-center gap-2"><Download className="w-4 h-4" /> {t('wishes.downloadCard')}</button>
-              <button type="button" onClick={() => setKeepsake(null)} className="text-xs text-sandal-muted underline">{t('common.close')}</button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {sentDone ? (
+              <div className="py-6 text-center">
+                <LampLightVignette size={56} active />
+                <p className="mt-3 font-serif text-xl font-bold text-[#15636E] flex items-center justify-center gap-1.5">
+                  <Check className="w-5 h-5" /> Wish pinned!
+                </p>
+                <button type="button" onClick={() => setComposerOpen(false)} className="mt-4 min-h-[48px] px-7 rounded-full bg-[#7A1833] text-white font-semibold">
+                  {t('common.close')}
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-3.5">
+                <div className="flex items-center gap-2 text-xs text-[#6B4A3A]">
+                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#7A1833] text-white"><MessageSquare className="w-3 h-3" /> {t('wishes.typeText')}</span>
+                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white border border-[#D4AF37]/40 opacity-70"><Mic className="w-3 h-3" /> {t('wishes.typeVoice')}</span>
+                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white border border-[#D4AF37]/40 opacity-70"><Video className="w-3 h-3" /> {t('wishes.typeVideo')}</span>
+                </div>
+
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder={t('identity.inputLabel')}
+                  className="w-full min-h-[46px] px-4 rounded-xl bg-white border border-[#D4AF37]/45 text-sm"
+                />
+
+                <div className="flex flex-wrap gap-1.5">
+                  {['starter1', 'starter2', 'starter3'].map((k) => (
+                    <button
+                      key={k}
+                      type="button"
+                      onClick={() => setNote(t(`wishes.${k}`))}
+                      className="px-2.5 py-1 rounded-full text-[11px] bg-white border border-[#D4AF37]/45 text-[#3D0D1A]"
+                    >
+                      {t(`wishes.${k}`)}
+                    </button>
+                  ))}
+                </div>
+
+                <textarea
+                  rows={4}
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  placeholder={t('wishes.writeHint')}
+                  className="w-full rounded-xl bg-white border border-[#D4AF37]/45 p-3 text-base focus:outline-none focus:border-[#7A1833]"
+                />
+
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-medium text-[#5A392C]">{t('wishes.chooseColor')}:</span>
+                  {NOTE_COLORS.map((c) => (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => setColor(c.id)}
+                      className={`w-7 h-7 rounded-full border-2 ${color === c.id ? 'border-[#7A1833] scale-110' : 'border-transparent'}`}
+                      style={{ background: c.bg }}
+                      aria-label={c.id}
+                    />
+                  ))}
+                </div>
+
+                {error && <p className="text-xs text-[#A0162D]">{error}</p>}
+
+                <button
+                  type="submit"
+                  disabled={!note.trim() || sending}
+                  className="w-full min-h-[52px] rounded-full bg-[#7A1833] text-[#FFF8EB] font-semibold disabled:opacity-45"
+                >
+                  {sending ? t('common.loading') : t('wishes.pinSubmit')}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

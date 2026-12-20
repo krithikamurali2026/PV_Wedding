@@ -1,142 +1,164 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { I18nProvider } from './i18n/index.jsx';
-import { LanguageModal } from './components/layout/LanguagePicker.jsx';
-import { CinematicOpening } from './components/cinematic/CinematicOpening.jsx';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
+import { ENV, isThankYouActive } from './config.js';
+import { I18nProvider, useI18n } from './i18n/index.jsx';
+import { getGuestProfile, saveGuestProfile, getStored, setStored } from './utils/storage.js';
+import { sound } from './utils/sound.js';
 import { TopBar } from './components/layout/TopBar.jsx';
 import { BottomNav } from './components/layout/BottomNav.jsx';
-import { SilkTransition } from './components/layout/SilkTransition.jsx';
-import { Toast } from './components/ui/Toast.jsx';
-import { GuestPassModal } from './components/ui/GuestPassModal.jsx';
+import { LanguagePicker } from './components/layout/LanguagePicker.jsx';
+import { VarmalaOpening } from './components/cinematic/VarmalaOpening.jsx';
+import { NameEntryModal } from './components/cinematic/NameEntryModal.jsx';
 import { HomePage } from './pages/HomePage.jsx';
 import { RsvpPage } from './pages/RsvpPage.jsx';
 import { AlbumPage } from './pages/AlbumPage.jsx';
 import { WishesPage } from './pages/WishesPage.jsx';
 import { TakeHomePage } from './pages/TakeHomePage.jsx';
-import { InviteVideoPage } from './pages/InviteVideoPage.jsx';
 import { ThankYouPage } from './pages/ThankYouPage.jsx';
-import { getStored, setStored, getGuestProfile } from './utils/storage.js';
-import { sound } from './utils/sound.js';
+import { InviteVideoPage } from './pages/InviteVideoPage.jsx';
+import { KolamLabPage } from './pages/KolamLabPage.jsx';
 
-function detectLiteMode() {
-  if (typeof window === 'undefined') return false;
-  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-  const lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2;
-  const lowCpu = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 2;
-  return Boolean(reduced || lowMem || lowCpu);
-}
+function WeddingApp() {
+  const { t } = useI18n();
+  const thankYouMode = isThankYouActive();
+  const isKolamLab = ENV.isDev && typeof window !== 'undefined' && window.location.pathname === '/kolam-lab';
 
-function WeddingAppShell() {
-  // Always accessible on EVERY refresh so guests & hosts can experience the lamp welcome from start!
-  const [openingDone, setOpeningDone] = useState(false);
-  const [activeTab, setActiveTab] = useState('home'); // home | rsvp | album | wishes | takehome | video | thankyou
-  const [silkWipe, setSilkWipe] = useState(false);
+  const [showOpening, setShowOpening] = useState(() => !getStored('wedding_opening_seen', false));
+  const [showNameModal, setShowNameModal] = useState(false);
+  const [guestName, setGuestName] = useState(() => getGuestProfile().name || '');
+  const [activeTab, setActiveTab] = useState('home');
   const [langModalOpen, setLangModalOpen] = useState(false);
-  const [guestPassOpen, setGuestPassOpen] = useState(false);
-  const [guestProfile, setGuestProfile] = useState(() => getGuestProfile());
   const [muted, setMuted] = useState(false);
   const [largeText, setLargeText] = useState(() => getStored('wedding_large_text', false));
-  const [liteMode] = useState(() => detectLiteMode());
-  const [toastMsg, setToastMsg] = useState('');
-  const [bingoCaption, setBingoCaption] = useState('');
+  const [offline, setOffline] = useState(typeof navigator !== 'undefined' ? !navigator.onLine : false);
 
   useEffect(() => {
-    document.documentElement.classList.toggle('text-large', largeText);
-    setStored('wedding_large_text', largeText);
+    document.documentElement.classList.toggle('text-lg-mode', Boolean(largeText));
+    setStored('wedding_large_text', Boolean(largeText));
   }, [largeText]);
 
   useEffect(() => {
-    document.documentElement.classList.toggle('lite-mode', liteMode);
-  }, [liteMode]);
-
-  useEffect(() => {
-    sound.setMuted(muted);
-  }, [muted]);
-
-  const showToast = useCallback((msg) => {
-    setToastMsg(msg);
-    setTimeout(() => setToastMsg((prev) => (prev === msg ? '' : prev)), 3200);
+    const onOnline = () => setOffline(false);
+    const onOffline = () => setOffline(true);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
   }, []);
 
-  const navigate = useCallback((nextTab) => {
-    if (nextTab === activeTab) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    if (!liteMode) {
-      setSilkWipe(true);
-      sound.playSilk();
-      setTimeout(() => {
-        setActiveTab(nextTab);
-        window.scrollTo({ top: 0 });
-      }, 150);
-      setTimeout(() => setSilkWipe(false), 400);
-    } else {
-      setActiveTab(nextTab);
-      window.scrollTo({ top: 0 });
-    }
-  }, [activeTab, liteMode]);
-
-  if (!openingDone) {
-    return <CinematicOpening onComplete={() => setOpeningDone(true)} liteMode={liteMode} />;
+  if (isKolamLab) {
+    return <KolamLabPage />;
   }
 
+  const handleOpeningComplete = () => {
+    setStored('wedding_opening_seen', true);
+    setShowOpening(false);
+    if (!guestName) {
+      setShowNameModal(true);
+    }
+  };
+
+  const handleReplayOpening = () => {
+    setShowOpening(true);
+  };
+
+  const handleSaveName = (name) => {
+    setGuestName(name);
+    saveGuestProfile({ name });
+    setShowNameModal(false);
+  };
+
+  const handleToggleMute = () => {
+    const next = !muted;
+    setMuted(next);
+    sound.setMuted(next);
+  };
+
+  const renderPage = () => {
+    if (activeTab === 'home') {
+      return thankYouMode ? (
+        <ThankYouPage
+          guestName={guestName}
+          onNavigate={setActiveTab}
+          onReplayOpening={handleReplayOpening}
+        />
+      ) : (
+        <HomePage
+          guestName={guestName}
+          onNavigate={setActiveTab}
+          onReplayOpening={handleReplayOpening}
+        />
+      );
+    }
+    if (activeTab === 'rsvp') {
+      return <RsvpPage guestName={guestName} onUpdateGuestName={handleSaveName} />;
+    }
+    if (activeTab === 'album') {
+      return <AlbumPage guestName={guestName} />;
+    }
+    if (activeTab === 'wishes') {
+      return <WishesPage guestName={guestName} />;
+    }
+    if (activeTab === 'takehome') {
+      return <TakeHomePage guestName={guestName} />;
+    }
+    if (activeTab === 'video') {
+      return <InviteVideoPage />;
+    }
+    return <HomePage guestName={guestName} onNavigate={setActiveTab} onReplayOpening={handleReplayOpening} />;
+  };
+
   return (
-    <div className="min-h-dvh bg-ivory text-sandal relative">
-      <TopBar
-        muted={muted}
-        onToggleMute={() => setMuted((m) => !m)}
-        largeText={largeText}
-        onToggleLargeText={() => setLargeText((l) => !l)}
-        onOpenLanguage={() => setLangModalOpen(true)}
-      />
-
-      <main>
-        {activeTab === 'home' && (
-          <HomePage
-            onNavigate={navigate}
-            onReplayOpening={() => setOpeningDone(false)}
-            onOpenAlbumUpload={(caption) => {
-              setBingoCaption(caption);
-              navigate('album');
-            }}
-            onOpenGuestPass={() => setGuestPassOpen(true)}
-            guestProfile={guestProfile}
-            onToast={showToast}
-            liteMode={liteMode}
+    <div className="min-h-screen bg-[#FAF4E8] text-[#2D1418] overflow-x-hidden">
+      <AnimatePresence>
+        {showOpening && (
+          <VarmalaOpening
+            onComplete={handleOpeningComplete}
+            thankYouMode={thankYouMode}
           />
         )}
-        {activeTab === 'rsvp' && (
-          <RsvpPage onToast={showToast} onProfileChange={setGuestProfile} />
-        )}
-        {activeTab === 'album' && (
-          <AlbumPage
-            initialUploadCaption={bingoCaption}
-            onClearInitialCaption={() => setBingoCaption('')}
-            onToast={showToast}
+      </AnimatePresence>
+
+      {!showOpening && (
+        <>
+          <TopBar
+            guestName={guestName}
+            onEditName={() => setShowNameModal(true)}
+            onGoHome={() => setActiveTab('home')}
+            onOpenLanguage={() => setLangModalOpen(true)}
+            muted={muted}
+            onToggleMute={handleToggleMute}
+            largeText={largeText}
+            onToggleLargeText={() => setLargeText((v) => !v)}
+          />
+
+          {offline && (
+            <div className="bg-[#7A1833] text-[#FAF3E3] text-xs text-center py-1.5 px-4">
+              {t('common.offlineMsg')}
+            </div>
+          )}
+
+          <main>{renderPage()}</main>
+
+          <BottomNav active={activeTab} onChange={setActiveTab} showCoach={!showNameModal} />
+        </>
+      )}
+
+      <AnimatePresence>
+        {showNameModal && !showOpening && (
+          <NameEntryModal
+            initialName={guestName}
+            onSave={handleSaveName}
+            onSkip={() => setShowNameModal(false)}
           />
         )}
-        {activeTab === 'wishes' && <WishesPage onToast={showToast} />}
-        {activeTab === 'takehome' && <TakeHomePage onToast={showToast} />}
-        {activeTab === 'video' && <InviteVideoPage onToast={showToast} />}
-        {activeTab === 'thankyou' && <ThankYouPage onNavigate={navigate} />}
-      </main>
+      </AnimatePresence>
 
-      <BottomNav
-        activeTab={activeTab === 'thankyou' || activeTab === 'video' ? 'home' : activeTab}
-        onChange={navigate}
-      />
-
-      <SilkTransition active={silkWipe} />
-      <LanguageModal open={langModalOpen} onClose={() => setLangModalOpen(false)} />
-      <GuestPassModal
-        open={guestPassOpen}
-        onClose={() => setGuestPassOpen(false)}
-        onChange={(p) => {
-          setGuestProfile(p);
-          showToast(p?.name ? `Welcome, ${p.name}!` : 'Signed out');
-        }}
-      />
-      <Toast message={toastMsg} />
+      <AnimatePresence>
+        {langModalOpen && <LanguagePicker onClose={() => setLangModalOpen(false)} />}
+      </AnimatePresence>
     </div>
   );
 }
@@ -144,7 +166,7 @@ function WeddingAppShell() {
 export default function App() {
   return (
     <I18nProvider>
-      <WeddingAppShell />
+      <WeddingApp />
     </I18nProvider>
   );
 }
