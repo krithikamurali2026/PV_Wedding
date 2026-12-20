@@ -23,7 +23,47 @@ const TABS = {
   TRIVIA: 'Trivia',
   FEEDBACK: 'Feedback',
   HEARTS: 'Hearts',
+  LOG: 'Log',
 };
+
+/**
+ * Structured JSON event logger writing one row per event into the `Log` sheet tab.
+ */
+function logEvent(type, data) {
+  try {
+    const ss = getSpreadsheet();
+    let sh = ss.getSheetByName(TABS.LOG);
+    if (!sh) {
+      sh = ss.insertSheet(TABS.LOG);
+      sh.appendRow(['timestamp', 'type', 'payload']);
+      sh.setFrozenRows(1);
+    }
+    sh.appendRow([new Date().toISOString(), sanitizeText(type, 64), JSON.stringify(data || {}).slice(0, 8000)]);
+  } catch (err) {
+    // Logging must never break primary request handling
+  }
+}
+
+/**
+ * Daily time-driven backup: exports every sheet tab to a single JSON file in Drive folder `Wedding_Backups`.
+ * Set up in Apps Script -> Triggers -> Add Trigger -> backupAllTabsToDrive -> Time-driven -> Day timer.
+ */
+function backupAllTabsToDrive() {
+  const ss = getSpreadsheet();
+  const payload = { exportedAt: new Date().toISOString(), tabs: {} };
+  Object.keys(TABS).forEach((k) => {
+    const name = TABS[k];
+    const sh = ss.getSheetByName(name);
+    if (sh) payload.tabs[name] = sheetToObjects(sh);
+  });
+
+  const folders = DriveApp.getFoldersByName('Wedding_Backups');
+  const folder = folders.hasNext() ? folders.next() : DriveApp.createFolder('Wedding_Backups');
+  const dateStamp = new Date().toISOString().slice(0, 10);
+  const file = folder.createFile('wedding-backup-' + dateStamp + '.json', JSON.stringify(payload, null, 2), 'application/json');
+  logEvent('backup', { fileId: file.getId(), name: file.getName() });
+  return file.getId();
+}
 
 const MAX_FILE_BYTES = 100 * 1024 * 1024; // 100MB cap
 const ALLOWED_MIME_PREFIXES = ['image/', 'video/', 'audio/'];
@@ -78,10 +118,11 @@ function ensureTabs(ss) {
   const headers = {
     [TABS.UPLOADS]: ['id', 'timestamp', 'name', 'caption', 'eventTag', 'visibility', 'fileId', 'mimeType', 'width', 'height', 'hearts', 'deviceId'],
     [TABS.WISHES]: ['id', 'timestamp', 'name', 'type', 'text', 'color', 'sticker', 'avatarJson', 'mediaFileId', 'mimeType', 'deviceId'],
-    [TABS.RSVP]: ['id', 'timestamp', 'name', 'phone', 'dates', 'guests', 'note', 'side', 'deviceId'],
+    [TABS.RSVP]: ['id', 'timestamp', 'name', 'team', 'city', 'lat', 'lng', 'guests', 'attending', 'foodNote', 'checkedIn', 'deviceId'],
     [TABS.TRIVIA]: ['id', 'timestamp', 'name', 'score', 'total', 'team', 'deviceId'],
     [TABS.FEEDBACK]: ['id', 'timestamp', 'name', 'rating', 'moment', 'deviceId'],
     [TABS.HEARTS]: ['id', 'timestamp', 'photoId', 'deviceId'],
+    [TABS.LOG]: ['timestamp', 'type', 'payload'],
   };
   Object.keys(headers).forEach((name) => {
     if (!ss.getSheetByName(name)) {
@@ -192,11 +233,14 @@ function doGet(e) {
         id: r.id,
         timestamp: r.timestamp,
         name: r.name,
-        phone: String(r.phone || ''),
-        dates: String(r.dates || '').split(',').map((s) => s.trim()).filter(Boolean),
+        team: r.team || r.side || 'bride',
+        city: r.city || '',
+        lat: Number(r.lat) || 0,
+        lng: Number(r.lng) || 0,
         guests: Number(r.guests) || 1,
-        note: r.note || '',
-        side: r.side || '',
+        attending: r.attending || 'yes',
+        foodNote: r.foodNote || r.note || '',
+        checkedIn: String(r.checkedIn) === 'true' || r.checkedIn === true,
       }));
       return jsonOut({ ok: true, rsvps: rows });
     }
@@ -285,30 +329,17 @@ function doPost(e) {
     if (action === 'submitRsvp') {
       const sh = ss.getSheetByName(TABS.RSVP);
       const nameClean = sanitizeText(body.name, 80);
-      const phoneClean = sanitizeText(body.phone, 24);
-      const datesArr = Array.isArray(body.dates) ? body.dates.map((d) => sanitizeText(d, 20)).filter(Boolean) : [];
-      const datesStr = datesArr.join(',');
+      const teamClean = sanitizeText(body.team || body.side || 'bride', 20);
+      const cityClean = sanitizeText(body.city, 80);
+      const latNum = Number(body.lat) || 0;
+      const lngNum = Number(body.lng) || 0;
       const guestsNum = Math.max(1, Math.min(20, Number(body.guests) || 1));
-      const noteClean = sanitizeText(body.note, 200);
-      const sideClean = sanitizeText(body.side, 20);
-
-      // Update existing row if same name + phone signs in again (consistent guest record!)
-      const values = sh.getDataRange().getValues();
-      const head = values[0];
-      const nCol = head.indexOf('name');
-      const pCol = head.indexOf('phone');
-      for (let i = 1; i < values.length; i++) {
-        const sameName = String(values[i][nCol] || '').trim().toLowerCase() === nameClean.toLowerCase();
-        const samePhone = !phoneClean || String(values[i][pCol] || '').trim() === phoneClean;
-        if (sameName && samePhone) {
-          sh.getRange(i + 1, 2, 1, 7).setValues([[new Date().toISOString(), nameClean, phoneClean, datesStr, guestsNum, noteClean, sideClean]]);
-          return jsonOut({ ok: true, id: values[i][0], updated: true });
-        }
-      }
-
+      const attendingClean = sanitizeText(body.attending || 'yes', 24);
+      const foodClean = sanitizeText(body.foodNote || body.note, 200);
       const id = Utilities.getUuid();
-      sh.appendRow([id, new Date().toISOString(), nameClean, phoneClean, datesStr, guestsNum, noteClean, sideClean, sanitizeText(body.deviceId, 60)]);
-      return jsonOut({ ok: true, id });
+      sh.appendRow([id, new Date().toISOString(), nameClean, teamClean, cityClean, latNum, lngNum, guestsNum, attendingClean, foodClean, 'false', sanitizeText(body.deviceId, 60)]);
+      logEvent('rsvp', { id, team: teamClean, city: cityClean, guests: guestsNum, attending: attendingClean });
+      return jsonOut({ ok: true, id, rsvpId: id });
     }
 
     if (action === 'checkIn') {
@@ -394,12 +425,13 @@ function doPost(e) {
     if (action === 'submitWish') {
       const sh = ss.getSheetByName(TABS.WISHES);
       const id = Utilities.getUuid();
+      const msgText = sanitizeText(body.message || body.text, 500);
       sh.appendRow([
         id,
         new Date().toISOString(),
         sanitizeText(body.name, 80),
         sanitizeText(body.type || 'text', 16),
-        sanitizeText(body.text, 500),
+        msgText,
         sanitizeText(body.color || 'turmeric', 24),
         sanitizeText(body.sticker || 'jasmine', 24),
         body.avatar ? JSON.stringify(body.avatar).slice(0, 2000) : '',
@@ -407,6 +439,7 @@ function doPost(e) {
         sanitizeText(body.mimeType, 60),
         sanitizeText(body.deviceId, 60),
       ]);
+      logEvent('wish', { id, type: sanitizeText(body.type || 'text', 16) });
       return jsonOut({ ok: true, id });
     }
 

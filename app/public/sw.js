@@ -1,5 +1,5 @@
-// Lightweight offline shell service worker
-const CACHE = 'wedding-shell-v1';
+// Versioned offline shell service worker (bump version on every deploy)
+const CACHE = 'wedding-shell-v3';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon.svg'];
 
 self.addEventListener('install', (event) => {
