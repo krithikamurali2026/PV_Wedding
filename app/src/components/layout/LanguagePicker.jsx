@@ -1,71 +1,70 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Globe, X } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { X, Check } from 'lucide-react';
 import { useI18n } from '../../i18n/index.jsx';
 import { haptic } from '../../utils/haptics.js';
 
-export function LanguageModal({ open, onClose }) {
+export function LanguagePicker({ onClose }) {
   const { lang, setLanguage, languages, t } = useI18n();
+
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 z-[140] bg-sandal/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 26, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 18, scale: 0.96 }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-3xl card-royal p-5 border-2 border-gold-antique/55"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[85] flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label={t('common.language')}
+      onClick={onClose}
+    >
+      <motion.div
+        initial={{ scale: 0.94, opacity: 0, y: 12 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        exit={{ scale: 0.94, opacity: 0 }}
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-sm rounded-3xl bg-[#FAF4E8] border-2 border-[#D4AF37]/60 p-5 shadow-2xl"
+      >
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="font-serif text-xl font-bold text-[#3D0D1A]">{t('common.language')}</h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t('common.close')}
+            className="w-10 h-10 rounded-full flex items-center justify-center text-[#5A392C] hover:bg-black/5"
           >
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2 text-kumkum">
-                <Globe className="w-5 h-5" />
-                <h2 className="font-display text-2xl font-bold">{t('common.language')}</h2>
-              </div>
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5">
+          {languages.map((item) => {
+            const active = lang === item.code;
+            return (
               <button
+                key={item.code}
                 type="button"
-                onClick={onClose}
-                aria-label={t('common.close')}
-                className="tap-target rounded-full flex items-center justify-center text-sandal-soft hover:bg-kumkum/10"
+                onClick={() => {
+                  haptic(10);
+                  setLanguage(item.code);
+                  onClose();
+                }}
+                className={`min-h-[54px] px-3 py-2 rounded-2xl border-2 flex items-center justify-between transition ${
+                  active
+                    ? 'bg-[#7A1833] text-[#FAF3E3] border-[#D4AF37]'
+                    : 'bg-white text-[#2D1418] border-[#D4AF37]/30 hover:border-[#7A1833]/50'
+                }`}
               >
-                <X className="w-5 h-5" />
+                <div className="text-left">
+                  <div className="text-base font-semibold leading-tight">{item.native}</div>
+                  <div className={`text-[10px] ${active ? 'text-[#FBE9B2]' : 'text-[#7A5B4B]'}`}>{item.label}</div>
+                </div>
+                {active && <Check className="w-4 h-4 text-[#FBE9B2] shrink-0" />}
               </button>
-            </div>
-            <div className="grid grid-cols-2 gap-2.5">
-              {languages.map((l) => {
-                const active = l.code === lang;
-                return (
-                  <button
-                    key={l.code}
-                    type="button"
-                    onClick={() => {
-                      haptic(10);
-                      setLanguage(l.code);
-                      onClose();
-                    }}
-                    className={`tap-target rounded-2xl px-3 py-3 border text-center transition-all ${
-                      active
-                        ? 'bg-kumkum border-gold-bright text-ivory shadow-royal'
-                        : 'bg-ivory border-gold-antique/35 text-sandal hover:border-kumkum'
-                    }`}
-                  >
-                    <span className="block text-lg font-semibold" style={{ fontFamily: `"${l.font}", serif` }}>
-                      {l.native}
-                    </span>
-                    <span className="block text-[10px] uppercase tracking-widest opacity-70">{l.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+            );
+          })}
+        </div>
+      </motion.div>
+    </motion.div>
   );
 }

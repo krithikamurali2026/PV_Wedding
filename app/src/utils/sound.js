@@ -89,21 +89,48 @@ class WeddingSoundEngine {
     });
   }
 
+  unlock() {
+    this.ensureContext();
+  }
+
+  startNadaswaram() {
+    this.playNadaswaramSwell();
+  }
+
+  playPetals() {
+    this.playChime(1.12);
+  }
+
+  playKettimelam() {
+    this.playThavil();
+    setTimeout(() => this.playThavil(), 180);
+    setTimeout(() => this.playBell(), 120);
+  }
+
   // Play the user's real uploaded Nadaswaram & Thavil audio cleanly on lamp ignition!
   playNadaswaramSwell() {
     if (this.muted) return;
-    if (CONFIG.customNadaswaramUrl) {
-      if (!this.customAudio) {
-        this.customAudio = new Audio(CONFIG.customNadaswaramUrl);
-        this.customAudio.volume = 0.55;
-        this.customAudio.loop = true;
+    const url = CONFIG.audioUrl || '/audio/nadaswaram.mp3';
+    if (url) {
+      try {
+        if (!this.customAudio) {
+          this.customAudio = new Audio(url);
+          this.customAudio.volume = 0.5;
+          this.customAudio.loop = true;
+          this.customAudio.onerror = () => {
+            this.customAudio = null;
+          };
+        }
+        this.customAudio.currentTime = 0;
+        const p = this.customAudio.play();
+        if (p && typeof p.then === 'function') {
+          p.catch(() => this.playFallbackDrone());
+        }
+        return;
+      } catch {
+        this.playFallbackDrone();
+        return;
       }
-      this.customAudio.currentTime = 0;
-      const p = this.customAudio.play();
-      if (p && typeof p.then === 'function') {
-        p.catch(() => this.playFallbackDrone());
-      }
-      return;
     }
     this.playFallbackDrone();
   }
