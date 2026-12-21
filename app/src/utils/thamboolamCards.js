@@ -390,3 +390,205 @@ export async function renderSealedLetterCard({ guestName = 'Guest', formattedDat
 
   return canvas.toDataURL('image/png');
 }
+
+/**
+ * Consolidated Single-Image Thamboolam Keepsake Collage (1080×1920 PNG — NO .zip!).
+ * Combines header, Mallipoo Jasmine Photo Frame, Blessing Card, Betel Wish, Sealed Letter,
+ * Brass Thattu thumbnail, and Manjal-Kumkum auspicious seal in one WhatsApp-ready card.
+ */
+export async function renderThamboolamCollage({
+  guestName = 'Dear Guest',
+  blessing = '',
+  fortune = '',
+  selfieData = '',
+  formattedDate = '',
+  lang = 'en',
+  fontForCanvas,
+}) {
+  await ensureLanguageFontLoaded(lang);
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1920;
+  const ctx = canvas.getContext('2d');
+
+  // Rich Kanjeevaram silk backdrop
+  const bg = ctx.createLinearGradient(0, 0, 0, 1920);
+  bg.addColorStop(0, '#2B0713');
+  bg.addColorStop(0.5, '#4A0D20');
+  bg.addColorStop(1, '#22050E');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 1080, 1920);
+
+  const diamondBg = await loadImage('/opening/parts/kolam-diamond-gold.webp');
+  if (diamondBg) {
+    ctx.save();
+    ctx.globalAlpha = 0.08;
+    ctx.drawImage(diamondBg, 100, 360, 880, 880);
+    ctx.restore();
+  }
+
+  // Ornate gold double frame
+  ctx.strokeStyle = '#E6C76B';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(36, 36, 1008, 1848);
+  ctx.strokeStyle = 'rgba(230,199,107,0.45)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(54, 54, 972, 1812);
+  drawCornerDiamond(ctx, 54, 54, 11);
+  drawCornerDiamond(ctx, 1026, 54, 11);
+  drawCornerDiamond(ctx, 54, 1866, 11);
+  drawCornerDiamond(ctx, 1026, 1866, 11);
+
+  // Header
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#F6DA84';
+  ctx.font = '600 34px "Noto Serif Tamil", serif';
+  ctx.fillText('மங்கள தாம்பூலம்', 540, 122);
+  ctx.fillStyle = '#FFF9EC';
+  ctx.font = '700 66px "Cormorant Garamond", serif';
+  ctx.fillText(`${CONFIG.brideName} & ${CONFIG.groomName}`, 540, 196);
+  ctx.fillStyle = '#FCEBB9';
+  ctx.font = '600 28px "Inter", sans-serif';
+  ctx.fillText(`Digital Thamboolam · For ${guestName}`, 540, 242);
+  ctx.fillStyle = 'rgba(255,245,224,0.82)';
+  ctx.font = '500 22px "Inter", sans-serif';
+  ctx.fillText(formattedDate || 'Wednesday, 20 January 2027', 540, 278);
+
+  // Centerpiece: Mallipoo Jasmine Photo Frame
+  const fx = 160;
+  const fy = 330;
+  const fw = 760;
+  const fh = 690;
+  ctx.fillStyle = '#FAF4E8';
+  ctx.fillRect(fx - 16, fy - 16, fw + 32, fh + 32);
+
+  const mainSrc = selfieData || CONFIG.coupleAssets.finalPortrait || '/couple/couple-final.jpg';
+  const mainImg = await loadImage(mainSrc);
+  if (mainImg) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(fx, fy, fw, fh);
+    ctx.clip();
+    const ir = mainImg.width / mainImg.height;
+    const br = fw / fh;
+    let dw, dh, dx, dy;
+    if (selfieData) {
+      if (ir > br) { dh = fh; dw = dh * ir; } else { dw = fw; dh = dw / ir; }
+      dx = fx + (fw - dw) / 2;
+      dy = fy + (fh - dh) * 0.22;
+    } else {
+      if (ir > br) { dw = fw * 0.94; dh = dw / ir; } else { dh = fh * 0.96; dw = dh * ir; }
+      dx = fx + (fw - dw) / 2;
+      dy = fy + fh - dh;
+    }
+    ctx.drawImage(mainImg, dx, dy, dw, dh);
+    ctx.restore();
+  }
+  drawJasmineGarlandFrame(ctx, fx, fy, fw, fh);
+
+  // Middle Row: Blessing Card (left) + Betel Wish & Note (right)
+  const cardY = 1085;
+  const cardH = 395;
+  const drawPanel = (x, y, w, h, fill) => {
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 24);
+    ctx.fill();
+    ctx.strokeStyle = '#E6C76B';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  };
+
+  // Left panel: Blessing Card
+  drawPanel(78, cardY, 444, cardH, 'rgba(255, 248, 234, 0.96)');
+  const roundGold = await loadImage('/opening/parts/kolam-round-gold.webp');
+  if (roundGold) {
+    ctx.drawImage(roundGold, 225, cardY + 26, 150, 150);
+  }
+  ctx.fillStyle = '#7A1833';
+  ctx.font = '700 32px "Cormorant Garamond", serif';
+  ctx.fillText('Blessing Card', 300, cardY + 216);
+  ctx.fillStyle = '#3D1E18';
+  ctx.font = `500 24px ${fontForCanvas ? fontForCanvas(lang) : '"Cormorant Garamond", serif'}`;
+  let by = cardY + 258;
+  wrapText(ctx, blessing || CONFIG.blessings[0], 392).slice(0, 4).forEach((ln) => {
+    ctx.fillText(ln, 300, by);
+    by += 32;
+  });
+
+  // Right panel: Sealed Letter & Betel Wish
+  drawPanel(558, cardY, 444, cardH, 'rgba(255, 248, 234, 0.96)');
+  ctx.fillStyle = '#15595E';
+  ctx.font = '700 32px "Cormorant Garamond", serif';
+  ctx.fillText('A Note for You', 780, cardY + 62);
+  ctx.fillStyle = '#2B1E18';
+  ctx.font = 'italic 24px "Cormorant Garamond", serif';
+  let fy2 = cardY + 114;
+  wrapText(ctx, `“${fortune || CONFIG.fortunes[0]}”`, 392).slice(0, 3).forEach((ln) => {
+    ctx.fillText(ln, 780, fy2);
+    fy2 += 32;
+  });
+  ctx.strokeStyle = 'rgba(212,175,55,0.55)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(640, cardY + 215);
+  ctx.lineTo(920, cardY + 215);
+  ctx.stroke();
+  ctx.fillStyle = '#5A2D24';
+  ctx.font = '500 21px "Inter", sans-serif';
+  let ny = cardY + 252;
+  wrapText(ctx, CONFIG.thankYouNote, 392).slice(0, 4).forEach((ln) => {
+    ctx.fillText(ln, 780, ny);
+    ny += 28;
+  });
+
+  // Bottom Keepsake Strip: Brass Thattu + Manjal & Kumkum + Signature
+  drawPanel(78, 1525, 924, 240, 'rgba(24, 6, 12, 0.72)');
+  const thattu = await loadImage('/thamboolam/thattu.jpg');
+  if (thattu) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(108, 1554, 238, 182, 18);
+    ctx.clip();
+    ctx.drawImage(thattu, 108, 1554, 238, 182);
+    ctx.restore();
+    ctx.strokeStyle = '#E6C76B';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.roundRect(108, 1554, 238, 182, 18);
+    ctx.stroke();
+  }
+
+  // Two tiny glowing Manjal & Kumkum bowls
+  const drawBowl = (cx, cy, c1, c2, lbl) => {
+    const g = ctx.createRadialGradient(cx - 10, cy - 10, 4, cx, cy, 42);
+    g.addColorStop(0, c1);
+    g.addColorStop(1, c2);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 42, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#E6C76B';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.fillStyle = '#FCEBB9';
+    ctx.font = '600 18px "Inter", sans-serif';
+    ctx.fillText(lbl, cx, cy + 68);
+  };
+  drawBowl(440, 1632, '#FFE05C', '#B8780C', 'Manjal');
+  drawBowl(555, 1632, '#E3304F', '#7E091E', 'Kumkum');
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#F6DA84';
+  ctx.font = 'italic 30px "Cormorant Garamond", serif';
+  ctx.fillText('With love & gratitude,', 800, 1626);
+  ctx.fillStyle = '#FFF9EC';
+  ctx.font = '700 38px "Cormorant Garamond", serif';
+  ctx.fillText(`${CONFIG.brideName} & ${CONFIG.groomName}`, 800, 1678);
+
+  ctx.fillStyle = 'rgba(255,244,218,0.72)';
+  ctx.font = '500 20px "Inter", sans-serif';
+  ctx.fillText('Saved from our digital thamboolam keepsake', 540, 1826);
+
+  return canvas.toDataURL('image/png');
+}

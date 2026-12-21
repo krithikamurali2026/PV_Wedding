@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, History, KeyRound, LogOut, Sparkles, UserCheck, Palette, Clock, Camera } from 'lucide-react';
 import { CONFIG } from '../../config.js';
-import { AvatarRenderer } from '../art/AvatarRenderer.jsx';
 import { compressImageFile } from '../../utils/imageUtils.js';
 import {
   getGuestProfile,
@@ -20,14 +19,14 @@ const THEMES = [
   { id: 'gold', label: 'Dawn Gold', swatch: 'from-[#B8841B] to-[#7A530B]' },
 ];
 
-/** Curated Traditional South Indian Avatar Presets (Women, Men, Elders, Kids) */
+/** Curated Realistic Traditional South Indian Portrait Avatars (ZERO age labels!) */
 const AVATAR_PRESETS = [
-  { id: 'woman_silk', label: 'Woman', cfg: { skin: '#C68A63', hair: 'bun', outfit: 'saree', outfitColor: '#8B1E3F', accentColor: '#D4AF37', jasmine: true, mark: 'bindi' } },
-  { id: 'man_veshti', label: 'Man', cfg: { skin: '#C68A63', hair: 'short', outfit: 'veshti', outfitColor: '#D4AF37', accentColor: '#8B1E3F', jasmine: false, jewellery: 'none', mark: 'tilak' } },
-  { id: 'aunty_gold', label: 'Elder (F)', cfg: { skin: '#A86D48', hair: 'bun', hairColor: '#3B2820', outfit: 'saree', outfitColor: '#1D6B80', accentColor: '#D4AF37', jasmine: true, glasses: 'round', mark: 'bindi' } },
-  { id: 'uncle_kurta', label: 'Elder (M)', cfg: { skin: '#A86D48', hair: 'short', hairColor: '#7E7E7E', outfit: 'kurta', outfitColor: '#FBF8F3', accentColor: '#D4AF37', jasmine: false, jewellery: 'none', glasses: 'round', mark: 'vibhuti' } },
-  { id: 'girl_pavadai', label: 'Girl', cfg: { skin: '#D49E76', hair: 'long', outfit: 'lehenga', outfitColor: '#C25B28', accentColor: '#D4AF37', jasmine: true, mark: 'bindi' } },
-  { id: 'boy_kurta', label: 'Boy', cfg: { skin: '#D49E76', hair: 'curly', outfit: 'kurta', outfitColor: '#112A22', accentColor: '#D4AF37', jasmine: false, jewellery: 'none', mark: 'none' } },
+  { id: 'emerald_saree', label: 'Silk', url: '/avatars/avatar-1.webp' },
+  { id: 'ivory_veshti', label: 'Ivory', url: '/avatars/avatar-2.webp' },
+  { id: 'gold_saree', label: 'Gold', url: '/avatars/avatar-3.webp' },
+  { id: 'cream_kurta', label: 'Kurta', url: '/avatars/avatar-4.webp' },
+  { id: 'teal_pavadai', label: 'Teal', url: '/avatars/avatar-5.webp' },
+  { id: 'maroon_kurta', label: 'Ruby', url: '/avatars/avatar-6.webp' },
 ];
 
 function formatWhen(iso) {
@@ -55,7 +54,7 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
   const [team, setTeam] = useState(existingProfile.team || 'bride');
   const [themeAccent, setThemeAccent] = useState(existingProfile.themeAccent || 'maroon');
   const [selfieData, setSelfieData] = useState(existingProfile.selfieData || '');
-  const [selectedAvatar, setSelectedAvatar] = useState(existingProfile.avatar || AVATAR_PRESETS[0].cfg);
+  const [selectedAvatarUrl, setSelectedAvatarUrl] = useState(existingProfile.avatarUrl || AVATAR_PRESETS[0].url);
   const [errorMsg, setErrorMsg] = useState('');
   const [statusMsg, setStatusMsg] = useState('');
 
@@ -84,7 +83,7 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
     }
     const updated = saveGuestProfile({
       selfieData: selfieData || '',
-      avatar: selectedAvatar,
+      avatarUrl: selfieData ? '' : selectedAvatarUrl,
     });
     haptic(15);
     setStatusMsg(res.isReturning ? 'Welcome back! Your history is restored.' : 'Profile saved for future visits!');
@@ -150,12 +149,12 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
         className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FAF4E8] border-2 border-[#D4AF37]/75 p-5 sm:p-6 shadow-[0_24px_60px_rgba(0,0,0,0.48)]"
       >
         <div className="flex flex-col items-center text-center">
-          <div className="w-16 h-16 mb-2 rounded-full overflow-hidden bg-white border-2 border-[#D4AF37] shadow-md flex items-center justify-center">
-            {selfieData ? (
-              <img src={selfieData} alt="Your portrait" className="w-full h-full object-cover" />
-            ) : (
-              <AvatarRenderer config={selectedAvatar} size={58} />
-            )}
+          <div className="w-20 h-20 mb-2 rounded-full overflow-hidden bg-[#FAF4E8] border-2 border-[#D4AF37] shadow-lg flex items-center justify-center">
+            <img
+              src={selfieData || selectedAvatarUrl}
+              alt="Your selected portrait"
+              className="w-full h-full object-cover object-top"
+            />
           </div>
           <h2 id="guest-portal-heading" className="font-serif text-2xl font-bold text-[#3D0D1A]">
             {isSignedIn && tab === 'history' ? `Welcome back, ${existingProfile.name}` : 'Sign in to the Portal'}
@@ -278,14 +277,14 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
               </div>
               <div className="grid grid-cols-6 gap-1.5">
                 {AVATAR_PRESETS.map((preset) => {
-                  const active = !selfieData && selectedAvatar?.outfit === preset.cfg.outfit && selectedAvatar?.hair === preset.cfg.hair && selectedAvatar?.outfitColor === preset.cfg.outfitColor;
+                  const active = !selfieData && selectedAvatarUrl === preset.url;
                   return (
                     <button
                       key={preset.id}
                       type="button"
                       onClick={() => {
                         setSelfieData('');
-                        setSelectedAvatar(preset.cfg);
+                        setSelectedAvatarUrl(preset.url);
                         haptic(8);
                       }}
                       title={preset.label}
@@ -295,8 +294,14 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
                         backgroundColor: active ? '#FAF0E2' : '#FAF4E8',
                       }}
                     >
-                      <AvatarRenderer config={preset.cfg} size={36} />
-                      <span className="text-[8.5px] font-semibold text-[#3D0D1A] leading-none mt-0.5 truncate w-full text-center">
+                      <span className="w-10 h-10 rounded-full overflow-hidden border border-[#D4AF37]/50 block bg-[#FAF4E8]">
+                        <img
+                          src={preset.url}
+                          alt={preset.label}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </span>
+                      <span className="text-[9px] font-semibold text-[#3D0D1A] leading-tight mt-1 text-center w-full truncate">
                         {preset.label}
                       </span>
                     </button>

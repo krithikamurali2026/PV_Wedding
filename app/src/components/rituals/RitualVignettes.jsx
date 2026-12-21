@@ -4,32 +4,32 @@ import { motion } from 'framer-motion';
 /**
  * Ambient Tamil Wedding Ritual Vignettes
  * ---------------------------------------
- * Rituals live as delicate motion woven throughout the site (never as a
- * separate tab or carousel):
- *  - OonjalSwayVignette   : gentle swing motif on the RSVP header
+ *  - OonjalSwayVignette   : Real Padhu & Venkat sitting together on the carved teakwood
+ *                           Oonjal swing with brass chains, jasmine, roses & marigolds!
  *  - LampLightVignette    : flickering kuthuvilakku when a wish is pinned
  *  - SaptapadiLoader      : seven gentle sacred footsteps as a loader
  *  - ArundhatiTwinkle     : twin golden stars twinkling on the Thank-You screen
  */
 
 export function OonjalSwayVignette({ className = '', size = 'md' }) {
-  const dim =
+  const widthCls =
     size === 'lg'
-      ? 'w-44 sm:w-52'
+      ? 'w-52 sm:w-60'
       : size === 'sm'
-      ? 'w-28 sm:w-32'
-      : 'w-36 sm:w-44';
+      ? 'w-32 sm:w-36'
+      : 'w-44 sm:w-52';
+
   return (
     <motion.div
-      className={`inline-flex flex-col items-center pointer-events-none select-none ${dim} ${className}`}
-      animate={{ rotate: [-2.2, 2.2, -2.2] }}
-      transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut' }}
+      className={`inline-flex flex-col items-center pointer-events-none select-none ${widthCls} ${className}`}
+      animate={{ rotate: [-2.4, 2.4, -2.4] }}
+      transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
       style={{ transformOrigin: '50% 0%' }}
     >
-      <div className="relative w-full aspect-[3/4] rounded-[24px] overflow-hidden border-2 border-[#E6C76B]/75 shadow-[0_14px_32px_rgba(0,0,0,0.42)] bg-[#FAF4E8]">
+      <div className="relative w-full aspect-[3/4] rounded-[26px] overflow-hidden border-[2.5px] border-[#E6C76B]/85 shadow-[0_14px_34px_rgba(0,0,0,0.42)] bg-[#FAF4E8]">
         <img
           src="/couple/oonjal-couple.webp"
-          alt="Padhu and Venkat smiling together on the temple oonjal swing"
+          alt="Padhu and Venkat smiling together on their carved teakwood oonjal swing"
           className="w-full h-full object-cover object-top"
         />
       </div>

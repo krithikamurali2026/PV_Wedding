@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, Gift, Archive, Sparkles } from 'lucide-react';
+import { Check, Gift, ImageDown, Sparkles, RotateCcw } from 'lucide-react';
 import { useI18n } from '../../i18n/index.jsx';
 import { sound } from '../../utils/sound.js';
 import { haptic } from '../../utils/haptics.js';
@@ -16,13 +16,19 @@ const GIFTS = [
 
 export function ThamboolamTray({
   guestName = 'Dear Guest',
+  dateLabel = '',
   openedIds = [],
   onOpenGift,
+  onResetToday,
   onDownloadAll,
   downloadingAll = false,
 }) {
   const { t } = useI18n();
   const [unwrapped, setUnwrapped] = useState(openedIds.length > 0);
+
+  useEffect(() => {
+    setUnwrapped(openedIds.length > 0);
+  }, [dateLabel]);
 
   const handleUnwrap = () => {
     haptic(20);
@@ -121,17 +127,32 @@ export function ThamboolamTray({
         </AnimatePresence>
       </div>
 
-      {/* Progress Counter */}
-      <div className="flex items-center justify-between px-1">
+      {/* Progress Counter + Fresh Daily Event Indicator */}
+      <div className="flex items-center justify-between px-1 gap-2">
         <span className="text-xs font-semibold uppercase tracking-wider text-[#7A1833]">
           {t('takeHome.progress', { count: openedIds.length })}
         </span>
-        {openedIds.length === 6 && (
-          <span className="text-xs font-bold text-[#15636E]">
-            {t('takeHome.completeTitle')}
+        {dateLabel && (
+          <span className="text-[11px] font-medium text-[#5A392C] px-2.5 py-0.5 rounded-full bg-white border border-[#D4AF37]/40">
+            {dateLabel}
           </span>
         )}
       </div>
+      {openedIds.length === 6 && onResetToday && (
+        <div className="flex items-center justify-between px-3 py-2 rounded-2xl bg-[#15595E]/10 border border-[#15595E]/30">
+          <span className="text-xs font-bold text-[#15595E]">{t('takeHome.completeTitle')}</span>
+          <button
+            type="button"
+            onClick={() => {
+              setUnwrapped(false);
+              onResetToday();
+            }}
+            className="text-xs font-semibold text-[#7A1833] inline-flex items-center gap-1 underline"
+          >
+            <RotateCcw className="w-3.5 h-3.5" /> Wrap fresh again
+          </button>
+        </div>
+      )}
 
       {/* 6 Interactive Gifts Grid */}
       <div className="grid grid-cols-2 gap-3">
@@ -170,15 +191,15 @@ export function ThamboolamTray({
         })}
       </div>
 
-      {/* Complete Celebration & ZIP Bundle Download */}
+      {/* Complete Celebration & Single Keepsake Collage Image Download (NO .zip!) */}
       <button
         type="button"
         onClick={onDownloadAll}
         disabled={downloadingAll}
         className="w-full min-h-[54px] rounded-full bg-gradient-to-r from-[#15595E] to-[#112A22] text-[#FAF3E3] font-semibold text-sm border border-[#E6C76B]/55 shadow-lg flex items-center justify-center gap-2 disabled:opacity-50"
       >
-        <Archive className="w-4 h-4 text-[#E6C76B]" />
-        {downloadingAll ? t('common.loading') : t('takeHome.downloadAllZip')}
+        <ImageDown className="w-4 h-4 text-[#E6C76B]" />
+        {downloadingAll ? 'Creating your keepsake card…' : 'Save Full Thamboolam Card (Image)'}
       </button>
     </div>
   );

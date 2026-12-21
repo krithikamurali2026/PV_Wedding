@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { X, Download, Camera, Sparkles, RefreshCw } from 'lucide-react';
-import { CONFIG } from '../config.js';
+import { CONFIG, getIstDateParts } from '../config.js';
 import { useI18n } from '../i18n/index.jsx';
 import { getStored, setStored, getGuestProfile, saveGuestProfile } from '../utils/storage.js';
 import { MandapamScene } from '../components/mandapam/MandapamScene.jsx';
 import { ThamboolamTray } from '../components/thamboolam/ThamboolamTray.jsx';
 import { AvatarRenderer } from '../components/art/AvatarRenderer.jsx';
-import { renderBlessingCard, renderDigiPolaroid, renderSealedLetterCard } from '../utils/thamboolamCards.js';
+import { renderBlessingCard, renderDigiPolaroid, renderThamboolamCollage } from '../utils/thamboolamCards.js';
 import { compressImageFile } from '../utils/imageUtils.js';
 import { haptic } from '../utils/haptics.js';
 
@@ -15,12 +15,22 @@ export function TakeHomePage({ guestName = '' }) {
   const profile = getGuestProfile();
   const displayName = guestName || profile.name || 'Dear Guest';
 
-  const [openedIds, setOpenedIds] = useState(() => getStored('wedding_thamboolam_opened', []));
+  // Daily key so guests automatically receive a FRESH Thamboolam once per event date!
+  const todayKey = getIstDateParts();
+  const storageKey = `wedding_thamboolam_opened_${todayKey}`;
+  const todayReadable = new Date(`${todayKey}T12:00:00+05:30`).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+
+  const [openedIds, setOpenedIds] = useState(() => getStored(storageKey, []));
   const [activeGift, setActiveGift] = useState(null);
   const [selfieData, setSelfieData] = useState(profile.selfieData || '');
   const [polaroidUrl, setPolaroidUrl] = useState('');
   const [blessingIdx, setBlessingIdx] = useState(displayName.length % Math.max(1, CONFIG.blessings.length));
   const [blessingUrl, setBlessingUrl] = useState('');
+  const [collageUrl, setCollageUrl] = useState('');
   const [tilakApplied, setTilakApplied] = useState(false);
   const [downloadingAll, setDownloadingAll] = useState(false);
 
@@ -28,9 +38,16 @@ export function TakeHomePage({ guestName = '' }) {
     setOpenedIds((prev) => {
       if (prev.includes(id)) return prev;
       const next = [...prev, id];
-      setStored('wedding_thamboolam_opened', next);
+      setStored(storageKey, next);
       return next;
     });
+  };
+
+  const handleResetToday = () => {
+    setOpenedIds([]);
+    setStored(storageKey, []);
+    setCollageUrl('');
+    haptic(12);
   };
 
   const buildBlessing = async (idx) => {
@@ -112,51 +129,32 @@ export function TakeHomePage({ guestName = '' }) {
     a.click();
   };
 
-  const handleDownloadAll = async () => {
+  const fortune = CONFIG.fortunes[displayName.length % CONFIG.fortunes.length] || CONFIG.blessings[0];
+
+  // Consolidated single keepsake collage PNG (replaces .zip completely!)
+  const handleDownloadCollage = async () => {
     setDownloadingAll(true);
     try {
-      const JSZip = (await import('jszip')).default;
-      const zip = new JSZip();
-
-      const bUrl =
-        blessingUrl ||
-        (await renderBlessingCard({
-          guestName: displayName,
-          blessing: CONFIG.blessings[blessingIdx % CONFIG.blessings.length],
-          lang,
-          fontForCanvas,
-          formattedDate,
-        }));
-      const pUrl =
-        polaroidUrl ||
-        (await renderDigiPolaroid({
-          guestName: displayName,
-          selfieData,
-          hasJasmineSprig: true,
-          formattedDate,
-        }));
-      const lUrl = await renderSealedLetterCard({ guestName: displayName, formattedDate });
-
-      zip.file('Blessing-Card.png', bUrl.split(',')[1], { base64: true });
-      zip.file('Mallipoo-Photo-Frame.png', pUrl.split(',')[1], { base64: true });
-      zip.file('Letter-from-Padhu-Venkat.png', lUrl.split(',')[1], { base64: true });
-
-      const w1 = await fetch(CONFIG.coupleAssets.wallpaper1 || '/couple/wallpaper-emerald.jpg').then((r) => r.blob()).catch(() => null);
-      const w2 = await fetch(CONFIG.coupleAssets.wallpaper2 || '/couple/wallpaper-maroon.jpg').then((r) => r.blob()).catch(() => null);
-      if (w1) zip.file('Wallpaper-Emerald.jpg', w1);
-      if (w2) zip.file('Wallpaper-Maroon.jpg', w2);
-
-      const blob = await zip.generateAsync({ type: 'blob' });
-      const u = URL.createObjectURL(blob);
-      downloadDataUrl(u, `Thamboolam-${displayName.replace(/\s+/g, '-')}.zip`);
-      setTimeout(() => URL.revokeObjectURL(u), 4000);
+      const blessing =
+        CONFIG.blessings[blessingIdx % Math.max(1, CONFIG.blessings.length)] ||
+        'May your home always be blessed with happiness, good health, and lasting peace.';
+      const url = await renderThamboolamCollage({
+        guestName: displayName,
+        blessing,
+        fortune,
+        selfieData,
+        formattedDate,
+        lang,
+        fontForCanvas,
+      });
+      setCollageUrl(url);
+      setActiveGift('collage');
+      downloadDataUrl(url, `Thamboolam-${displayName.replace(/\s+/g, '-')}-${todayKey}.png`);
       haptic(25);
     } finally {
       setDownloadingAll(false);
     }
   };
-
-  const fortune = CONFIG.fortunes[displayName.length % CONFIG.fortunes.length] || CONFIG.blessings[0];
 
   return (
     <div className="min-h-screen bg-[#FAF4E8] pb-28">
@@ -171,15 +169,20 @@ export function TakeHomePage({ guestName = '' }) {
           <p className="mt-1 text-sm text-[#5A392C] font-medium">
             Our thamboolam tradition presented digitally to you.
           </p>
+          <p className="mt-1.5 text-[11px] text-[#7A5B4B]">
+            Receive a fresh silk-wrapped thamboolam on each celebration day.
+          </p>
         </div>
       </MandapamScene>
 
       <div className="max-w-lg mx-auto px-4 mt-2 space-y-6">
         <ThamboolamTray
           guestName={displayName}
+          dateLabel={`Today · ${todayReadable}`}
           openedIds={openedIds}
           onOpenGift={handleOpenGift}
-          onDownloadAll={handleDownloadAll}
+          onResetToday={handleResetToday}
+          onDownloadAll={handleDownloadCollage}
           downloadingAll={downloadingAll}
         />
 
@@ -222,7 +225,7 @@ export function TakeHomePage({ guestName = '' }) {
         </section>
       </div>
 
-      {/* Active Gift Reveal Modal */}
+      {/* Active Gift / Full Collage Preview Modal */}
       {activeGift && (
         <div
           className="fixed inset-0 z-[90] flex items-center justify-center p-4"
@@ -239,7 +242,25 @@ export function TakeHomePage({ guestName = '' }) {
               </button>
             </div>
 
-            {/* 1. Coconut → Royal Blessing Card (NO explicit Sikku Kolam label!) */}
+            {activeGift === 'collage' && collageUrl && (
+              <>
+                <h3 className="font-serif text-2xl font-bold text-[#3D0D1A]">Your Thamboolam Card</h3>
+                <p className="mt-0.5 text-xs text-[#6B4A3A]">One image with all your blessings, frame &amp; note — ready to keep or share!</p>
+                <img
+                  src={collageUrl}
+                  alt="Consolidated Thamboolam keepsake collage"
+                  className="mx-auto mt-3 w-full max-w-[260px] rounded-2xl shadow-xl border border-[#D4AF37]/60"
+                />
+                <button
+                  type="button"
+                  onClick={() => downloadDataUrl(collageUrl, `Thamboolam-${displayName.replace(/\s+/g, '-')}-${todayKey}.png`)}
+                  className="mt-4 min-h-[46px] px-6 rounded-full bg-[#7A1833] text-[#FFF8EB] text-sm font-semibold inline-flex items-center gap-1.5 shadow"
+                >
+                  <Download className="w-4 h-4" /> Save Image Again
+                </button>
+              </>
+            )}
+
             {activeGift === 'coconut' && (
               <>
                 <h3 className="font-serif text-2xl font-bold text-[#3D0D1A]">Blessing Card</h3>
@@ -273,7 +294,6 @@ export function TakeHomePage({ guestName = '' }) {
               </>
             )}
 
-            {/* 2. Betel Leaves & Nuts → Auspicious Wish */}
             {activeGift === 'betel' && (
               <div className="py-3">
                 <span className="text-4xl block mb-2">🍃</span>
@@ -284,7 +304,6 @@ export function TakeHomePage({ guestName = '' }) {
               </div>
             )}
 
-            {/* 3. Manjal & Kumkum — Proper Traditional Interactive Ritual */}
             {activeGift === 'kumkum' && (
               <div className="py-2">
                 <h3 className="font-serif text-2xl font-bold text-[#3D0D1A]">Manjal &amp; Kumkum</h3>
@@ -292,7 +311,6 @@ export function TakeHomePage({ guestName = '' }) {
                   Auspicious turmeric (Manjal) &amp; vermilion (Kumkum) blessing for good health, harmony, and prosperity.
                 </p>
 
-                {/* Two gleaming brass bowls */}
                 <div className="mt-4 flex items-center justify-center gap-6">
                   <div className="flex flex-col items-center">
                     <div
@@ -315,12 +333,11 @@ export function TakeHomePage({ guestName = '' }) {
                   </div>
                 </div>
 
-                {/* Live avatar / guest preview receiving blessing tilak */}
                 <div className="mt-5 flex flex-col items-center">
                   <div className="relative p-2 rounded-full bg-white border-2 border-[#D4AF37]/60 shadow-md">
-                    {selfieData ? (
+                    {selfieData || profile.avatarUrl ? (
                       <div className="relative w-24 h-24 rounded-full overflow-hidden">
-                        <img src={selfieData} alt={displayName} className="w-full h-full object-cover" />
+                        <img src={selfieData || profile.avatarUrl} alt={displayName} className="w-full h-full object-cover object-top" />
                         {tilakApplied && (
                           <span
                             className="absolute top-[28%] left-1/2 -translate-x-1/2 w-3 h-3 rounded-full shadow"
@@ -348,7 +365,6 @@ export function TakeHomePage({ guestName = '' }) {
               </div>
             )}
 
-            {/* 4. Mallipoo Jasmine — Full Lush Jasmine Frame around Photo/Couple */}
             {activeGift === 'jasmine' && (
               <>
                 <h3 className="font-serif text-2xl font-bold text-[#3D0D1A]">Mallipoo Jasmine</h3>
@@ -383,7 +399,6 @@ export function TakeHomePage({ guestName = '' }) {
               </>
             )}
 
-            {/* 5. Glass Bangles → Wallpapers */}
             {activeGift === 'bangles' && (
               <>
                 <h3 className="font-serif text-2xl font-bold text-[#3D0D1A] mb-3">{t('takeHome.gift5Title')}</h3>
@@ -403,7 +418,6 @@ export function TakeHomePage({ guestName = '' }) {
               </>
             )}
 
-            {/* 6. Sealed Letter */}
             {activeGift === 'letter' && (
               <div className="py-2">
                 <h3 className="font-serif text-2xl font-bold text-[#3D0D1A]">{t('takeHome.gift6Title')}</h3>

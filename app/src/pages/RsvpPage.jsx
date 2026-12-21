@@ -102,6 +102,7 @@ export function RsvpPage({ guestName = '', onUpdateGuestName }) {
       attending,
       foodNote: foodNote.trim(),
       selfieData: photoPreview || '',
+      avatarUrl: profile.avatarUrl || '',
       avatar: profile.avatar || null,
       checkedIn,
       updatedAt: new Date().toISOString(),
@@ -467,8 +468,8 @@ export function RsvpPage({ guestName = '', onUpdateGuestName }) {
                         isGroom ? 'border-[#217C89] bg-[#15636E]' : 'border-[#D4AF37] bg-[#7A1833]'
                       }`}
                     >
-                      {g.selfieData ? (
-                        <img src={g.selfieData} alt={g.name} className="w-full h-full object-cover" />
+                      {g.selfieData || g.avatarUrl ? (
+                        <img src={g.selfieData || g.avatarUrl} alt={g.name} className="w-full h-full object-cover object-top" />
                       ) : g.avatar ? (
                         <AvatarRenderer config={g.avatar} size={58} />
                       ) : (
