@@ -1,0 +1,24 @@
+{
+  "bride": {
+    "outW": 468,
+    "outH": 1080,
+    "files": {
+      "hold": "bride-3q-hold.webp",
+      "lift": "bride-3q-lift.webp",
+      "bow": "bride-3q-bow.webp"
+    },
+    "feetXNorm": 0.3099,
+    "feetYNorm": 0.9867
+  },
+  "groom": {
+    "outW": 524,
+    "outH": 1080,
+    "files": {
+      "hold": "groom-3q-hold.webp",
+      "lift": "groom-3q-lift.webp",
+      "bow": "groom-3q-bow.webp"
+    },
+    "feetXNorm": 0.6533,
+    "feetYNorm": 0.9874
+  }
+}

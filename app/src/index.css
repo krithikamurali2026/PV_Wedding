@@ -208,3 +208,14 @@ html.lite-mode *::after {
   outline: 2px solid #7A1833;
   outline-offset: 2px;
 }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Guest-customized accent theme */
+html[data-portal-theme='emerald'] body {
+  background: linear-gradient(180deg, #F3FAF8 0%, #E7F4F1 50%, #DCECE7 100%);
+}
+html[data-portal-theme='gold'] body {
+  background: linear-gradient(180deg, #FCF8EC 0%, #F7EED7 50%, #EFE2C0 100%);
+}

@@ -1,38 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, Images, MessageSquareHeart, Gift, Play, ExternalLink, RotateCcw, Sparkles } from 'lucide-react';
-import { CONFIG, ENV, isWeddingDayActive } from '../config.js';
+import { Users, Images, MessageSquareHeart, Gift, Play, ExternalLink, RotateCcw, Sparkles } from 'lucide-react';
+import { CONFIG, ENV } from '../config.js';
 import { useI18n } from '../i18n/index.jsx';
 import { MandapamScene } from '../components/mandapam/MandapamScene.jsx';
 import { SikkuKolam } from '../components/art/SikkuKolam.jsx';
+import { LiveCountdown } from '../components/ui/LiveCountdown.jsx';
 import { ExtrasSection } from './ExtrasSection.jsx';
 import { sound } from '../utils/sound.js';
 import { haptic } from '../utils/haptics.js';
 
-function getCountdown() {
-  const targetMs = new Date(CONFIG.countdownTargetISO).getTime();
-  const diff = targetMs - Date.now();
-  if (diff <= 0) return { days: 0, hours: 0, mins: 0, secs: 0, arrived: true };
-  const days = Math.floor(diff / 86400000);
-  const hours = Math.floor((diff % 86400000) / 3600000);
-  const mins = Math.floor((diff % 3600000) / 60000);
-  const secs = Math.floor((diff % 60000) / 1000);
-  return { days, hours, mins, secs, arrived: false };
-}
-
 export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
   const { t, formattedDate } = useI18n();
-  const [cd, setCd] = useState(() => getCountdown());
   const [petals, setPetals] = useState([]);
   const [videoPlaying, setVideoPlaying] = useState(false);
   const [eggTaps, setEggTaps] = useState(0);
   const [showEgg, setShowEgg] = useState(false);
-  const weddingDay = isWeddingDayActive();
-
-  useEffect(() => {
-    const id = setInterval(() => setCd(getCountdown()), CONFIG.hasMuhurthamTime ? 1000 : 60000);
-    return () => clearInterval(id);
-  }, []);
 
   const triggerPetals = () => {
     haptic(15);
@@ -59,7 +42,7 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
   const openDriveUrl = driveId ? `https://drive.google.com/file/d/${driveId}/view` : '';
 
   const startCards = [
-    { id: 'rsvp', num: '1', icon: MapPin, title: t('startHere.card1Title'), desc: t('startHere.card1Desc'), accent: 'from-[#15595E] to-[#112A22]' },
+    { id: 'rsvp', num: '1', icon: Users, title: 'Guest Tracker', desc: 'Confirm attendance & view our visual celebration wall', accent: 'from-[#15595E] to-[#112A22]' },
     { id: 'album', num: '2', icon: Images, title: t('startHere.card2Title'), desc: t('startHere.card2Desc'), accent: 'from-[#7A1833] to-[#520E21]' },
     { id: 'wishes', num: '3', icon: MessageSquareHeart, title: t('startHere.card3Title'), desc: t('startHere.card3Desc'), accent: 'from-[#9E6B13] to-[#6B4408]' },
     { id: 'takehome', num: '4', icon: Gift, title: t('startHere.card4Title'), desc: t('startHere.card4Desc'), accent: 'from-[#4B2D59] to-[#2C1836]' },
@@ -70,74 +53,31 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
       {/* HERO: Layered Mandapam Dawn Scene */}
       <MandapamScene variant="home" scrimOpacity={0.28} className="min-h-[82vh] flex flex-col justify-between pt-4 pb-10 px-4">
         <div className="max-w-lg mx-auto w-full flex flex-col items-center text-center">
-          {/* Welcome line — first thing on Home */}
-          <p className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#1C0B10]/65 border border-[#E6C76B]/45 text-[12px] font-medium text-[#FBE9B2] backdrop-blur-sm">
+          {/* Welcome portal pill */}
+          <p className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#1C0B10]/75 border border-[#E6C76B]/45 text-[12px] font-medium text-[#FBE9B2] backdrop-blur-sm">
             <Sparkles className="w-3.5 h-3.5 text-[#E6C76B]" />
-            <span>{t('hero.welcomeLine')}</span>
+            <span>Welcome to {CONFIG.brideName} &amp; {CONFIG.groomName}&apos;s Wedding Portal</span>
           </p>
 
-          {/* Invitation Copy Order (strict hierarchy, one idea per line) */}
+          {/* Portal Copy Order (NOT an invitation, zero place names) */}
           <p className="mt-5 text-[11px] uppercase tracking-[0.26em] text-[#FCEBB9] drop-shadow">
             {t('hero.blessingsLine')}
           </p>
           <h1 className="mt-1.5 font-serif text-5xl sm:text-6xl font-bold text-[#FFF9EC] drop-shadow-[0_4px_22px_rgba(18,6,10,0.85)] leading-tight">
             {CONFIG.brideName} &amp; {CONFIG.groomName}
           </h1>
-          <p className="mt-1 font-serif italic text-lg sm:text-xl text-[#FCE8B2] drop-shadow">
-            {t('hero.inviteLine')}
+          <p className="mt-1 font-serif italic text-base sm:text-lg text-[#FCE8B2] drop-shadow">
+            Our shared family celebration space
           </p>
           <p className="mt-2 text-sm sm:text-base font-medium text-[#FFF6E5] tracking-wide drop-shadow">
             {formattedDate}
           </p>
-          {CONFIG.city && (
-            <div className="mt-1 flex items-center gap-2 text-xs sm:text-sm text-[#FBE9B2]/95 drop-shadow">
-              <span>{CONFIG.city}</span>
-              {CONFIG.venueMapsUrl && (
-                <a
-                  href={CONFIG.venueMapsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 underline underline-offset-4 text-[#FFE291]"
-                >
-                  <MapPin className="w-3 h-3" />
-                  {t('hero.openInMaps')}
-                </a>
-              )}
-            </div>
-          )}
 
-          {/* Optional venue line (hidden completely when empty!) */}
-          {CONFIG.venueName && (
-            <p className="mt-1 text-xs text-[#FFF6E5]/90 drop-shadow">{CONFIG.venueName}</p>
-          )}
+          {/* Always-Live Second-by-Second Countdown */}
+          <LiveCountdown className="mt-5 w-full max-w-sm" />
 
-          {/* Live IST Countdown Pill */}
-          <div className="mt-4 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#1C0B10]/75 border border-[#E6C76B]/60 backdrop-blur-md shadow-[0_6px_22px_rgba(0,0,0,0.35)]">
-            {weddingDay ? (
-              <span className="font-serif text-base font-bold text-[#FFE393] tracking-wide">
-                {t('hero.weddingDayBadge')}
-              </span>
-            ) : CONFIG.hasMuhurthamTime ? (
-              <div className="flex items-center gap-3 text-[#FAF3E3] font-medium text-sm tabular-nums">
-                <span><strong className="text-[#FFE393] text-base">{cd.days}</strong> {t('hero.days')}</span>
-                <span className="opacity-40">•</span>
-                <span><strong className="text-[#FFE393] text-base">{cd.hours}</strong> {t('hero.hours')}</span>
-                <span className="opacity-40">•</span>
-                <span><strong className="text-[#FFE393] text-base">{cd.mins}</strong> {t('hero.mins')}</span>
-                <span className="opacity-40">•</span>
-                <span><strong className="text-[#FFE393] text-base">{cd.secs}</strong> {t('hero.secs')}</span>
-              </div>
-            ) : (
-              <span className="text-sm font-medium text-[#FAF3E3] tabular-nums">
-                <strong className="text-[#FFE393] text-lg mr-1">{cd.days}</strong>
-                {t('hero.days')} to go
-              </span>
-            )}
-          </div>
-
-          {/* Living Couple Hero Portrait (NO garland frame around photo!) */}
-          <div className="relative mt-6 flex flex-col items-center">
-            {/* Subtle zari Sikku Kolam halo behind couple */}
+          {/* Living Couple Hero Portrait */}
+          <div className="relative mt-7 flex flex-col items-center">
             <div className="pointer-events-none absolute -top-6 w-[280px] h-[280px] opacity-35 animate-[spin_65s_linear_infinite]">
               <SikkuKolam seed="PadhuVenkatHero" latticeType="diamond7" mode="zari" size={280} />
             </div>
@@ -203,28 +143,28 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
         </div>
       </div>
 
-      {/* INLINE INVITATION VIDEO (Portrait-friendly carved arch) */}
+      {/* CELEBRATION FILM (Portrait-friendly carved arch) */}
       <section className="bg-[#FAF4E8] px-4 py-8">
         <div className="max-w-md mx-auto text-center">
           <p className="text-[11px] uppercase tracking-[0.26em] text-[#9E6B13] font-semibold">
-            {t('invite.eyebrow')}
+            Wedding Film
           </p>
           <h2 className="mt-1 font-serif text-3xl font-bold text-[#3D0D1A]">
-            {t('invite.title')}
+            Watch Our Celebration Reel
           </h2>
-          <p className="mt-1 text-sm text-[#6B4A3A]">{t('invite.subtitle')}</p>
+          <p className="mt-1 text-sm text-[#6B4A3A]">A warm glimpse into our story and upcoming moments.</p>
 
           <div className="mt-5 mx-auto w-full max-w-[300px] aspect-[9/16] rounded-t-[150px] rounded-b-3xl overflow-hidden border-[3px] border-[#D4AF37] bg-[#1F0E13] shadow-[0_18px_42px_rgba(61,13,26,0.22)] relative">
             {previewUrl && videoPlaying ? (
               <iframe
                 src={previewUrl}
-                title={t('invite.title')}
+                title="Wedding celebration film"
                 allow="autoplay; fullscreen"
                 className="w-full h-full border-0"
               />
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#2A1018] via-[#1B0A10] to-[#2C131B]">
-                <SikkuKolam seed="InviteFilm" latticeType="diamond5" size={96} mode="zari" stroke="#E6C76B" dotColor="#FAF3E3" />
+                <SikkuKolam seed="PortalFilm" latticeType="diamond5" size={96} mode="zari" stroke="#E6C76B" dotColor="#FAF3E3" />
                 {previewUrl ? (
                   <button
                     type="button"
@@ -235,12 +175,12 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
                     className="mt-5 min-h-[54px] px-7 py-3 rounded-full bg-gradient-to-r from-[#C89B2B] via-[#E8C868] to-[#C89B2B] text-[#1E0C10] font-semibold text-base shadow-xl flex items-center gap-2 active:scale-95 transition"
                   >
                     <Play className="w-5 h-5 fill-current" />
-                    {t('invite.playBtn')}
+                    Play film
                   </button>
                 ) : (
                   <div className="mt-4">
-                    <p className="font-serif text-lg text-[#FBE9B2]">{t('invite.unavailableTitle')}</p>
-                    <p className="mt-1 text-xs text-[#FAF3E3]/75">{t('invite.unavailableDesc')}</p>
+                    <p className="font-serif text-lg text-[#FBE9B2]">Celebration film coming soon</p>
+                    <p className="mt-1 text-xs text-[#FAF3E3]/75">Check back shortly to watch the shared highlight video.</p>
                   </div>
                 )}
               </div>
@@ -254,7 +194,7 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
               rel="noreferrer"
               className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#7A1833] underline underline-offset-4"
             >
-              <span>{t('invite.openInDrive')}</span>
+              <span>Open in Google Drive</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           )}
@@ -303,23 +243,21 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
         </div>
       </section>
 
-      {/* TWO CITIES, ONE FAMILY Route Divider */}
+      {/* Two Families, One Celebration */}
       <section className="bg-[#FAF4E8] px-4 py-10">
         <div className="max-w-xl mx-auto rounded-3xl bg-[#1A332A] text-[#FAF3E3] p-6 border border-[#D4AF37]/45 text-center shadow-xl">
           <p className="text-[11px] uppercase tracking-[0.26em] text-[#E6C76B] font-semibold">
             {t('hero.tamilLine')}
           </p>
           <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-bold text-[#FFF9EC]">
-            {t('hero.twoCitiesTitle')}
+            Two families, one celebration
           </h2>
-          <p className="mt-1 text-sm text-[#FAF3E3]/85">{t('hero.twoCitiesSub')}</p>
+          <p className="mt-1 text-sm text-[#FAF3E3]/85">Coming together with love, grace, and blessings.</p>
 
           <div className="mt-6 flex items-center justify-between gap-2 max-w-sm mx-auto">
             <div className="text-center">
               <span className="inline-block w-3 h-3 rounded-full bg-[#E6C76B] shadow-[0_0_12px_#E6C76B]" />
-              <div className="mt-1 text-xs font-semibold tracking-wide">
-                {CONFIG.brideName}
-              </div>
+              <div className="mt-1 text-xs font-semibold tracking-wide">{CONFIG.brideName}</div>
             </div>
             <div className="flex-1 h-[2px] bg-gradient-to-r from-[#E6C76B] via-[#FFF6D6] to-[#E6C76B] relative">
               <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-[#7A1833] border-2 border-[#E6C76B] flex items-center justify-center text-[10px]">
@@ -328,18 +266,14 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
             </div>
             <div className="text-center">
               <span className="inline-block w-3 h-3 rounded-full bg-[#E6C76B] shadow-[0_0_12px_#E6C76B]" />
-              <div className="mt-1 text-xs font-semibold tracking-wide">
-                {CONFIG.groomName}
-              </div>
+              <div className="mt-1 text-xs font-semibold tracking-wide">{CONFIG.groomName}</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Little Extras (strictly renders only non-empty real config items + post-wedding feedback) */}
       <ExtrasSection onNavigate={onNavigate} guestName={guestName} />
 
-      {/* Quiet Footer with Replay Opening & 3-tap Builder Credit */}
       <footer className="bg-[#1A0C10] text-[#FAF3E3]/80 px-4 pt-8 pb-12 text-center border-t border-[#D4AF37]/25">
         <button
           type="button"

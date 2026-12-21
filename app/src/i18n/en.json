@@ -29,20 +29,20 @@
   "opening": {
     "vanakkamTamil": "வணக்கம்",
     "vanakkamTranslit": "Vanakkam — Welcome",
-    "tapToBegin": "Tap to begin",
+    "tapToBegin": "Tap to break the seal",
     "tapToLight": "Light the lamp",
     "tapToLightSub": "With the blessings of our elders",
-    "inviteLine": "invite you to celebrate their wedding",
+    "inviteLine": "Welcome to our wedding portal",
     "thankYouTitle": "Thank you for being part of our story",
-    "replayOpening": "Replay opening",
+    "replayOpening": "Replay welcome",
     "skipLabel": "Skip / தவிர்"
   },
   "identity": {
-    "title": "Hello! What is your name?",
-    "subtitle": "So we can greet you warmly and personalise your wishes, map pin, and Thamboolam.",
+    "title": "Sign in to the portal",
+    "subtitle": "Save your profile on this device so you can keep your history, RSVP, uploads, and theme across visits.",
     "inputLabel": "Your name",
     "inputHint": "Type your name",
-    "cta": "Continue"
+    "cta": "Save & Continue"
   },
   "nav": {
     "home": "Home",
@@ -54,9 +54,9 @@
     "coachBody": "Use this bar to jump between Home, RSVP, Album, Wishes, and your Digital Thamboolam."
   },
   "hero": {
-    "welcomeLine": "Welcome to {{bride}} and {{groom}}'s wedding",
+    "welcomeLine": "Welcome to {{bride}} and {{groom}}'s wedding portal",
     "blessingsLine": "With the blessings of our elders",
-    "inviteLine": "invite you to celebrate their wedding",
+    "inviteLine": "Our shared family celebration space",
     "tamilLine": "வாழ்க வளமுடன் • மணமக்களுக்கு வாழ்த்துக்கள்",
     "days": "days",
     "hours": "hrs",

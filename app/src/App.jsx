@@ -28,7 +28,8 @@ function WeddingApp() {
 
   const [showOpening, setShowOpening] = useState(() => debugVarmala || !getStored('wedding_opening_seen', false));
   const [showNameModal, setShowNameModal] = useState(false);
-  const [guestName, setGuestName] = useState(() => getGuestProfile().name || '');
+  const [guestProfile, setGuestProfile] = useState(() => getGuestProfile());
+  const guestName = guestProfile.name || '';
   const [activeTab, setActiveTab] = useState('home');
   const [langModalOpen, setLangModalOpen] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -39,6 +40,10 @@ function WeddingApp() {
     document.documentElement.classList.toggle('text-lg-mode', Boolean(largeText));
     setStored('wedding_large_text', Boolean(largeText));
   }, [largeText]);
+
+  useEffect(() => {
+    document.documentElement.dataset.portalTheme = guestProfile.themeAccent || 'maroon';
+  }, [guestProfile.themeAccent]);
 
   useEffect(() => {
     const onOnline = () => setOffline(false);
@@ -67,10 +72,13 @@ function WeddingApp() {
     setShowOpening(true);
   };
 
-  const handleSaveName = (name) => {
-    setGuestName(name);
-    saveGuestProfile({ name });
+  const handleSaveName = (name, nextProfile) => {
+    setGuestProfile(nextProfile || saveGuestProfile({ name }));
     setShowNameModal(false);
+  };
+
+  const handleSignOut = () => {
+    setGuestProfile(getGuestProfile());
   };
 
   const handleToggleMute = () => {
@@ -129,9 +137,9 @@ function WeddingApp() {
         <>
           <TopBar
             guestName={guestName}
+            signedIn={Boolean(guestProfile.signedIn)}
             onEditName={() => setShowNameModal(true)}
-            onGoHome={() => setActiveTab('home')}
-            onOpenLanguage={() => setLangModalOpen(true)}
+            onReplayOpening={handleReplayOpening}
             muted={muted}
             onToggleMute={handleToggleMute}
             largeText={largeText}
@@ -155,6 +163,7 @@ function WeddingApp() {
           <NameEntryModal
             initialName={guestName}
             onSave={handleSaveName}
+            onSignOut={handleSignOut}
             onSkip={() => setShowNameModal(false)}
           />
         )}

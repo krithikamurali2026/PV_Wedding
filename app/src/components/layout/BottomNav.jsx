@@ -63,7 +63,7 @@ export function BottomNav({ active, onChange, showCoach = false }) {
       {/* Sticky 5-tab bar (48px+ tap targets) */}
       <nav
         aria-label="Primary navigation"
-        className="pointer-events-auto w-full bg-[#190B10]/94 backdrop-blur-lg border-t border-[#D4AF37]/30 px-1.5 pt-1 pb-2"
+        className="pointer-events-auto w-full bg-[#190B10]/95 backdrop-blur-lg border-t border-[#D4AF37]/30 px-1.5 pt-1 pb-2"
       >
         <div className="max-w-lg mx-auto grid grid-cols-5 gap-0.5">
           {ITEMS.map((item) => {

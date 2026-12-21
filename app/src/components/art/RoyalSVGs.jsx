@@ -1,91 +1,130 @@
 import React from 'react';
-import { generateKolamPaths } from '../../utils/kolam.js';
+import { generateSikkuKolam } from '../../utils/sikkuEngine.js';
 import { CONFIG } from '../../config.js';
 
 /**
- * Custom Royal Monogram Emblem Logo (top-left header, Wax Seal, PDF scroll).
- * Adapts automatically to CONFIG.brideName & CONFIG.groomName initials (P & V locally).
+ * Artistic Royal Monogram Emblem Logo (top-left header, Wax Seal, keepsake header).
+ * Layered scalloped zari lotus mandala + temple-arch crest + delicate intertwined P & V.
  */
-export function PVMonogramLogo({ size = 40, variant = 'header' }) {
+export function PVMonogramLogo({ size = 44, variant = 'header' }) {
   const b = (CONFIG.brideName || 'P')[0].toUpperCase();
   const g = (CONFIG.groomName || 'V')[0].toUpperCase();
   const isSeal = variant === 'seal';
+  const petals = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
+
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 84 84"
       width={size}
       height={size}
-      className="shrink-0 select-none"
-      aria-label={`${b} and ${g} monogram`}
+      className="shrink-0 select-none overflow-visible"
+      aria-label={`${b} and ${g} royal crest`}
     >
       <defs>
         <linearGradient id="crestGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#F8E7AE" />
-          <stop offset="48%" stopColor="#C89828" />
-          <stop offset="100%" stopColor="#8E6410" />
+          <stop offset="0%" stopColor="#FFF0BA" />
+          <stop offset="38%" stopColor="#E0B546" />
+          <stop offset="72%" stopColor="#B8841B" />
+          <stop offset="100%" stopColor="#F6DC8C" />
         </linearGradient>
-        <radialGradient id="sealBg" cx="38%" cy="32%" r="72%">
-          <stop offset="0%" stopColor="#B0264C" />
-          <stop offset="60%" stopColor="#7A1833" />
-          <stop offset="100%" stopColor="#4A0D1E" />
+        <radialGradient id="sealBg" cx="34%" cy="28%" r="76%">
+          <stop offset="0%" stopColor="#B92A50" />
+          <stop offset="52%" stopColor="#7C1732" />
+          <stop offset="100%" stopColor="#3B0816" />
+        </radialGradient>
+        <radialGradient id="headerBg" cx="35%" cy="25%" r="80%">
+          <stop offset="0%" stopColor="#8E1F3D" />
+          <stop offset="65%" stopColor="#5C0E24" />
+          <stop offset="100%" stopColor="#2F0712" />
         </radialGradient>
       </defs>
 
-      {/* Crown kalasam tip */}
-      <circle cx="32" cy="5.5" r="2.6" fill="url(#crestGold)" />
-      {/* Scalloped royal shield */}
-      <path
-        d="M32 9 C42 9 54 15 54 28 C54 44 43 53 32 58 C21 53 10 44 10 28 C10 15 22 9 32 9 Z"
-        fill={isSeal ? 'url(#sealBg)' : '#7A1833'}
+      {/* Subtle scalloped lotus halo */}
+      <g opacity={isSeal ? 0.92 : 0.85}>
+        {petals.map((deg) => (
+          <path
+            key={deg}
+            d="M42 4 C46.5 11, 46.5 17, 42 20 C37.5 17, 37.5 11, 42 4 Z"
+            transform={`rotate(${deg} 42 42)`}
+            fill={isSeal ? '#7A1833' : '#580D22'}
+            stroke="url(#crestGold)"
+            strokeWidth={isSeal ? '1.3' : '1.1'}
+          />
+        ))}
+      </g>
+
+      {/* Outer beaded zari ring */}
+      <circle
+        cx="42"
+        cy="42"
+        r="29.5"
+        fill={isSeal ? 'url(#sealBg)' : 'url(#headerBg)'}
         stroke="url(#crestGold)"
-        strokeWidth="2.8"
+        strokeWidth="2.6"
       />
-      <path
-        d="M32 13.5 C40 13.5 49.5 18.5 49.5 28.5 C49.5 41 40.5 48.5 32 53 C23.5 48.5 14.5 41 14.5 28.5 C14.5 18.5 24 13.5 32 13.5 Z"
+      <circle
+        cx="42"
+        cy="42"
+        r="25.5"
         fill="none"
-        stroke="#F6E0A2"
+        stroke="#F6E2A5"
         strokeWidth="0.9"
-        strokeDasharray="2 2"
+        strokeDasharray="1.8 2.4"
+        opacity="0.88"
+      />
+
+      {/* Temple-arch inner frame */}
+      <path
+        d="M42 18.5 C51 22, 57.5 28.5, 57.5 41.5 C57.5 52, 50.5 60, 42 63.5 C33.5 60, 26.5 52, 26.5 41.5 C26.5 28.5, 33 22, 42 18.5 Z"
+        fill="none"
+        stroke="url(#crestGold)"
+        strokeWidth="1.25"
         opacity="0.85"
       />
 
-      {/* Intertwined Serif Initials */}
+      {/* Tiny kalasam crown & base lotus diamond */}
+      <circle cx="42" cy="14" r="2.2" fill="url(#crestGold)" />
+      <path d="M42 66 L44.4 69 L42 72 L39.6 69 Z" fill="url(#crestGold)" />
+
+      {/* Graceful serif P & V with delicate intertwined ampersand */}
       <text
-        x="23.5"
-        y="37"
+        x="31.5"
+        y="48"
         textAnchor="middle"
-        fill="#FAF3E3"
+        fill="#FFF7E4"
         fontFamily="'Cormorant Garamond', Georgia, serif"
         fontWeight="700"
-        fontSize="20"
+        fontSize="24"
+        letterSpacing="-1"
       >
         {b}
       </text>
       <text
-        x="32"
-        y="40.5"
+        x="42"
+        y="53.5"
         textAnchor="middle"
-        fill="#E5BE52"
+        fill="#F2C95D"
         fontFamily="'Caveat', cursive"
         fontWeight="700"
-        fontSize="14"
+        fontSize="16"
       >
         &amp;
       </text>
       <text
-        x="41"
-        y="37"
+        x="52.5"
+        y="48"
         textAnchor="middle"
-        fill="#FAF3E3"
+        fill="#FFF7E4"
         fontFamily="'Cormorant Garamond', Georgia, serif"
         fontWeight="700"
-        fontSize="20"
+        fontSize="24"
+        letterSpacing="-1"
       >
         {g}
       </text>
 
-      {/* Auspicious tiny bindi dot above ampersand */}
-      <circle cx="32" cy="21" r="1.8" fill="#E5BE52" />
+      {/* Auspicious top bindi sparkle */}
+      <circle cx="42" cy="27.5" r="2.0" fill="#F2C95D" />
     </svg>
   );
 }
@@ -357,16 +396,14 @@ export function KuthuvilakkuSVG({ lit = false, className = 'w-44 h-56' }) {
   );
 }
 
-/** Deterministic seeded Sikku Kolam (used for personalized Blessing Cards) */
+/** Deterministic seeded Sikku Kolam (powered by tested sikkuEngine.js) */
 export function SikkuKolamSVG({ seed = 'Wedding', size = 280, color = '#C89828', className = '', strokeWidth = 1.6, draw = false, opacity = 0.85 }) {
-  const { paths, dots } = React.useMemo(() => generateKolamPaths(seed, size), [seed, size]);
+  const { d, dots } = React.useMemo(() => generateSikkuKolam({ seed, latticeType: 'diamond5', width: size, height: size, pad: 0.12 }), [seed, size]);
   return (
     <svg viewBox={`0 0 ${size} ${size}`} className={className} fill="none" opacity={opacity} aria-hidden="true">
-      {paths.map((d, i) => (
-        <path key={i} d={d} stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" strokeOpacity={i === 2 ? 0.45 : 0.92} pathLength={draw ? 1 : undefined} className={draw ? 'kolam-draw-path' : ''} />
-      ))}
-      {dots.map((dot, i) => (
-        <circle key={i} cx={dot.x} cy={dot.y} r={Math.max(1.5, dot.r)} fill={color} opacity="0.88" />
+      <path d={d} stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" pathLength={draw ? 1 : undefined} className={draw ? 'kolam-draw-path' : ''} />
+      {dots.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={Math.max(1.8, size * 0.014)} fill={color} opacity="0.9" />
       ))}
     </svg>
   );

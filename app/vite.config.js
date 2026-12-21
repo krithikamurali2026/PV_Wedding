@@ -21,7 +21,7 @@ const citySuffix = wedding.city ? ` in ${wedding.city}` : '';
 const ogTitle = wedding.city
   ? `${wedding.bride.name} & ${wedding.groom.name} • ${wedding.city}`
   : `${wedding.bride.name} & ${wedding.groom.name}`;
-const appDesc = `With the blessings of our elders, ${wedding.bride.name} & ${wedding.groom.name} invite you to celebrate their wedding on ${formattedDate}${citySuffix}.`;
+const appDesc = `Welcome to ${wedding.bride.name} & ${wedding.groom.name}'s wedding portal — ${formattedDate}${citySuffix}.`;
 
 export default defineConfig({
   plugins: [
@@ -43,8 +43,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom', 'framer-motion'],
-          gsap: ['gsap', 'lenis'],
-          map: ['leaflet'],
+          three: ['three'],
           exports: ['jspdf', 'jszip'],
         },
       },
