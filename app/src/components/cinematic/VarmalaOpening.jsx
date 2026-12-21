@@ -12,7 +12,7 @@ import { haptic } from '../../utils/haptics.js';
  * Real Painterly PixiJS v8 Varmala (Maalai Maatral) Opening
  * ----------------------------------------------------------
  * Zero SVG human figures or tube arms. Renders real layered painterly WebP
- * character parts + 2-bone IK MeshRope arms + 16-point Verlet flower garlands
+ * character parts + 2-bone hierarchical Sprite FK arms + 16-point Verlet flower garlands
  * + perspective rice-flour Sikku Kolam over the dawn mandapam courtyard.
  *
  * Supports exact debug scrubber: /?debug=varmala&t=SECONDS
@@ -196,17 +196,19 @@ export function VarmalaOpening({ onComplete, thankYouMode = false, debugTime = n
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9 }}
-            className="pointer-events-none absolute top-[12%] inset-x-4 z-30 text-center"
+            className="pointer-events-none absolute top-[10%] sm:top-[12%] inset-x-4 z-30 flex flex-col items-center text-center"
           >
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[#4E1A22] font-semibold bg-[#FFF8EB]/75 inline-block px-3 py-1 rounded-full">
-              {t('hero.blessingsLine')}
-            </p>
-            <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-bold text-[#4A1020] drop-shadow-[0_2px_12px_rgba(255,248,235,0.95)]">
-              {CONFIG.brideName} &amp; {CONFIG.groomName}
-            </h2>
-            <p className="mt-1 text-sm font-medium text-[#5A2D28] drop-shadow-[0_1px_8px_rgba(255,248,235,0.95)]">
-              {formattedDate}
-            </p>
+            <div className="px-5 py-2.5 rounded-3xl bg-[#FFF8EB]/55 backdrop-blur-[2px] shadow-[0_6px_30px_rgba(255,246,225,0.4)]">
+              <p className="text-[11px] uppercase tracking-[0.28em] text-[#4E1A22] font-semibold">
+                {t('hero.blessingsLine')}
+              </p>
+              <h2 className="mt-1 font-serif text-4xl sm:text-5xl font-bold text-[#4A1020] drop-shadow-[0_2px_12px_rgba(255,248,235,0.95)]">
+                {CONFIG.brideName} &amp; {CONFIG.groomName}
+              </h2>
+              <p className="mt-0.5 text-sm font-semibold text-[#5A2D28] drop-shadow-[0_1px_8px_rgba(255,248,235,0.95)]">
+                {formattedDate}
+              </p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

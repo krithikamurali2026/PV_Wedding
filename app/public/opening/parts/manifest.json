@@ -9,91 +9,91 @@
       "body": {
         "file": "bride-body.webp",
         "box": [
-          59,
-          147,
-          274,
-          682
+          62,
+          188,
+          271,
+          641
         ]
       },
       "head": {
         "file": "bride-head.webp",
         "box": [
-          87,
+          80,
           2,
-          199,
-          221
+          213,
+          220
         ]
       },
       "headClosed": {
         "file": "bride-head-closed.webp",
         "box": [
-          87,
+          80,
           2,
-          199,
-          221
+          213,
+          220
         ]
       },
       "armLeft": {
         "file": "bride-arm-left.webp",
         "box": [
           2,
-          214,
-          90,
-          406
+          200,
+          104,
+          430
         ]
       },
       "armLeftUpper": {
         "file": "bride-arm-left-upper.webp",
         "box": [
           2,
-          214,
-          90,
-          193
+          200,
+          104,
+          229
         ]
       },
       "armLeftLower": {
         "file": "bride-arm-left-lower.webp",
         "box": [
           2,
-          371,
-          90,
-          249
+          365,
+          104,
+          265
         ]
       },
       "armRight": {
         "file": "bride-arm-right.webp",
         "box": [
-          281,
-          214,
-          89,
-          406
+          267,
+          200,
+          103,
+          430
         ]
       },
       "armRightUpper": {
         "file": "bride-arm-right-upper.webp",
         "box": [
-          281,
-          214,
-          89,
-          193
+          267,
+          200,
+          103,
+          230
         ]
       },
       "armRightLower": {
         "file": "bride-arm-right-lower.webp",
         "box": [
-          281,
-          371,
-          89,
-          249
+          267,
+          364,
+          103,
+          266
         ]
       },
       "hem": {
         "file": "bride-hem.webp",
         "box": [
           52,
-          801,
+          803,
           261,
-          187
+          185
         ]
       },
       "feet": {
@@ -112,36 +112,36 @@
         196
       ],
       "leftShoulder": [
-        89,
-        247
+        80,
+        249
       ],
       "rightShoulder": [
-        283,
-        247
+        292,
+        249
       ],
       "leftElbow": [
-        58,
-        402
+        62,
+        397
       ],
       "rightElbow": [
-        314,
-        402
+        310,
+        397
       ],
       "leftWrist": [
-        28,
-        536
+        27,
+        534
       ],
       "rightWrist": [
-        344,
-        536
+        345,
+        534
       ],
       "shoulderGarlandL": [
-        115,
-        221
+        123,
+        232
       ],
       "shoulderGarlandR": [
-        257,
-        221
+        249,
+        232
       ],
       "feetCenterY": 1030
     }
@@ -156,27 +156,27 @@
       "body": {
         "file": "groom-body.webp",
         "box": [
-          38,
-          167,
-          274,
-          648
+          57,
+          171,
+          250,
+          644
         ]
       },
       "head": {
         "file": "groom-head.webp",
         "box": [
-          101,
+          100,
           2,
-          154,
+          159,
           207
         ]
       },
       "headClosed": {
         "file": "groom-head-closed.webp",
         "box": [
-          101,
+          100,
           2,
-          154,
+          159,
           207
         ]
       },
@@ -184,63 +184,63 @@
         "file": "groom-arm-left.webp",
         "box": [
           2,
-          210,
-          79,
-          409
+          195,
+          82,
+          438
         ]
       },
       "armLeftUpper": {
         "file": "groom-arm-left-upper.webp",
         "box": [
           2,
-          210,
-          79,
-          194
+          195,
+          82,
+          252
         ]
       },
       "armLeftLower": {
         "file": "groom-arm-left-lower.webp",
         "box": [
           2,
-          368,
-          79,
-          251
+          371,
+          82,
+          262
         ]
       },
       "armRight": {
         "file": "groom-arm-right.webp",
         "box": [
-          275,
-          210,
-          78,
-          409
+          271,
+          194,
+          82,
+          439
         ]
       },
       "armRightUpper": {
         "file": "groom-arm-right-upper.webp",
         "box": [
-          275,
-          210,
-          78,
-          194
+          271,
+          194,
+          82,
+          253
         ]
       },
       "armRightLower": {
         "file": "groom-arm-right-lower.webp",
         "box": [
-          275,
-          368,
-          78,
-          251
+          271,
+          371,
+          82,
+          262
         ]
       },
       "hem": {
         "file": "groom-hem.webp",
         "box": [
           59,
-          787,
+          789,
           236,
-          173
+          171
         ]
       },
       "feet": {
@@ -259,36 +259,36 @@
         182
       ],
       "leftShoulder": [
-        75,
-        243
+        67,
+        245
       ],
       "rightShoulder": [
-        280,
-        243
+        288,
+        245
       ],
       "leftElbow": [
-        50,
-        404
+        41,
+        409
       ],
       "rightElbow": [
-        305,
-        404
+        314,
+        409
       ],
       "leftWrist": [
-        34,
-        536
+        28,
+        534
       ],
       "rightWrist": [
-        321,
-        536
+        327,
+        534
       ],
       "shoulderGarlandL": [
-        110,
-        202
+        114,
+        217
       ],
       "shoulderGarlandR": [
-        245,
-        202
+        241,
+        217
       ],
       "feetCenterY": 1011
     }

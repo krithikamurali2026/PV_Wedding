@@ -27,12 +27,12 @@ const BRIDE_HEIGHT = 640; // ~33.3% of stage height
 const GROOM_HEIGHT = 720; // ~37.5% of stage height
 
 const BRIDE_START_X = -210;
-const BRIDE_MEET_X = 365;
-const BRIDE_FINAL_X = 436;
+const BRIDE_MEET_X = 392;
+const BRIDE_FINAL_X = 432;
 
 const GROOM_START_X = 1290;
-const GROOM_MEET_X = 715;
-const GROOM_FINAL_X = 644;
+const GROOM_MEET_X = 688;
+const GROOM_FINAL_X = 648;
 
 const ROPE_POINTS = 16;
 const TOTAL_DURATION = 11.2;
@@ -44,32 +44,26 @@ const easeInOutCubic = (x) => {
 };
 const easeOutBack = (x) => {
   const t = Math.max(0, Math.min(1, x));
-  const c1 = 1.70158;
+  const c1 = 1.4;
   const c3 = c1 + 1;
   return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
 };
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 
-/** Exact 2-bone IK solver in 2D character space (shoulder -> elbow -> wrist) */
-function solveTwoBoneIK(sx, sy, tx, ty, L1, L2, bendDir = 1) {
-  const dx = tx - sx;
-  const dy = ty - sy;
-  const maxR = (L1 + L2) * 0.992;
-  const minR = Math.abs(L1 - L2) + 2;
-  const rawD = Math.hypot(dx, dy) || 0.001;
-  const d = Math.max(minR, Math.min(maxR, rawD));
-  const baseAngle = Math.atan2(dy, dx);
-  const cosA = Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)));
-  const a = Math.acos(cosA);
-  const elbowAngle = baseAngle + bendDir * a;
-  const ex = sx + Math.cos(elbowAngle) * L1;
-  const ey = sy + Math.sin(elbowAngle) * L1;
-  const wx = sx + (dx / rawD) * d;
-  const wy = sy + (dy / rawD) * d;
-  const upperRot = Math.atan2(ey - sy, ex - sx) - Math.PI / 2;
-  const lowerRot = Math.atan2(wy - ey, wx - ex) - Math.PI / 2;
-  return { ex, ey, wx, wy, upperRot, lowerRot };
+/** Forward kinematics pose for 2-bone arm (rotation around Z: +θ swings down-vec LEFT, -θ swings RIGHT) */
+function setArmFK(arm, shRot, elRot) {
+  arm.shoulder.rotation = shRot;
+  arm.elbow.rotation = elRot;
+  const cosS = Math.cos(shRot);
+  const sinS = Math.sin(shRot);
+  const ecX = arm.sx + arm.uVecX * cosS - arm.uVecY * sinS;
+  const ecY = arm.sy + arm.uVecX * sinS + arm.uVecY * cosS;
+  const total = shRot + elRot;
+  const cosT = Math.cos(total);
+  const sinT = Math.sin(total);
+  arm.wx = ecX + arm.lVecX * cosT - arm.lVecY * sinT;
+  arm.wy = ecY + arm.lVecX * sinT + arm.lVecY * cosT;
 }
 
 /** Deterministic Verlet 16-point garland rope simulation */
@@ -226,12 +220,10 @@ function buildCharacterRig(manifestEntry, textures, targetHeight) {
       elbow,
       sx,
       sy,
-      restWx: wx,
-      restWy: wy,
-      L1,
-      L2,
-      restUpperAngle,
-      restLowerAngle,
+      uVecX: ex - sx,
+      uVecY: ey - sy,
+      lVecX: wx - ex,
+      lVecY: wy - ey,
       wx,
       wy,
     };
@@ -449,10 +441,25 @@ export function PixiVarmalaStage({
 
       const charLayer = new Container();
       const garlandLayer = new Container();
+      const dustLayer = new Container();
       const petalLayer = new Container();
       charLayer.addChild(bride.root, groom.root);
       garlandLayer.addChild(g1Vis.frontRope, g1Vis.tassel, g2Vis.frontRope, g2Vis.tassel);
-      cam.addChild(charLayer, garlandLayer, petalLayer);
+      cam.addChild(charLayer, garlandLayer, dustLayer, petalLayer);
+
+      // Subtle warm sunlit golden dust motes drifting across the dawn mandapam
+      const motes = Array.from({ length: 18 }, (_, i) => {
+        const g = new Graphics();
+        g.circle(0, 0, i % 3 === 0 ? 4.5 : 2.8).fill({ color: 0xffe8b2, alpha: 0.42 });
+        dustLayer.addChild(g);
+        return {
+          g,
+          x: (i * 67 + 45) % STAGE_W,
+          y: 260 + ((i * 89) % 1200),
+          spd: 12 + (i % 4) * 7,
+          phase: i * 1.1,
+        };
+      });
 
       const petals = Array.from({ length: 28 }, (_, i) => {
         const g = new Graphics();
@@ -495,14 +502,6 @@ export function PixiVarmalaStage({
       let bell3Played = false;
       let finishedCalled = false;
 
-      const poseArm = (arm, targetX, targetY, bendDir) => {
-        const ik = solveTwoBoneIK(arm.sx, arm.sy, targetX, targetY, arm.L1, arm.L2, bendDir);
-        arm.shoulder.rotation = ik.upperRot - arm.restUpperAngle;
-        arm.elbow.rotation = (ik.lowerRot - ik.upperRot) - (arm.restLowerAngle - arm.restUpperAngle);
-        arm.wx = ik.wx;
-        arm.wy = ik.wy;
-      };
-
       const renderFrame = (t, realNowSec, playAudio = false) => {
         drawKolamProgress(clamp01(t / 1.35));
 
@@ -528,32 +527,35 @@ export function PixiVarmalaStage({
         const breath = Math.sin(realNowSec * (Math.PI * 2 / 3.0)) * 0.004;
 
         bride.root.position.set(brideX, GROUND_Y);
-        bride.bodyPivot.position.y = walking ? -stepAbs * 8 : 0;
-        bride.bodyPivot.rotation = walking ? 0.042 + stepSin * 0.024 : Math.sin(realNowSec * 1.1) * 0.005;
+        bride.bodyPivot.position.y = walking ? -stepAbs * 7.5 : 0;
+        bride.bodyPivot.rotation = walking ? 0.036 + stepSin * 0.022 : Math.sin(realNowSec * 1.1) * 0.004;
         bride.body.scale.y = bride.scale * (1 + breath);
-        bride.hem.position.x = bride.hemRestX + (walking ? -stepSin * 6 : Math.sin(realNowSec * 1.4) * 2.5);
-        bride.shadow.scale.set(walking ? 0.92 + stepAbs * 0.14 : 1, 1);
+        bride.hem.position.x = bride.hemRestX + (walking ? -stepSin * 3.0 : Math.sin(realNowSec * 1.4) * 1.1);
+        bride.shadow.scale.set(walking ? 0.92 + stepAbs * 0.12 : 1, 1);
 
         groom.root.position.set(groomX, GROUND_Y);
-        groom.bodyPivot.position.y = walking ? -Math.abs(Math.cos(t * stepFreq * 0.5)) * 8.5 : 0;
-        groom.bodyPivot.rotation = walking ? -0.042 - stepSin * 0.024 : Math.sin(realNowSec * 1.0 + 1) * 0.005;
+        groom.bodyPivot.position.y = walking ? -Math.abs(Math.cos(t * stepFreq * 0.5)) * 8.0 : 0;
+        groom.bodyPivot.rotation = walking ? -0.036 - stepSin * 0.022 : Math.sin(realNowSec * 1.0 + 1) * 0.004;
         groom.body.scale.y = groom.scale * (1 + breath);
-        groom.hem.position.x = groom.hemRestX + (walking ? stepSin * 6 : Math.sin(realNowSec * 1.3 + 1) * 2.5);
-        groom.shadow.scale.set(walking ? 0.92 + stepAbs * 0.14 : 1, 1);
+        groom.hem.position.x = groom.hemRestX + (walking ? stepSin * 3.0 : Math.sin(realNowSec * 1.3 + 1) * 1.1);
+        groom.shadow.scale.set(walking ? 0.92 + stepAbs * 0.12 : 1, 1);
 
         // 4.0 -> 6.4 : BRIDE GARLANDS GROOM
         let brideLift = 0;
         let groomBow = 0;
+        let g1Transfer = 0;
         if (t >= 4.0 && t < 6.4) {
           const p = (t - 4.0) / 2.4;
-          if (p < 0.12) brideLift = -0.15 * easeInOutCubic(p / 0.12);
+          if (p < 0.12) brideLift = -0.10 * easeInOutCubic(p / 0.12);
           else if (p < 0.48) brideLift = easeOutCubic((p - 0.12) / 0.36);
-          else if (p < 0.72) brideLift = 1.0 - 0.14 * easeInOutCubic((p - 0.48) / 0.24);
-          else brideLift = 0.86 * (1 - easeOutBack((p - 0.72) / 0.28));
-          groomBow = p > 0.28 && p < 0.8 ? Math.sin(((p - 0.28) / 0.52) * Math.PI) * 0.18 : 0;
+          else if (p < 0.72) brideLift = 1.0 - 0.12 * easeInOutCubic((p - 0.48) / 0.24);
+          else brideLift = 0.88 * (1 - easeOutBack((p - 0.72) / 0.28));
+          groomBow = p > 0.26 && p < 0.82 ? Math.sin(((p - 0.26) / 0.56) * Math.PI) * 0.17 : 0;
+          g1Transfer = p < 0.45 ? 0 : easeInOutCubic(clamp01((p - 0.45) / 0.24));
+        } else if (t >= 6.4) {
+          g1Transfer = 1;
         }
-        const g1Placed = t >= 5.55;
-        if (playAudio && g1Placed && !bell1Played) {
+        if (playAudio && t >= 5.55 && !bell1Played) {
           bell1Played = true;
           sound.playBell?.();
         }
@@ -561,16 +563,19 @@ export function PixiVarmalaStage({
         // 6.4 -> 8.8 : GROOM GARLANDS BRIDE
         let groomLift = 0;
         let brideBow = 0;
+        let g2Transfer = 0;
         if (t >= 6.4 && t < 8.8) {
           const p = (t - 6.4) / 2.4;
-          if (p < 0.12) groomLift = -0.15 * easeInOutCubic(p / 0.12);
+          if (p < 0.12) groomLift = -0.10 * easeInOutCubic(p / 0.12);
           else if (p < 0.48) groomLift = easeOutCubic((p - 0.12) / 0.36);
-          else if (p < 0.72) groomLift = 1.0 - 0.14 * easeInOutCubic((p - 0.48) / 0.24);
-          else groomLift = 0.86 * (1 - easeOutBack((p - 0.72) / 0.28));
-          brideBow = p > 0.28 && p < 0.8 ? Math.sin(((p - 0.28) / 0.52) * Math.PI) * 0.18 : 0;
+          else if (p < 0.72) groomLift = 1.0 - 0.12 * easeInOutCubic((p - 0.48) / 0.24);
+          else groomLift = 0.88 * (1 - easeOutBack((p - 0.72) / 0.28));
+          brideBow = p > 0.26 && p < 0.82 ? Math.sin(((p - 0.26) / 0.56) * Math.PI) * 0.17 : 0;
+          g2Transfer = p < 0.45 ? 0 : easeInOutCubic(clamp01((p - 0.45) / 0.24));
+        } else if (t >= 8.8) {
+          g2Transfer = 1;
         }
-        const g2Placed = t >= 7.95;
-        if (playAudio && g2Placed && !bell2Played) {
+        if (playAudio && t >= 7.95 && !bell2Played) {
           bell2Played = true;
           sound.playBell?.();
         }
@@ -582,46 +587,66 @@ export function PixiVarmalaStage({
         bride.headClosed.visible = brideBlink;
         groom.headOpen.visible = !groomBlink;
         groom.headClosed.visible = groomBlink;
-        bride.headPivot.rotation = brideBow + Math.sin(realNowSec * 0.9) * 0.012;
-        groom.headPivot.rotation = -groomBow + Math.sin(realNowSec * 0.85 + 1.4) * 0.012;
+        bride.headPivot.rotation = brideBow + Math.sin(realNowSec * 0.9) * 0.01;
+        groom.headPivot.rotation = -groomBow + Math.sin(realNowSec * 0.85 + 1.4) * 0.01;
 
-        // Natural graceful arm poses: relaxed waist hold (never crossed X!) -> smooth forward lift
-        const bHoldL = { x: bride.armLeft.sx - 6, y: bride.armLeft.sy + 150 };
-        const bHoldR = { x: bride.armRight.sx + 22, y: bride.armRight.sy + 148 };
-        const bOfferL = { x: bride.armLeft.sx + 18, y: bride.armLeft.sy + 68 };
-        const bOfferR = { x: bride.armRight.sx + 96, y: bride.armRight.sy - 18 };
+        // Anatomically grounded FK arm choreography (ZERO broken elbows, ZERO shoulder gaps!)
+        // +θ swings downward arm LEFT (-X), -θ swings RIGHT (+X)
+        const carrySh = 0.06;
+        const carryEl = 0.36;
 
-        // Outward elbow bendDir: armLeft (+1 = left/outward), armRight (-1 = right/outward)
+        // Place active giver cleanly in front so reaching arm passes naturally in front of partner
+        if (t >= 4.0 && t < 6.4) {
+          charLayer.setChildIndex(bride.root, 1);
+          charLayer.setChildIndex(groom.root, 0);
+        } else {
+          charLayer.setChildIndex(groom.root, 1);
+          charLayer.setChildIndex(bride.root, 0);
+        }
+
+        // Bride arms: carry gently -> lift symmetrically RIGHT toward Groom -> relax cleanly straight down
         if (t < 4.0) {
-          poseArm(bride.armLeft, bHoldL.x, bHoldL.y, 1);
-          poseArm(bride.armRight, bHoldR.x, bHoldR.y, -1);
+          setArmFK(bride.armLeft, carrySh, -carryEl);
+          setArmFK(bride.armRight, -carrySh, carryEl);
         } else if (t < 6.4) {
-          poseArm(bride.armLeft, lerp(bHoldL.x, bOfferL.x, brideLift), lerp(bHoldL.y, bOfferL.y, brideLift), 1);
-          poseArm(bride.armRight, lerp(bHoldR.x, bOfferR.x, brideLift), lerp(bHoldR.y, bOfferR.y, brideLift), -1);
+          setArmFK(
+            bride.armLeft,
+            lerp(carrySh, -0.26, brideLift),
+            lerp(-carryEl, -0.50, brideLift)
+          );
+          setArmFK(
+            bride.armRight,
+            lerp(-carrySh, -0.84, brideLift),
+            lerp(carryEl, -0.28, brideLift)
+          );
         } else {
-          const restP = clamp01((t - 6.4) / 0.8);
-          poseArm(bride.armLeft, lerp(bHoldL.x, bride.armLeft.restWx, restP), lerp(bHoldL.y, bride.armLeft.restWy, restP), 1);
-          poseArm(bride.armRight, lerp(bHoldR.x, bride.armRight.restWx, restP), lerp(bHoldR.y, bride.armRight.restWy, restP), -1);
+          const restP = easeInOutCubic(clamp01((t - 6.4) / 0.75));
+          setArmFK(bride.armLeft, lerp(carrySh, 0, restP), lerp(-carryEl, 0, restP));
+          setArmFK(bride.armRight, lerp(-carrySh, 0, restP), lerp(carryEl, 0, restP));
         }
 
-        const gHoldL = { x: groom.armLeft.sx - 22, y: groom.armLeft.sy + 156 };
-        const gHoldR = { x: groom.armRight.sx + 6, y: groom.armRight.sy + 156 };
-        const gOfferL = { x: groom.armLeft.sx - 96, y: groom.armLeft.sy - 16 };
-        const gOfferR = { x: groom.armRight.sx - 18, y: groom.armRight.sy + 68 };
-
+        // Groom arms: carry gently -> lift symmetrically LEFT toward Bride -> relax cleanly straight down
         if (t < 6.4) {
-          poseArm(groom.armLeft, gHoldL.x, gHoldL.y, 1);
-          poseArm(groom.armRight, gHoldR.x, gHoldR.y, -1);
+          setArmFK(groom.armLeft, carrySh, -carryEl);
+          setArmFK(groom.armRight, -carrySh, carryEl);
         } else if (t < 8.8) {
-          poseArm(groom.armLeft, lerp(gHoldL.x, gOfferL.x, groomLift), lerp(gHoldL.y, gOfferL.y, groomLift), 1);
-          poseArm(groom.armRight, lerp(gHoldR.x, gOfferR.x, groomLift), lerp(gHoldR.y, gOfferR.y, groomLift), -1);
+          setArmFK(
+            groom.armLeft,
+            lerp(carrySh, 0.84, groomLift),
+            lerp(-carryEl, 0.28, groomLift)
+          );
+          setArmFK(
+            groom.armRight,
+            lerp(-carrySh, 0.26, groomLift),
+            lerp(carryEl, 0.50, groomLift)
+          );
         } else {
-          const restP = clamp01((t - 8.8) / 0.8);
-          poseArm(groom.armLeft, lerp(gHoldL.x, groom.armLeft.restWx, restP), lerp(gHoldL.y, groom.armLeft.restWy, restP), 1);
-          poseArm(groom.armRight, lerp(gHoldR.x, groom.armRight.restWx, restP), lerp(gHoldR.y, groom.armRight.restWy, restP), -1);
+          const restP = easeInOutCubic(clamp01((t - 8.8) / 0.75));
+          setArmFK(groom.armLeft, lerp(carrySh, 0, restP), lerp(-carryEl, 0, restP));
+          setArmFK(groom.armRight, lerp(-carrySh, 0, restP), lerp(carryEl, 0, restP));
         }
 
-        // Convert world coordinates for Verlet garlands (always clear of faces!)
+        // Exact world hand positions + smooth interpolation onto receiver collarbones (zero pops!)
         const bHandL = { x: brideX + bride.armLeft.wx, y: GROUND_Y + bride.bodyPivot.position.y + bride.armLeft.wy };
         const bHandR = { x: brideX + bride.armRight.wx, y: GROUND_Y + bride.bodyPivot.position.y + bride.armRight.wy };
         const gHandL = { x: groomX + groom.armLeft.wx, y: GROUND_Y + groom.bodyPivot.position.y + groom.armLeft.wy };
@@ -632,18 +657,21 @@ export function PixiVarmalaStage({
         const bShL = { x: brideX + bride.shoulderGarlandL.x, y: GROUND_Y + bride.bodyPivot.position.y + bride.shoulderGarlandL.y };
         const bShR = { x: brideX + bride.shoulderGarlandR.x, y: GROUND_Y + bride.bodyPivot.position.y + bride.shoulderGarlandR.y };
 
-        const g1L = g1Placed ? gShL : bHandL;
-        const g1R = g1Placed ? gShR : bHandR;
-        const g2L = g2Placed ? bShL : gHandL;
-        const g2R = g2Placed ? bShR : gHandR;
+        const g1L = { x: lerp(bHandL.x, gShL.x, g1Transfer), y: lerp(bHandL.y, gShL.y, g1Transfer) };
+        const g1R = { x: lerp(bHandR.x, gShR.x, g1Transfer), y: lerp(bHandR.y, gShR.y, g1Transfer) };
+        const g2L = { x: lerp(gHandL.x, bShL.x, g2Transfer), y: lerp(gHandL.y, bShL.y, g2Transfer) };
+        const g2R = { x: lerp(gHandR.x, bShR.x, g2Transfer), y: lerp(gHandR.y, bShR.y, g2Transfer) };
 
-        const breeze = Math.sin(realNowSec * 1.4) * 0.2;
+        const g1Sag = lerp(74, 166, g1Transfer);
+        const g2Sag = lerp(72, 156, g2Transfer);
+
+        const breeze = Math.sin(realNowSec * 1.4) * 0.18;
         if (debugTime !== null || t < 0.08) {
-          g1Sim.snapCatenary(g1L.x, g1L.y, g1R.x, g1R.y, g1Placed ? 185 : 88);
-          g2Sim.snapCatenary(g2L.x, g2L.y, g2R.x, g2R.y, g2Placed ? 168 : 86);
+          g1Sim.snapCatenary(g1L.x, g1L.y, g1R.x, g1R.y, g1Sag);
+          g2Sim.snapCatenary(g2L.x, g2L.y, g2R.x, g2R.y, g2Sag);
         } else {
-          g1Sim.solve(g1L.x, g1L.y, g1R.x, g1R.y, g1Placed ? 28 : 16, breeze, 0.72, 6);
-          g2Sim.solve(g2L.x, g2L.y, g2R.x, g2R.y, g2Placed ? 26 : 16, -breeze * 0.85, 0.72, 6);
+          g1Sim.solve(g1L.x, g1L.y, g1R.x, g1R.y, lerp(16, 28, g1Transfer), breeze, 0.72, 6);
+          g2Sim.solve(g2L.x, g2L.y, g2R.x, g2R.y, lerp(16, 26, g2Transfer), -breeze * 0.85, 0.72, 6);
         }
 
         const applyGarlandVisual = (sim, vis) => {
@@ -653,10 +681,17 @@ export function PixiVarmalaStage({
           }
           const lowest = sim.pts[mid];
           vis.tassel.position.set(lowest.x, lowest.y + 8);
-          vis.tassel.rotation = Math.sin(realNowSec * 1.8) * 0.06;
+          vis.tassel.rotation = Math.sin(realNowSec * 1.8) * 0.05;
         };
         applyGarlandVisual(g1Sim, g1Vis);
         applyGarlandVisual(g2Sim, g2Vis);
+
+        // Animate drifting golden dust motes
+        motes.forEach((m, i) => {
+          m.g.x = m.x + Math.sin(realNowSec * 0.7 + m.phase) * 26;
+          m.g.y = ((m.y - realNowSec * m.spd) % 1300 + 1300) % 1300 + 160;
+          m.g.alpha = 0.22 + 0.26 * (0.5 + 0.5 * Math.sin(realNowSec * 1.5 + i));
+        });
 
         let zoom = 1.0;
         let blur = 0;
