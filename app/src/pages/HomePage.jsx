@@ -1,29 +1,20 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Users, Images, MessageSquareHeart, Gift, Play, ExternalLink, RotateCcw, Sparkles } from 'lucide-react';
-import { CONFIG, ENV } from '../config.js';
+import { Users, Images, MessageSquareHeart, Gift, PlayCircle, RotateCcw } from 'lucide-react';
+import { CONFIG } from '../config.js';
 import { useI18n } from '../i18n/index.jsx';
 import { MandapamScene } from '../components/mandapam/MandapamScene.jsx';
 import { SikkuKolam } from '../components/art/SikkuKolam.jsx';
 import { LiveCountdown } from '../components/ui/LiveCountdown.jsx';
+import { AmbientPetalShower } from '../components/ui/AmbientPetalShower.jsx';
 import { ExtrasSection } from './ExtrasSection.jsx';
 import { sound } from '../utils/sound.js';
 import { haptic } from '../utils/haptics.js';
 
 export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
   const { t, formattedDate } = useI18n();
-  const [petals, setPetals] = useState([]);
-  const [videoPlaying, setVideoPlaying] = useState(false);
   const [eggTaps, setEggTaps] = useState(0);
   const [showEgg, setShowEgg] = useState(false);
-
-  const triggerPetals = () => {
-    haptic(15);
-    sound.playPetals?.();
-    const id = Date.now();
-    setPetals((p) => [...p.slice(-2), id]);
-    setTimeout(() => setPetals((p) => p.filter((x) => x !== id)), 2400);
-  };
 
   const handleBuilderTap = () => {
     const next = eggTaps + 1;
@@ -37,59 +28,53 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
     }
   };
 
-  const driveId = ENV.inviteVideoDriveId;
-  const previewUrl = driveId ? `https://drive.google.com/file/d/${driveId}/preview` : '';
-  const openDriveUrl = driveId ? `https://drive.google.com/file/d/${driveId}/view` : '';
-
   const startCards = [
     { id: 'rsvp', num: '1', icon: Users, title: 'Guest Tracker', desc: 'Confirm attendance & view our visual celebration wall', accent: 'from-[#15595E] to-[#112A22]' },
     { id: 'album', num: '2', icon: Images, title: t('startHere.card2Title'), desc: t('startHere.card2Desc'), accent: 'from-[#7A1833] to-[#520E21]' },
     { id: 'wishes', num: '3', icon: MessageSquareHeart, title: t('startHere.card3Title'), desc: t('startHere.card3Desc'), accent: 'from-[#9E6B13] to-[#6B4408]' },
     { id: 'takehome', num: '4', icon: Gift, title: t('startHere.card4Title'), desc: t('startHere.card4Desc'), accent: 'from-[#4B2D59] to-[#2C1836]' },
+    { id: 'video', num: '5', icon: PlayCircle, title: 'Invitation', desc: 'View our wedding invitation video for reference', accent: 'from-[#5D1E32] to-[#300D18]' },
   ];
 
   return (
     <div className="pb-24">
-      {/* HERO: Layered Mandapam Dawn Scene */}
-      <MandapamScene variant="home" scrimOpacity={0.28} className="min-h-[82vh] flex flex-col justify-between pt-4 pb-10 px-4">
-        <div className="max-w-lg mx-auto w-full flex flex-col items-center text-center">
-          {/* Welcome portal pill */}
-          <p className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#1C0B10]/75 border border-[#E6C76B]/45 text-[12px] font-medium text-[#FBE9B2] backdrop-blur-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#E6C76B]" />
-            <span>Welcome to {CONFIG.brideName} &amp; {CONFIG.groomName}&apos;s Wedding Portal</span>
+      {/* HERO: Layered Mandapam Dawn Scene with ALWAYS-ON realistic petal shower */}
+      <MandapamScene variant="home" scrimOpacity={0.34} className="relative min-h-[82vh] flex flex-col justify-between pt-8 pb-12 px-4 overflow-hidden">
+        <AmbientPetalShower count={30} />
+
+        <div className="relative z-10 max-w-2xl mx-auto w-full flex flex-col items-center text-center">
+          {/* BIG Welcome Headline (NO "elders"!) */}
+          <h1
+            className="font-serif text-3xl sm:text-5xl font-bold text-[#FFF9EC] leading-tight"
+            style={{ textShadow: '0 3px 18px rgba(18, 5, 9, 0.9), 0 1px 4px rgba(18, 5, 9, 0.85)' }}
+          >
+            Welcome to {CONFIG.brideName} &amp; {CONFIG.groomName}&apos;s Wedding Portal
+          </h1>
+
+          {/* Auspicious Kalyana Vaibhogam subtitle */}
+          <p
+            className="mt-2 font-serif italic text-xl sm:text-2xl font-semibold text-[#FCE29B]"
+            style={{ textShadow: '0 2px 12px rgba(18, 5, 9, 0.9)' }}
+          >
+            {CONFIG.brideName} &amp; {CONFIG.groomName} Kalyana Vaibhogam
           </p>
 
-          {/* Portal Copy Order (NOT an invitation, zero place names) */}
-          <p className="mt-5 text-[11px] uppercase tracking-[0.26em] text-[#FCEBB9] drop-shadow">
-            {t('hero.blessingsLine')}
-          </p>
-          <h1 className="mt-1.5 font-serif text-5xl sm:text-6xl font-bold text-[#FFF9EC] drop-shadow-[0_4px_22px_rgba(18,6,10,0.85)] leading-tight">
-            {CONFIG.brideName} &amp; {CONFIG.groomName}
-          </h1>
-          <p className="mt-1 font-serif italic text-base sm:text-lg text-[#FCE8B2] drop-shadow">
-            Our shared family celebration space
-          </p>
-          <p className="mt-2 text-sm sm:text-base font-medium text-[#FFF6E5] tracking-wide drop-shadow">
+          <p
+            className="mt-2 text-sm sm:text-base font-semibold text-[#FFF6E5] tracking-wide"
+            style={{ textShadow: '0 2px 10px rgba(18, 5, 9, 0.9)' }}
+          >
             {formattedDate}
           </p>
 
-          {/* Always-Live Second-by-Second Countdown */}
-          <LiveCountdown className="mt-5 w-full max-w-sm" />
+          {/* Aligned 4-Column Live Countdown */}
+          <LiveCountdown className="mt-6 w-full max-w-md" />
 
           {/* Living Couple Hero Portrait */}
-          <div className="relative mt-7 flex flex-col items-center">
-            <div className="pointer-events-none absolute -top-6 w-[280px] h-[280px] opacity-35 animate-[spin_65s_linear_infinite]">
-              <SikkuKolam seed="PadhuVenkatHero" latticeType="diamond7" mode="zari" size={280} />
-            </div>
-
-            <motion.button
-              type="button"
-              onClick={triggerPetals}
-              aria-label={t('hero.tapCoupleHint')}
-              className="relative z-10 w-[235px] sm:w-[270px] aspect-[3/4] rounded-t-[135px] rounded-b-3xl overflow-hidden border-[3px] border-[#E6C76B]/85 shadow-[0_18px_50px_rgba(18,6,8,0.65)] bg-[#FAF4E8] focus:outline-none focus:ring-4 focus:ring-[#E6C76B]/50"
+          <div className="relative mt-8 flex flex-col items-center">
+            <motion.div
+              className="relative z-10 w-[235px] sm:w-[275px] aspect-[3/4] rounded-t-[140px] rounded-b-3xl overflow-hidden border-[3px] border-[#E6C76B]/90 shadow-[0_18px_50px_rgba(18,6,8,0.68)] bg-[#FAF4E8]"
               animate={{ y: [0, -5, 0] }}
-              transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
-              whileTap={{ scale: 0.97 }}
+              transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut' }}
             >
               <img
                 src={CONFIG.coupleAssets.finalPortrait || '/couple/couple-final.jpg'}
@@ -99,39 +84,7 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
                 alt={`${CONFIG.brideName} and ${CONFIG.groomName} in traditional Tamil wedding attire`}
                 className="w-full h-full object-cover object-top"
               />
-            </motion.button>
-
-            <span className="mt-2.5 text-[11px] font-medium text-[#FCEBB9]/90 tracking-wide drop-shadow">
-              {t('hero.tapCoupleHint')}
-            </span>
-
-            {/* Tap Petal Bursts */}
-            <AnimatePresence>
-              {petals.map((burstId) => (
-                <div key={burstId} className="pointer-events-none absolute inset-0 z-20 overflow-visible">
-                  {Array.from({ length: 12 }).map((_, i) => (
-                    <motion.span
-                      key={i}
-                      className="absolute left-1/2 top-1/3 rounded-full"
-                      style={{
-                        width: i % 2 === 0 ? 8 : 6,
-                        height: i % 2 === 0 ? 6 : 8,
-                        background: i % 3 === 0 ? '#FFFDF6' : i % 3 === 1 ? '#F29EB5' : '#F4C95D',
-                      }}
-                      initial={{ x: 0, y: 0, opacity: 1, scale: 0.6 }}
-                      animate={{
-                        x: Math.cos((i / 12) * Math.PI * 2) * (90 + (i % 3) * 24),
-                        y: Math.sin((i / 12) * Math.PI * 2) * 70 + 60,
-                        rotate: 180 + i * 22,
-                        opacity: 0,
-                        scale: 1,
-                      }}
-                      transition={{ duration: 1.8, ease: 'easeOut' }}
-                    />
-                  ))}
-                </div>
-              ))}
-            </AnimatePresence>
+            </motion.div>
           </div>
         </div>
       </MandapamScene>
@@ -143,78 +96,20 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
         </div>
       </div>
 
-      {/* CELEBRATION FILM (Portrait-friendly carved arch) */}
-      <section className="bg-[#FAF4E8] px-4 py-8">
-        <div className="max-w-md mx-auto text-center">
-          <p className="text-[11px] uppercase tracking-[0.26em] text-[#9E6B13] font-semibold">
-            Wedding Film
-          </p>
-          <h2 className="mt-1 font-serif text-3xl font-bold text-[#3D0D1A]">
-            Watch Our Celebration Reel
-          </h2>
-          <p className="mt-1 text-sm text-[#6B4A3A]">A warm glimpse into our story and upcoming moments.</p>
-
-          <div className="mt-5 mx-auto w-full max-w-[300px] aspect-[9/16] rounded-t-[150px] rounded-b-3xl overflow-hidden border-[3px] border-[#D4AF37] bg-[#1F0E13] shadow-[0_18px_42px_rgba(61,13,26,0.22)] relative">
-            {previewUrl && videoPlaying ? (
-              <iframe
-                src={previewUrl}
-                title="Wedding celebration film"
-                allow="autoplay; fullscreen"
-                className="w-full h-full border-0"
-              />
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#2A1018] via-[#1B0A10] to-[#2C131B]">
-                <SikkuKolam seed="PortalFilm" latticeType="diamond5" size={96} mode="zari" stroke="#E6C76B" dotColor="#FAF3E3" />
-                {previewUrl ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      haptic(15);
-                      setVideoPlaying(true);
-                    }}
-                    className="mt-5 min-h-[54px] px-7 py-3 rounded-full bg-gradient-to-r from-[#C89B2B] via-[#E8C868] to-[#C89B2B] text-[#1E0C10] font-semibold text-base shadow-xl flex items-center gap-2 active:scale-95 transition"
-                  >
-                    <Play className="w-5 h-5 fill-current" />
-                    Play film
-                  </button>
-                ) : (
-                  <div className="mt-4">
-                    <p className="font-serif text-lg text-[#FBE9B2]">Celebration film coming soon</p>
-                    <p className="mt-1 text-xs text-[#FAF3E3]/75">Check back shortly to watch the shared highlight video.</p>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-
-          {openDriveUrl && (
-            <a
-              href={openDriveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#7A1833] underline underline-offset-4"
-            >
-              <span>Open in Google Drive</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          )}
-        </div>
-      </section>
-
-      {/* START HERE: 4 Large Numbered Cards */}
-      <section className="bg-[#F4ECDC] px-4 py-10 border-y border-[#D4AF37]/25">
-        <div className="max-w-2xl mx-auto">
+      {/* EXPLORE: Clean navigation cards including optional Invitation video page */}
+      <section className="bg-[#F4ECDC] px-4 py-10 mt-6 border-y border-[#D4AF37]/25">
+        <div className="max-w-3xl mx-auto">
           <div className="text-center mb-6">
             <p className="text-[11px] uppercase tracking-[0.26em] text-[#9E6B13] font-semibold">
               {t('startHere.eyebrow')}
             </p>
             <h2 className="mt-1 font-serif text-3xl font-bold text-[#3D0D1A]">
-              {t('startHere.title')}
+              Explore Our Portal
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            {startCards.map((card) => {
+            {startCards.map((card, i) => {
               const Icon = card.icon;
               return (
                 <button
@@ -224,7 +119,9 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
                     haptic(12);
                     onNavigate(card.id);
                   }}
-                  className={`group text-left rounded-3xl p-5 bg-gradient-to-br ${card.accent} text-[#FAF3E3] border border-[#E6C76B]/45 shadow-lg active:scale-[0.98] transition flex items-start gap-4 min-h-[104px]`}
+                  className={`group text-left rounded-3xl p-5 bg-gradient-to-br ${card.accent} text-[#FAF3E3] border border-[#E6C76B]/45 shadow-lg active:scale-[0.98] transition flex items-start gap-4 min-h-[104px] ${
+                    i === 4 ? 'sm:col-span-2' : ''
+                  }`}
                 >
                   <div className="w-12 h-12 rounded-2xl bg-white/12 border border-[#E6C76B]/40 flex flex-col items-center justify-center shrink-0">
                     <span className="text-[10px] font-bold text-[#FBE9B2] leading-none">{card.num}</span>
@@ -243,48 +140,19 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
         </div>
       </section>
 
-      {/* Two Families, One Celebration */}
-      <section className="bg-[#FAF4E8] px-4 py-10">
-        <div className="max-w-xl mx-auto rounded-3xl bg-[#1A332A] text-[#FAF3E3] p-6 border border-[#D4AF37]/45 text-center shadow-xl">
-          <p className="text-[11px] uppercase tracking-[0.26em] text-[#E6C76B] font-semibold">
-            {t('hero.tamilLine')}
-          </p>
-          <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-bold text-[#FFF9EC]">
-            Two families, one celebration
-          </h2>
-          <p className="mt-1 text-sm text-[#FAF3E3]/85">Coming together with love, grace, and blessings.</p>
-
-          <div className="mt-6 flex items-center justify-between gap-2 max-w-sm mx-auto">
-            <div className="text-center">
-              <span className="inline-block w-3 h-3 rounded-full bg-[#E6C76B] shadow-[0_0_12px_#E6C76B]" />
-              <div className="mt-1 text-xs font-semibold tracking-wide">{CONFIG.brideName}</div>
-            </div>
-            <div className="flex-1 h-[2px] bg-gradient-to-r from-[#E6C76B] via-[#FFF6D6] to-[#E6C76B] relative">
-              <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-[#7A1833] border-2 border-[#E6C76B] flex items-center justify-center text-[10px]">
-                ♥
-              </span>
-            </div>
-            <div className="text-center">
-              <span className="inline-block w-3 h-3 rounded-full bg-[#E6C76B] shadow-[0_0_12px_#E6C76B]" />
-              <div className="mt-1 text-xs font-semibold tracking-wide">{CONFIG.groomName}</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <ExtrasSection onNavigate={onNavigate} guestName={guestName} />
 
-      <footer className="bg-[#1A0C10] text-[#FAF3E3]/80 px-4 pt-8 pb-12 text-center border-t border-[#D4AF37]/25">
+      <footer className="bg-[#1A0C10] text-[#FAF3E3]/85 px-4 pt-8 pb-12 text-center border-t border-[#D4AF37]/25">
         <button
           type="button"
           onClick={() => {
             haptic(10);
             onReplayOpening?.();
           }}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#E6C76B]/35 text-xs text-[#FBE9B2] hover:bg-white/10 transition min-h-[44px]"
+          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#E6C76B]/40 text-xs font-semibold text-[#FBE9B2] hover:bg-white/10 transition min-h-[44px]"
         >
           <RotateCcw className="w-3.5 h-3.5" />
-          {t('opening.replayOpening')}
+          Replay welcome
         </button>
 
         <div className="mt-5">

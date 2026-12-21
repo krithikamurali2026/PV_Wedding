@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import { CONFIG, isWeddingDayActive } from '../../config.js';
 import { useI18n } from '../../i18n/index.jsx';
@@ -15,38 +14,53 @@ function computeTimeLeft() {
 }
 
 function RingDigit({ value, max, label, accent = '#E8C868' }) {
-  const r = 27;
+  const r = 29;
   const c = 2 * Math.PI * r;
-  const ratio = max > 0 ? Math.max(0.02, Math.min(1, value / max)) : 0;
+  const ratio = max > 0 ? Math.max(0.03, Math.min(1, value / max)) : 0;
   const offset = c * (1 - ratio);
-  const padded = String(value).padStart(label === 'days' ? 1 : 2, '0');
+  const padded = String(value).padStart(label === 'DAYS' ? 1 : 2, '0');
 
   return (
-    <div className="flex flex-col items-center">
-      <div className="relative w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] flex items-center justify-center">
-        <svg viewBox="0 0 64 64" className="w-full h-full -rotate-90 drop-shadow-[0_0_12px_rgba(232,200,104,0.35)]">
-          <circle cx="32" cy="32" r={r} stroke="rgba(230,199,107,0.22)" strokeWidth="3.2" fill="rgba(26,10,16,0.62)" />
-          <motion.circle
-            cx="32"
-            cy="32"
+    <div className="flex flex-col items-center justify-center">
+      <div className="relative w-[68px] h-[68px] sm:w-[78px] sm:h-[78px] shrink-0">
+        <svg viewBox="0 0 68 68" className="block w-full h-full -rotate-90">
+          <circle
+            cx="34"
+            cy="34"
             r={r}
-            stroke={accent}
-            strokeWidth="3.2"
-            strokeLinecap="round"
+            fill="rgba(20, 7, 11, 0.82)"
+            stroke="rgba(230, 199, 107, 0.24)"
+            strokeWidth="3.5"
+          />
+          <circle
+            cx="34"
+            cy="34"
+            r={r}
             fill="none"
+            stroke={accent}
+            strokeWidth="3.5"
+            strokeLinecap="round"
             strokeDasharray={c}
-            animate={{ strokeDashoffset: offset }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            strokeDashoffset={offset}
+            style={{ transition: 'stroke-dashoffset 550ms cubic-bezier(0.22, 1, 0.36, 1)' }}
           />
         </svg>
-
-        <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
-          <span className="font-serif text-xl sm:text-2xl font-bold text-[#FFF6DA] tabular-nums leading-none transition-transform duration-200">
-            {padded}
-          </span>
-        </div>
+        <span
+          className="font-serif font-bold text-[#FFF7E2] tabular-nums"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: '1.35rem',
+            lineHeight: 1,
+          }}
+        >
+          {padded}
+        </span>
       </div>
-      <span className="mt-1.5 text-[10px] uppercase tracking-[0.22em] text-[#FCEBB9]/90 font-semibold">
+      <span className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FCEBB9]">
         {label}
       </span>
     </div>
@@ -54,8 +68,8 @@ function RingDigit({ value, max, label, accent = '#E8C868' }) {
 }
 
 /**
- * Always-live second-by-second countdown with animated zari progress rings
- * and spring digit transitions (ticks even when muhurtham time is unset).
+ * Perfectly aligned 4-column grid live countdown with SVG zari rings.
+ * Explicitly dark translucent background so digits ALWAYS have razor-sharp contrast.
  */
 export function LiveCountdown({ className = '' }) {
   const { t } = useI18n();
@@ -69,48 +83,43 @@ export function LiveCountdown({ className = '' }) {
 
   if (weddingDay || left.arrived) {
     return (
-      <motion.div
-        initial={{ scale: 0.96, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        className={`inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#7A1833]/90 via-[#9C2344]/90 to-[#7A1833]/90 border border-[#F3D77D] shadow-[0_8px_28px_rgba(232,200,104,0.35)] ${className}`}
+      <div
+        className={`inline-flex items-center gap-2 px-6 py-3 rounded-full border shadow-xl ${className}`}
+        style={{
+          backgroundColor: 'rgba(110, 22, 46, 0.94)',
+          borderColor: '#F3D77D',
+        }}
       >
         <Sparkles className="w-4 h-4 text-[#FFE393]" />
         <span className="font-serif text-lg font-bold text-[#FFF6DA] tracking-wide">
           {t('hero.weddingDayBadge')}
         </span>
         <Sparkles className="w-4 h-4 text-[#FFE393]" />
-      </motion.div>
+      </div>
     );
   }
 
   return (
     <div
-      className={`relative px-4 sm:px-6 py-3.5 rounded-3xl bg-[#1A0A10]/75 border border-[#E6C76B]/55 backdrop-blur-md shadow-[0_12px_36px_rgba(0,0,0,0.42)] overflow-hidden ${className}`}
+      className={`rounded-3xl border px-4 sm:px-6 py-4 shadow-[0_14px_40px_rgba(0,0,0,0.45)] ${className}`}
+      style={{
+        backgroundColor: 'rgba(24, 8, 13, 0.82)',
+        borderColor: 'rgba(230, 199, 107, 0.5)',
+        backdropFilter: 'blur(10px)',
+        WebkitBackdropFilter: 'blur(10px)',
+      }}
       role="timer"
       aria-live="off"
-      aria-label={`${left.days} days, ${left.hours} hours, ${left.mins} minutes, ${left.secs} seconds remaining`}
+      aria-label={`${left.days} days, ${left.hours} hours, ${left.mins} minutes, ${left.secs} seconds to the big day`}
     >
-      {/* Subtle animated gold shimmer sweep */}
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#F8E39A]/12 to-transparent skew-x-[-18deg]"
-        animate={{ x: ['-120%', '420%'] }}
-        transition={{ duration: 5.5, repeat: Infinity, repeatDelay: 2.2, ease: 'easeInOut' }}
-      />
-
-      <div className="relative flex items-center justify-center gap-2 sm:gap-4">
-        <RingDigit value={left.days} max={365} label="days" accent="#F2D06B" />
-        <span className="text-[#E6C76B]/60 font-serif text-xl -mt-5">:</span>
-        <RingDigit value={left.hours} max={24} label={t('hero.hours') || 'hrs'} accent="#E8C054" />
-        <span className="text-[#E6C76B]/60 font-serif text-xl -mt-5">:</span>
-        <RingDigit value={left.mins} max={60} label={t('hero.mins') || 'min'} accent="#F4A8B8" />
-        <span className="text-[#E6C76B]/60 font-serif text-xl -mt-5">:</span>
-        <RingDigit value={left.secs} max={60} label={t('hero.secs') || 'sec'} accent="#7AD2C6" />
+      <div className="grid grid-cols-4 gap-2 sm:gap-4 items-center justify-items-center">
+        <RingDigit value={left.days} max={365} label="DAYS" accent="#F2D06B" />
+        <RingDigit value={left.hours} max={24} label="HRS" accent="#E8B94A" />
+        <RingDigit value={left.mins} max={60} label="MIN" accent="#F09CB2" />
+        <RingDigit value={left.secs} max={60} label="SEC" accent="#6CD1C4" />
       </div>
-
-      <p className="mt-2 flex items-center justify-center gap-1.5 text-[10px] tracking-[0.2em] uppercase text-[#FCEBB9]/80">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#7AD2C6] animate-pulse" />
-        Counting every moment live
+      <p className="mt-2.5 text-center text-[11px] font-medium uppercase tracking-[0.22em] text-[#FBE9B2]">
+        Time left for the big day
       </p>
     </div>
   );

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { CONFIG } from '../../config.js';
-import { generateSikkuKolam } from '../../utils/sikkuEngine.js';
 import { sound } from '../../utils/sound.js';
 
 const TOTAL_DURATION = 11.6;
@@ -14,14 +13,8 @@ const easeInOutCubic = (x) => {
   const t = clamp01(x);
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 };
-const easeOutBack = (x) => {
-  const t = clamp01(x);
-  const c1 = 1.5;
-  const c3 = c1 + 1;
-  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-};
 
-/** Deterministic Gaussian PRNG for realistic rice-flour powder kolam grains */
+/** Deterministic PRNG for stone grain & ambient motes */
 function mulberry32(seed) {
   let a = seed >>> 0;
   return () => {
@@ -32,135 +25,29 @@ function mulberry32(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-function randGauss(rng) {
-  const u1 = Math.max(1e-6, rng());
-  const u2 = rng();
-  return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
-}
 
-/**
- * Generates an ultra-realistic rice-flour powder Sikku Kolam texture on an offscreen
- * canvas directly from the tested single-loop `sikkuEngine.js` engine.
- */
-function buildPowderKolamCanvas(size = 1024) {
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-
-  const kolam = generateSikkuKolam({
-    seed: `${CONFIG.brideName}${CONFIG.groomName}Courtyard`,
-    latticeType: 'diamond7',
-    width: size * 0.88,
-    height: size * 0.88,
-    pad: 0.08,
-  });
-
-  const ox = size * 0.06;
-  const oy = size * 0.06;
-
-  // Sample closed single-loop SVG path densely into ordered points
-  const svgPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  svgPath.setAttribute('d', kolam.d);
-  const totalLen = svgPath.getTotalLength();
-  const SAMPLES = 900;
-  const pts = [];
-  for (let i = 0; i <= SAMPLES; i++) {
-    const p = svgPath.getPointAtLength((i / SAMPLES) * totalLen);
-    pts.push([p.x + ox, p.y + oy]);
-  }
-
-  return { canvas, ctx, pts, dots: kolam.dots.map(([x, y]) => [x + ox, y + oy]), size };
-}
-
-function paintPowderKolam(kolamObj, progress) {
-  const { ctx, pts, dots, size } = kolamObj;
+/** Smoothly reveals the authentic round Sikku Kolam from center outward onto an offscreen canvas */
+function paintRoundKolamReveal(ctx, img, size, progress) {
   ctx.clearRect(0, 0, size, size);
   const p = clamp01(progress);
-  if (p <= 0.001) return;
+  if (p <= 0.005 || !img) return;
 
-  const rng = mulberry32(20270120);
-  const maxIdx = Math.max(1, Math.floor(p * (pts.length - 1)));
-  const strokeW = 10.5;
-  const sigma = strokeW * 0.3;
-
-  // Faint 1px warm-dark contact shadow under grains
+  // Subtle drop shadow + radial clip bloom
   ctx.save();
-  ctx.strokeStyle = 'rgba(46, 22, 12, 0.24)';
-  ctx.lineWidth = strokeW * 1.15;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  ctx.beginPath();
-  ctx.moveTo(pts[0][0], pts[0][1] + 2.2);
-  for (let i = 1; i <= maxIdx; i++) {
-    const w = Math.sin(i * 0.14) * 1.4;
-    ctx.lineTo(pts[i][0] + w, pts[i][1] + 2.2 + Math.cos(i * 0.11) * 1.1);
-  }
-  ctx.stroke();
-  ctx.restore();
-
-  // Core translucent chalk stroke (~58% opacity) with slight natural wobble
-  ctx.save();
-  ctx.strokeStyle = 'rgba(255, 249, 236, 0.62)';
-  ctx.lineWidth = strokeW * 0.85;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  ctx.beginPath();
-  ctx.moveTo(pts[0][0], pts[0][1]);
-  for (let i = 1; i <= maxIdx; i++) {
-    const w = Math.sin(i * 0.14) * 1.5;
-    ctx.lineTo(pts[i][0] + w, pts[i][1] + Math.cos(i * 0.11) * 1.1);
-  }
-  ctx.stroke();
-  ctx.restore();
-
-  // Thousands of tiny rice-flour grains scattered with Gaussian spread
-  ctx.fillStyle = '#FFFDF5';
-  for (let i = 0; i < maxIdx; i++) {
-    const [x, y] = pts[i];
-    const [nx, ny] = pts[Math.min(i + 1, pts.length - 1)];
-    const dx = nx - x;
-    const dy = ny - y;
-    const len = Math.hypot(dx, dy) || 1;
-    const px = -dy / len;
-    const py = dx / len;
-    const grains = 6;
-    for (let g = 0; g < grains; g++) {
-      const spread = randGauss(rng) * sigma;
-      const along = (rng() - 0.5) * 3.5;
-      const gx = x + px * spread + (dx / len) * along;
-      const gy = y + py * spread + (dy / len) * along;
-      const r = 0.85 + rng() * 1.45;
-      ctx.globalAlpha = 0.35 + rng() * 0.55;
-      ctx.beginPath();
-      ctx.arc(gx, gy, r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  // Pulli dots as soft rice-flour finger dabs
-  if (p > 0.08) {
-    const dotAlpha = clamp01((p - 0.08) / 0.35);
-    dots.forEach(([x, y]) => {
-      for (let k = 0; k < 10; k++) {
-        ctx.globalAlpha = dotAlpha * (0.45 + rng() * 0.5);
-        ctx.beginPath();
-        ctx.arc(x + randGauss(rng) * 2.2, y + randGauss(rng) * 2.2, 2.2 + rng() * 2.4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    });
-  }
-
-  // Moving fingertip flour dab while drawing on
   if (p < 0.995) {
-    const tip = pts[maxIdx];
-    ctx.globalAlpha = 0.9;
-    ctx.fillStyle = '#FFF5D6';
     ctx.beginPath();
-    ctx.arc(tip[0], tip[1], 7.5, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.arc(size / 2, size / 2, (size * 0.52) * easeOutCubic(p), 0, Math.PI * 2);
+    ctx.clip();
   }
-  ctx.globalAlpha = 1;
+  ctx.globalAlpha = 0.28;
+  ctx.shadowColor = 'rgba(28, 10, 6, 0.72)';
+  ctx.shadowBlur = 4;
+  ctx.shadowOffsetY = 3;
+  ctx.drawImage(img, 0, 0, size, size);
+  ctx.shadowColor = 'transparent';
+  ctx.globalAlpha = 0.96;
+  ctx.drawImage(img, 0, 0, size, size);
+  ctx.restore();
 }
 
 /** Warm polished sandstone floor texture blending softly into dawn horizon */
@@ -370,6 +257,15 @@ export function ThreeVarmalaStage({
           );
         });
 
+      const loadImg = (url) =>
+        new Promise((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = url;
+        });
+
       const [
         sceneTex,
         garlandTex,
@@ -382,6 +278,7 @@ export function ThreeVarmalaStage({
         gLiftTex,
         gBowTex,
         gFrontTex,
+        kolamImg,
       ] = await Promise.all([
         loadTex('/opening/parts/scene-mandapam.webp'),
         loadTex('/opening/parts/garland-strip.webp'),
@@ -394,6 +291,7 @@ export function ThreeVarmalaStage({
         loadTex(`/opening/3q/${m3q.groom.files.lift}`),
         loadTex(`/opening/3q/${m3q.groom.files.bow}`),
         loadTex('/opening/parts/groom-full.webp'),
+        loadImg('/opening/parts/kolam-round-white.webp'),
       ]);
 
       if (destroyed) return;
@@ -416,16 +314,21 @@ export function ThreeVarmalaStage({
       floor.position.set(0, 0, -0.4);
       scene.add(floor);
 
-      // 3. Real Rice-Flour Powder Sikku Kolam (wired to tested sikkuEngine.js!)
-      const kolamObj = buildPowderKolamCanvas(1024);
-      const kolamTex = new THREE.CanvasTexture(kolamObj.canvas);
+      // 3. Authentic round Tamil Sikku Kolam mapped in 3D perspective on the courtyard floor
+      const kSize = 768;
+      const kolamCanvas = document.createElement('canvas');
+      kolamCanvas.width = kSize;
+      kolamCanvas.height = kSize;
+      const kolamCtx = kolamCanvas.getContext('2d');
+      const kolamTex = new THREE.CanvasTexture(kolamCanvas);
       kolamTex.colorSpace = THREE.SRGBColorSpace;
+      kolamTex.anisotropy = 4;
       const kolamMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.05, 2.05),
-        new THREE.MeshBasicMaterial({ map: kolamTex, transparent: true, depthWrite: false, opacity: 0.96 })
+        new THREE.PlaneGeometry(2.35, 2.35),
+        new THREE.MeshBasicMaterial({ map: kolamTex, transparent: true, depthWrite: false, opacity: 0.94 })
       );
       kolamMesh.rotation.x = -Math.PI / 2;
-      kolamMesh.position.set(0, 0.008, 0.08);
+      kolamMesh.position.set(0, 0.008, 0.14);
       scene.add(kolamMesh);
 
       // 4. Brass lamp warm bloom halos on left & right foreground
@@ -629,11 +532,12 @@ export function ThreeVarmalaStage({
       let finishedCalled = false;
 
       const renderFrame = (t, realSec, playAudio = false) => {
-        // Draw-on rice-flour Sikku Kolam finishing right as they walk in
-        const kp = clamp01(t / 1.45);
-        if (Math.abs(kp - lastKolamP) > 0.012 || (kp >= 1 && lastKolamP < 1)) {
+        // Radial reveal of authentic round Sikku Kolam finishing right as they walk in
+        // Smooth radial bloom of authentic round Sikku Kolam right as curtains part (always visible!)
+        const kp = clamp01(0.45 + (t / 1.05) * 0.55);
+        if (Math.abs(kp - lastKolamP) > 0.015 || (kp >= 1 && lastKolamP < 1)) {
           lastKolamP = kp;
-          paintPowderKolam(kolamObj, kp);
+          paintRoundKolamReveal(kolamCtx, kolamImg, kSize, kp);
           kolamTex.needsUpdate = true;
         }
 

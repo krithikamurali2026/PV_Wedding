@@ -2,16 +2,22 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Flame } from 'lucide-react';
 import { CONFIG } from '../../config.js';
-import { SikkuKolam } from '../art/SikkuKolam.jsx';
 import { PVMonogramLogo, KuthuvilakkuSVG } from '../art/RoyalSVGs.jsx';
 import { ThreeVarmalaStage } from './ThreeVarmalaStage.jsx';
 import { sound } from '../../utils/sound.js';
 import { haptic } from '../../utils/haptics.js';
 
+/** Subtle tiled golden Sikku Kolam pattern overlay so maroon backdrops feel woven & ornate */
+const SILK_KOLAM_PATTERN_STYLE = {
+  backgroundImage: "url('/opening/parts/kolam-round-gold.webp')",
+  backgroundSize: '190px 190px',
+  backgroundRepeat: 'repeat',
+};
+
 /**
  * Full Cinematic Portal Opening:
- *   Stage 0: Royal Wax Seal (NO language chips here — languages live in TopBar filter!)
- *   Stage 1: Light the Brass Kuthuvilakku Lamp
+ *   Stage 0: Royal Wax Seal on patterned Sikku Kolam burgundy silk (NO language chips here!)
+ *   Stage 1: Completely separate Lamp Lighting Sanctuary screen (centered authentic round kolam underneath)
  *   Stage 2: Twin Kanjeevaram Silk Curtains part → Real 3D Three.js Varmala Scene (S1–S5)
  *
  * Supports exact debug scrubber: /?debug=varmala&t=SECONDS (jumps straight to Stage 2).
@@ -53,7 +59,7 @@ export function VarmalaOpening({ onComplete, thankYouMode = false, debugTime = n
     setTimeout(() => {
       setStage(2);
       setTimeout(() => setCurtainsOpen(true), 120);
-    }, 850);
+    }, 900);
   };
 
   const handleSkip = () => {
@@ -74,14 +80,20 @@ export function VarmalaOpening({ onComplete, thankYouMode = false, debugTime = n
         <button
           type="button"
           onClick={handleSkip}
-          className="absolute top-4 right-4 z-[150] px-4 py-2 min-h-[44px] rounded-full bg-black/45 hover:bg-black/68 text-[#FAF3E3] text-xs font-medium tracking-wider uppercase border border-[#E6C76B]/45 backdrop-blur-md transition"
+          className="fixed top-4 right-4 z-[160] px-4 py-2 min-h-[44px] rounded-full text-[#FAF3E3] text-xs font-semibold tracking-wider uppercase border border-[#E6C76B]/55 backdrop-blur-md transition active:scale-95"
+          style={{ backgroundColor: 'rgba(20, 6, 11, 0.78)' }}
         >
           Skip / தவிர்
         </button>
       )}
 
-      {/* Preloaded Real 3D Three.js Varmala Stage */}
-      <div className="absolute inset-0 z-0">
+      {/* Preloaded Real 3D Three.js Varmala Stage — strictly hidden behind solid Stage 0/1 screens */}
+      <div
+        className={`absolute inset-0 z-0 transition-opacity duration-300 ${
+          stage === 2 || isDebug ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
+        aria-hidden={stage !== 2 && !isDebug}
+      >
         <ThreeVarmalaStage
           started={stage === 2 && curtainsOpen}
           debugTime={debugTime}
@@ -93,7 +105,7 @@ export function VarmalaOpening({ onComplete, thankYouMode = false, debugTime = n
         />
       </div>
 
-      {/* Twin Royal Maroon Silk Curtains (only rendered on stage 2 so Seal/Lamp stay pure & clean) */}
+      {/* Twin Royal Maroon Silk Curtains (only rendered on stage 2 so Seal/Lamp stay 100% separate) */}
       {!isDebug && stage === 2 && (
         <>
           <motion.div
@@ -121,137 +133,241 @@ export function VarmalaOpening({ onComplete, thankYouMode = false, debugTime = n
         </>
       )}
 
-      {/* STAGE 0: ROYAL WAX SEAL (zero language chips on front first page!) */}
+      {/* STAGE 0: ROYAL WAX SEAL — ornate patterned Sikku Kolam backdrop + rotating round kolam behind seal */}
       <AnimatePresence>
         {stage === 0 && (
           <motion.div
             key="wax-seal-stage"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0, scale: 1.04 }}
+            exit={{ opacity: 0, scale: 1.03 }}
             transition={{ duration: 0.45 }}
-            className="fixed inset-0 z-[130] flex flex-col items-center justify-center px-6 text-center bg-gradient-to-b from-[#2A0812] via-[#4A0D1E] to-[#1F050C]"
+            className="fixed inset-0 z-[130] flex flex-col items-center justify-center px-6 text-center overflow-hidden"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 52%, #5A1228 0%, #3A0A18 52%, #1D040B 100%)',
+            }}
           >
-            <p className="font-tamil text-3xl sm:text-4xl font-bold text-[#FBE9B2] tracking-wide drop-shadow">
-              வணக்கம்
-            </p>
-            <p className="mt-1 text-xs uppercase tracking-[0.28em] text-[#EED9A4]/90">
-              With the blessings of our elders
-            </p>
-            <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-[#FFF7E4]">
-              {CONFIG.brideName} &amp; {CONFIG.groomName}
-            </h1>
-            {thankYouMode && (
-              <p className="mt-2 text-sm italic text-[#FCEBB9]">
-                Thank you for being part of our story
-              </p>
-            )}
+            {/* Subtle woven golden Sikku Kolam background pattern (not plain maroon!) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-[0.11]"
+              style={SILK_KOLAM_PATTERN_STYLE}
+            />
+            {/* Soft dark outer vignette + warm golden center halo */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(circle at 50% 54%, rgba(232,190,92,0.12) 0%, rgba(22,4,10,0.28) 54%, rgba(16,2,7,0.82) 100%)',
+              }}
+            />
 
-            {/* Interactive Royal Wax Seal Button with subtle halo behind seal only */}
-            <div className="relative mt-9 flex items-center justify-center">
-              <div className="pointer-events-none absolute w-[220px] h-[220px] opacity-20 animate-[spin_80s_linear_infinite]">
-                <SikkuKolam seed="SealBackdrop" latticeType="diamond5" mode="zari" size={220} glow={false} />
-              </div>
+            {/* Delicate gold filigree border frame */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-3 sm:inset-5 rounded-[28px] border border-[#E6C76B]/30"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[18px] sm:inset-7 rounded-[22px] border border-[#E6C76B]/15"
+            />
+
+            {/* Welcome copy (NO "elders", NO language chips!) */}
+            <div className="relative z-10 max-w-xl">
+              <p className="font-tamil text-3xl sm:text-4xl font-bold text-[#FBE9B2] tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+                வணக்கம்
+              </p>
+              <h1 className="mt-2 font-serif text-3xl sm:text-5xl font-bold text-[#FFF8E8] leading-[1.12] drop-shadow-[0_4px_18px_rgba(0,0,0,0.6)]">
+                Welcome to {CONFIG.brideName} &amp; {CONFIG.groomName}&apos;s Wedding Portal
+              </h1>
+              <p className="mt-2 text-xs sm:text-sm uppercase tracking-[0.26em] text-[#F2D37E] font-semibold">
+                {CONFIG.brideName} &amp; {CONFIG.groomName} Kalyana Vaibhogam
+              </p>
+              {thankYouMode && (
+                <p className="mt-2 text-sm italic text-[#FCEBB9]">
+                  Thank you for being part of our story
+                </p>
+              )}
+            </div>
+
+            {/* Interactive Royal Wax Seal centered squarely on an authentic rotating round Sikku Kolam */}
+            <div className="relative z-10 mt-10 sm:mt-12 w-[270px] h-[270px] sm:w-[310px] sm:h-[310px] flex items-center justify-center">
+              {/* Soft outer ambient gold glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-full"
+                style={{
+                  background:
+                    'radial-gradient(circle, rgba(242,204,104,0.22) 0%, rgba(242,204,104,0.06) 52%, transparent 72%)',
+                }}
+              />
+              {/* Rotating authentic Tamil Sikku Kolam behind seal */}
+              <img
+                src="/opening/parts/kolam-round-gold.webp"
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+                className="pointer-events-none absolute inset-0 w-full h-full object-contain opacity-65 drop-shadow-[0_0_14px_rgba(242,204,104,0.28)] animate-[spin_65s_linear_infinite]"
+              />
+
+              {/* Sculpted Royal Wax Seal button */}
               <motion.button
                 type="button"
                 onClick={handleBreakSeal}
                 aria-label="Tap to break the wax seal"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.94 }}
-                className="relative w-36 h-36 rounded-full flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-[#E6C76B]/60"
+                className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-[#E6C76B]/60"
               >
-                <span className="absolute -inset-2 rounded-full border-2 border-[#E6C76B]/65 animate-ping" />
-                <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,#B92A50,#6A1128_70%,#3B0816)] border-[3px] border-[#E6C76B] shadow-[0_14px_45px_rgba(0,0,0,0.65),0_0_32px_rgba(230,199,107,0.35)]" />
-                <div className="relative z-10">
+                {/* Slow golden pulse ring */}
+                <span className="absolute -inset-2.5 rounded-full border border-[#F2D37E]/60 animate-ping" style={{ animationDuration: '2.6s' }} />
+                {/* Outer irregular sculpted crimson wax lip */}
+                <span
+                  className="absolute -inset-1.5 rounded-full shadow-[0_18px_48px_rgba(0,0,0,0.75),0_0_32px_rgba(230,199,107,0.38)]"
+                  style={{
+                    background:
+                      'radial-gradient(circle at 32% 28%, #C83258 0%, #8E1A39 48%, #4F0B1E 82%, #2F0511 100%)',
+                    boxShadow:
+                      'inset 0 3px 8px rgba(255,210,220,0.32), inset 0 -6px 12px rgba(20,0,8,0.65), 0 18px 46px rgba(0,0,0,0.72), 0 0 36px rgba(235,196,98,0.36)',
+                  }}
+                />
+                {/* Crisp embossed gold bezel */}
+                <span className="absolute inset-0 rounded-full border-[2.5px] border-[#F2D37E]/90 shadow-[inset_0_0_12px_rgba(0,0,0,0.5)]" />
+                <div className="relative z-10 flex items-center justify-center">
                   <PVMonogramLogo size={96} variant="seal" />
                 </div>
               </motion.button>
             </div>
 
-            <p className="mt-10 text-sm font-serif tracking-wide text-[#FBE9B2] flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-[#E6C76B]" />
-              Tap the seal to open our wedding portal
+            <p className="relative z-10 mt-9 text-sm sm:text-base font-serif tracking-wide text-[#FBE9B2] flex items-center gap-2 drop-shadow">
+              <Sparkles className="w-4 h-4 text-[#F2D37E]" />
+              Tap the seal to enter our wedding portal
             </p>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* STAGE 1: LIGHT THE BRASS LAMP (Kuthuvilakku) — solid royal burgundy backdrop */}
+      {/* STAGE 1: COMPLETELY SEPARATE LAMP LIGHTING SANCTUARY SCREEN */}
       <AnimatePresence>
         {stage === 1 && (
           <motion.div
             key="lamp-stage"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.45 }}
-            className="fixed inset-0 z-[130] flex flex-col items-center justify-center px-6 text-center bg-gradient-to-b from-[#1B070C] via-[#2B0A13] to-[#160508]"
+            className="fixed inset-0 z-[140] flex flex-col items-center justify-center px-6 text-center overflow-hidden"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 48%, #340B16 0%, #1C050B 60%, #100206 100%)',
+            }}
           >
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[#EED9A4]/85 font-semibold">
-              Auspicious Beginning
-            </p>
-            <h2 className="mt-1 font-serif text-3xl sm:text-4xl font-bold text-[#FFF7E4]">
-              {lampLit ? 'May light bless this union' : 'Light the lamp'}
-            </h2>
-            <p className="mt-1 text-xs text-[#FBE9B2]/80">
-              {lampLit ? 'Parting the curtains…' : 'Tap the brass vilakku to part the curtains'}
-            </p>
+            {/* Subtle woven kolam sanctuary wallpaper */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-[0.07]"
+              style={SILK_KOLAM_PATTERN_STYLE}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-3 sm:inset-5 rounded-[28px] border border-[#E6C76B]/25"
+            />
 
-            <motion.button
-              type="button"
-              onClick={handleLightLamp}
-              aria-label="Light the brass lamp"
-              whileTap={{ scale: 0.96 }}
-              className="relative mt-6 flex flex-col items-center justify-center focus:outline-none"
-            >
-              {lampLit && (
-                <motion.span
-                  initial={{ scale: 0.4, opacity: 0 }}
-                  animate={{ scale: 1.5, opacity: 0.6 }}
-                  transition={{ duration: 0.9, ease: 'easeOut' }}
-                  className="pointer-events-none absolute top-4 w-48 h-48 rounded-full bg-[radial-gradient(circle,rgba(255,220,120,0.85)_0%,rgba(230,159,31,0.35)_45%,transparent_75%)]"
-                />
-              )}
-              <KuthuvilakkuSVG lit={lampLit} className="w-44 h-56 drop-shadow-[0_14px_30px_rgba(0,0,0,0.65)]" />
-              <div className="mt-2 w-40 opacity-65">
-                <SikkuKolam seed="LampBase" latticeType="diamond5" mode="powder" size={44} stroke="#FFF6DF" glow={false} />
-              </div>
-            </motion.button>
+            <div className="relative z-10 flex flex-col items-center">
+              <p className="text-[11px] uppercase tracking-[0.28em] text-[#F2D37E] font-semibold">
+                {CONFIG.brideName} &amp; {CONFIG.groomName} Kalyana Vaibhogam
+              </p>
+              <h2 className="mt-1.5 font-serif text-3xl sm:text-5xl font-bold text-[#FFF7E4] drop-shadow">
+                {lampLit ? 'May light bless this union' : 'Light the lamp'}
+              </h2>
+              <p className="mt-1.5 text-xs sm:text-sm text-[#FBE9B2]/85">
+                {lampLit ? 'Parting the curtains…' : 'Tap the brass vilakku to part the curtains'}
+              </p>
 
-            {!lampLit && (
-              <button
+              {/* Perfectly centered brass lamp standing directly over a perspective round Sikku Kolam */}
+              <motion.button
                 type="button"
                 onClick={handleLightLamp}
-                className="mt-5 min-h-[50px] px-7 py-2.5 rounded-full bg-gradient-to-r from-[#C89B2B] via-[#E8C868] to-[#C89B2B] text-[#1E0C10] font-serif text-lg font-bold shadow-[0_8px_30px_rgba(212,175,55,0.42)] flex items-center gap-2 active:scale-95 transition"
+                aria-label="Light the brass lamp"
+                whileTap={{ scale: 0.96 }}
+                className="relative mt-8 flex flex-col items-center justify-center w-[280px] h-[290px] focus:outline-none"
               >
-                <Flame className="w-5 h-5" />
-                Light the lamp
-              </button>
-            )}
+                {/* Warm lamp illumination bloom */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full transition-all duration-700 ${
+                    lampLit ? 'opacity-90 scale-125' : 'opacity-25 scale-90'
+                  }`}
+                  style={{
+                    background:
+                      'radial-gradient(circle, rgba(255,222,126,0.85) 0%, rgba(230,159,31,0.34) 44%, transparent 72%)',
+                  }}
+                />
+
+                {/* Authentic white rice-flour round Sikku Kolam centered squarely underneath lamp base */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-[-16px] left-1/2 w-[250px] h-[250px] flex items-center justify-center"
+                  style={{
+                    transform: 'translateX(-50%) perspective(420px) rotateX(68deg)',
+                  }}
+                >
+                  <img
+                    src="/opening/parts/kolam-round-white.webp"
+                    alt=""
+                    draggable={false}
+                    className={`w-full h-full object-contain transition-opacity duration-700 ${
+                      lampLit ? 'opacity-95 drop-shadow-[0_0_16px_rgba(255,220,130,0.45)]' : 'opacity-75'
+                    }`}
+                  />
+                </div>
+
+                {/* Brass Kuthuvilakku centered on the exact kolam midpoint */}
+                <div className="relative z-10 mb-14 flex items-center justify-center">
+                  <KuthuvilakkuSVG
+                    lit={lampLit}
+                    className="w-40 h-52 sm:w-44 sm:h-56 drop-shadow-[0_14px_26px_rgba(0,0,0,0.72)]"
+                  />
+                </div>
+              </motion.button>
+
+              {!lampLit && (
+                <button
+                  type="button"
+                  onClick={handleLightLamp}
+                  className="mt-4 min-h-[50px] px-8 py-2.5 rounded-full bg-gradient-to-r from-[#C89B2B] via-[#E8C868] to-[#C89B2B] text-[#1E0C10] font-serif text-lg font-bold shadow-[0_8px_30px_rgba(212,175,55,0.42)] flex items-center gap-2 active:scale-95 transition"
+                >
+                  <Flame className="w-5 h-5" />
+                  Light the lamp
+                </button>
+              )}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Final Portal Title Overlay (NO "invite", NO place names!) */}
+      {/* Final Portal Title Overlay (BIG Welcome, Kalyana Vaibhogam, NO "elders", NO "invite", NO place names!) */}
       <AnimatePresence>
         {showTitleOverlay && (
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9 }}
-            className="pointer-events-none fixed top-[9%] sm:top-[11%] inset-x-4 z-[125] flex flex-col items-center text-center"
+            className="pointer-events-none fixed top-[7%] sm:top-[9%] inset-x-4 z-[125] flex flex-col items-center text-center"
           >
-            <div className="px-6 py-3 rounded-3xl bg-[#FFF8EB]/75 backdrop-blur-[3px] shadow-[0_10px_40px_rgba(255,244,220,0.45)] border border-[#D4AF37]/40">
-              <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-[#6B242F] font-semibold">
+            <div
+              className="px-6 py-3.5 rounded-3xl shadow-[0_12px_42px_rgba(255,244,220,0.45)] border border-[#D4AF37]/50 max-w-xl"
+              style={{ backgroundColor: 'rgba(255, 248, 235, 0.88)', backdropFilter: 'blur(4px)' }}
+            >
+              <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#4A1020] leading-tight">
                 Welcome to {CONFIG.brideName} &amp; {CONFIG.groomName}&apos;s Wedding Portal
-              </p>
-              <p className="mt-0.5 text-[10px] uppercase tracking-[0.22em] text-[#7A523C]">
-                With the blessings of our elders
-              </p>
-              <h2 className="mt-1 font-serif text-4xl sm:text-5xl font-bold text-[#4A1020] leading-tight">
-                {CONFIG.brideName} &amp; {CONFIG.groomName}
               </h2>
-              <p className="mt-0.5 text-sm font-semibold text-[#5A2D28]">
+              <p className="mt-1 text-[11px] sm:text-xs uppercase tracking-[0.24em] text-[#7A3F20] font-semibold">
+                {CONFIG.brideName} &amp; {CONFIG.groomName} Kalyana Vaibhogam
+              </p>
+              <p className="mt-1 text-xs sm:text-sm font-semibold text-[#5A2D28]">
                 Wednesday, 20 January 2027
               </p>
             </div>

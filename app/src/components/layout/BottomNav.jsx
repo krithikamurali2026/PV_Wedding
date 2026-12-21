@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Home, MapPin, Images, MessageSquareHeart, Gift, X } from 'lucide-react';
+import { Home, Users, Images, MessageSquareHeart, Gift, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useI18n } from '../../i18n/index.jsx';
 import { getStored, setStored } from '../../utils/storage.js';
@@ -7,7 +7,7 @@ import { haptic } from '../../utils/haptics.js';
 
 const ITEMS = [
   { id: 'home', icon: Home, labelKey: 'nav.home' },
-  { id: 'rsvp', icon: MapPin, labelKey: 'nav.rsvp' },
+  { id: 'rsvp', icon: Users, labelKey: 'nav.rsvp' },
   { id: 'album', icon: Images, labelKey: 'nav.album' },
   { id: 'wishes', icon: MessageSquareHeart, labelKey: 'nav.wishes' },
   { id: 'takehome', icon: Gift, labelKey: 'nav.thamboolam' },
@@ -42,7 +42,10 @@ export function BottomNav({ active, onChange, showCoach = false }) {
             exit={{ opacity: 0, y: 8 }}
             className="pointer-events-auto max-w-sm mx-auto mb-2 px-3"
           >
-            <div className="rounded-2xl bg-[#1F0E13] border border-[#E6C76B]/60 px-4 py-3 text-[#FAF3E3] shadow-2xl flex items-start gap-3">
+            <div
+              className="rounded-2xl border px-4 py-3 text-[#FAF3E3] shadow-2xl flex items-start gap-3"
+              style={{ backgroundColor: '#1F0B11', borderColor: 'rgba(230,199,107,0.6)' }}
+            >
               <div className="flex-1 text-left">
                 <p className="text-xs font-semibold text-[#F6D87B]">{t('nav.coachTitle')}</p>
                 <p className="text-xs text-[#FAF3E3]/85 mt-0.5 leading-snug">{t('nav.coachBody')}</p>
@@ -60,12 +63,18 @@ export function BottomNav({ active, onChange, showCoach = false }) {
         )}
       </AnimatePresence>
 
-      {/* Sticky 5-tab bar (48px+ tap targets) */}
+      {/* Solid high-contrast royal burgundy bottom navigation bar */}
       <nav
         aria-label="Primary navigation"
-        className="pointer-events-auto w-full bg-[#190B10]/95 backdrop-blur-lg border-t border-[#D4AF37]/30 px-1.5 pt-1 pb-2"
+        className="pointer-events-auto w-full border-t px-1.5 pt-1.5 pb-2 shadow-[0_-8px_28px_rgba(0,0,0,0.4)]"
+        style={{
+          backgroundColor: 'rgba(26, 8, 14, 0.97)',
+          borderColor: 'rgba(218, 178, 72, 0.36)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+        }}
       >
-        <div className="max-w-lg mx-auto grid grid-cols-5 gap-0.5">
+        <div className="max-w-lg mx-auto grid grid-cols-5 gap-1">
           {ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = active === item.id;
@@ -79,18 +88,21 @@ export function BottomNav({ active, onChange, showCoach = false }) {
                   onChange(item.id);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition active:scale-95 ${
-                  isActive ? 'text-[#FBE9B2]' : 'text-[#FAF3E3]/65 hover:text-[#FAF3E3]'
-                }`}
+                className="relative min-h-[52px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition active:scale-95"
+                style={{
+                  color: isActive ? '#FCE49A' : 'rgba(255, 245, 224, 0.72)',
+                  backgroundColor: isActive ? 'rgba(223, 182, 69, 0.14)' : 'transparent',
+                }}
               >
                 {isActive && (
                   <motion.span
                     layoutId="bottom-nav-pill"
-                    className="absolute inset-x-1.5 top-0.5 h-0.5 rounded-full bg-[#E6C76B]"
+                    className="absolute inset-x-2 top-0.5 h-[2.5px] rounded-full"
+                    style={{ backgroundColor: '#E6C76B' }}
                   />
                 )}
-                <Icon className="w-5 h-5" strokeWidth={isActive ? 2.2 : 1.7} />
-                <span className="text-[11px] font-medium leading-none tracking-tight truncate max-w-full px-0.5">
+                <Icon className="w-5 h-5" strokeWidth={isActive ? 2.2 : 1.8} />
+                <span className="text-[11px] font-semibold leading-none tracking-tight truncate max-w-full px-0.5">
                   {t(item.labelKey)}
                 </span>
               </button>

@@ -31,7 +31,7 @@
     "vanakkamTranslit": "Vanakkam — Welcome",
     "tapToBegin": "Tap to break the seal",
     "tapToLight": "Light the lamp",
-    "tapToLightSub": "With the blessings of our elders",
+    "tapToLightSub": "Kalyana Vaibhogam",
     "inviteLine": "Welcome to our wedding portal",
     "thankYouTitle": "Thank you for being part of our story",
     "replayOpening": "Replay welcome",
@@ -55,7 +55,7 @@
   },
   "hero": {
     "welcomeLine": "Welcome to {{bride}} and {{groom}}'s wedding portal",
-    "blessingsLine": "With the blessings of our elders",
+    "blessingsLine": "{{bride}} & {{groom}} Kalyana Vaibhogam",
     "inviteLine": "Our shared family celebration space",
     "tamilLine": "வாழ்க வளமுடன் • மணமக்களுக்கு வாழ்த்துக்கள்",
     "days": "days",
@@ -68,8 +68,8 @@
     "craftedWithLove": "Crafted with love by {{builder}}",
     "builderEgg": "Made with warmth, tradition & lots of love by {{builder}}!",
     "openInMaps": "Open in Maps",
-    "twoCitiesTitle": "Two families, one celebration",
-    "twoCitiesSub": "Coming together with love, grace, and blessings."
+    "twoCitiesTitle": "Kalyana Vaibhogam",
+    "twoCitiesSub": "Celebrating together with warmth, grace, and joy."
   },
   "startHere": {
     "eyebrow": "Start here",
