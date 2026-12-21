@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, Gift, Archive } from 'lucide-react';
+import { Check, Gift, Archive, Sparkles } from 'lucide-react';
 import { useI18n } from '../../i18n/index.jsx';
 import { sound } from '../../utils/sound.js';
 import { haptic } from '../../utils/haptics.js';
@@ -8,14 +8,14 @@ import { haptic } from '../../utils/haptics.js';
 const GIFTS = [
   { id: 'coconut', titleKey: 'takeHome.gift1Title', subKey: 'takeHome.gift1Sub', icon: '🥥' },
   { id: 'betel', titleKey: 'takeHome.gift2Title', subKey: 'takeHome.gift2Sub', icon: '🍃' },
-  { id: 'kumkum', titleKey: 'takeHome.gift3Title', subKey: 'takeHome.gift3Sub', icon: '🔴' },
+  { id: 'kumkum', titleKey: 'takeHome.gift3Title', subKey: 'takeHome.gift3Sub', icon: '🪔' },
   { id: 'jasmine', titleKey: 'takeHome.gift4Title', subKey: 'takeHome.gift4Sub', icon: '🌼' },
   { id: 'bangles', titleKey: 'takeHome.gift5Title', subKey: 'takeHome.gift5Sub', icon: '💫' },
   { id: 'letter', titleKey: 'takeHome.gift6Title', subKey: 'takeHome.gift6Sub', icon: '✉️' },
 ];
 
 export function ThamboolamTray({
-  guestName = 'Guest',
+  guestName = 'Dear Guest',
   openedIds = [],
   onOpenGift,
   onDownloadAll,
@@ -33,33 +33,88 @@ export function ThamboolamTray({
 
   return (
     <div className="space-y-5">
-      {/* Photoreal Engraved Brass Thattu Hero */}
-      <div className="relative rounded-3xl overflow-hidden border-2 border-[#D4AF37]/70 shadow-2xl bg-[#EFE4D0]">
+      {/* Traditional Engraved Brass Thattu wrapped in Kanjeevaram Silk Cloth (NOT saree!) */}
+      <div className="relative rounded-3xl overflow-hidden border-2 border-[#D4AF37]/80 shadow-2xl bg-[#EFE4D0]">
         <img
           src="/thamboolam/thattu.jpg"
           alt="Traditional engraved brass Thamboolam thattu lined with fresh banana leaf, coconut, betel leaves, bananas, turmeric, kumkum, jasmine, bangles, and sealed letter"
           className="w-full aspect-[4/3] object-cover"
         />
 
-        {/* Silk Cloth Overlay that lifts cleanly with cloth-like easing */}
+        {/* Folded Kanjeevaram Silk Cloth Wrap Overlay */}
         <AnimatePresence>
           {!unwrapped && (
             <motion.button
               type="button"
               onClick={handleUnwrap}
               initial={{ opacity: 1, y: 0 }}
-              exit={{ y: '-115%', opacity: 0, transition: { duration: 0.95, ease: [0.22, 1, 0.36, 1] } }}
-              className="absolute inset-0 w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#7A1833]/92 via-[#5E1126]/90 to-[#3D0B18]/94 text-[#FBE9B2]"
+              exit={{
+                y: '-112%',
+                opacity: 0,
+                rotateX: 18,
+                transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
+              }}
+              className="absolute inset-0 w-full h-full flex flex-col items-center justify-center p-6 text-center overflow-hidden"
+              style={{
+                background:
+                  'radial-gradient(circle at 50% 45%, #841838 0%, #590E25 58%, #340715 100%)',
+              }}
             >
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#E6C76B]">
-                வாழ்க வளமுடன்
-              </span>
-              <h2 className="mt-2 font-serif text-3xl font-bold text-[#FFF9EC]">
-                {guestName || 'Dear Guest'}
-              </h2>
-              <div className="mt-5 px-6 py-3 rounded-full bg-gradient-to-r from-[#C89B2B] via-[#E8C868] to-[#C89B2B] text-[#1E0C10] font-bold text-sm shadow-xl flex items-center gap-2">
-                <Gift className="w-4 h-4" />
-                {t('takeHome.tapToUnwrap')}
+              {/* Woven golden kolam pattern on silk cloth */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-[0.16]"
+                style={{
+                  backgroundImage: "url('/opening/parts/kolam-diamond-gold.webp')",
+                  backgroundSize: '140px 140px',
+                  backgroundRepeat: 'repeat',
+                }}
+              />
+              {/* Wide horizontal woven Kanjeevaram gold zari temple borders (top & bottom) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 inset-x-0 h-5"
+                style={{
+                  background:
+                    'repeating-linear-gradient(90deg, #C69529 0px, #F4DA84 12px, #8E6210 24px)',
+                  boxShadow: '0 3px 10px rgba(0,0,0,0.45)',
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 inset-x-0 h-5"
+                style={{
+                  background:
+                    'repeating-linear-gradient(90deg, #C69529 0px, #F4DA84 12px, #8E6210 24px)',
+                  boxShadow: '0 -3px 10px rgba(0,0,0,0.45)',
+                }}
+              />
+              {/* Crossed silk ribbon fold lines */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-[3px] bg-[#E6C76B]/35"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-[3px] bg-[#E6C76B]/35"
+              />
+
+              <div className="relative z-10 flex flex-col items-center">
+                <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.26em] text-[#FCE69E] font-semibold">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  வாழ்க வளமுடன்
+                  <Sparkles className="w-3.5 h-3.5" />
+                </span>
+                <h2 className="mt-2 font-serif text-3xl font-bold text-[#FFF9EC] drop-shadow">
+                  {guestName || 'Dear Guest'}
+                </h2>
+                <p className="mt-1 text-xs text-[#FBE9B2]/90 max-w-xs">
+                  Wrapped in traditional Kanjeevaram silk cloth for you
+                </p>
+                <div className="mt-5 px-6 py-3 rounded-full bg-gradient-to-r from-[#C89B2B] via-[#F0D175] to-[#C89B2B] text-[#1E0C10] font-bold text-sm shadow-xl flex items-center gap-2 border border-[#FFF3C4]">
+                  <Gift className="w-4 h-4" />
+                  {t('takeHome.tapToUnwrap')}
+                </div>
               </div>
             </motion.button>
           )}
@@ -95,7 +150,7 @@ export function ThamboolamTray({
               className={`relative rounded-2xl p-4 text-left border-2 transition active:scale-[0.97] min-h-[112px] ${
                 isOpen
                   ? 'bg-white border-[#D4AF37] shadow-md'
-                  : 'bg-[#FFFBF2] border-[#D4AF37]/35 hover:border-[#7A1833]/50'
+                  : 'bg-[#FFFBF2] border-[#D4AF37]/40 hover:border-[#7A1833]/60'
               }`}
             >
               {isOpen && (

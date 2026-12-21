@@ -1,13 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Users, Images, MessageSquareHeart, Gift, PlayCircle, RotateCcw } from 'lucide-react';
+import { Users, Images, MessageSquareHeart, Gift, PlayCircle, RotateCcw, UploadCloud, ChevronLeft, ChevronRight } from 'lucide-react';
 import { CONFIG } from '../config.js';
 import { useI18n } from '../i18n/index.jsx';
+import { fetchPublicPhotos, IS_LIVE_BACKEND } from '../utils/api.js';
 import { MandapamScene } from '../components/mandapam/MandapamScene.jsx';
 import { SikkuKolam } from '../components/art/SikkuKolam.jsx';
+import { OonjalSwayVignette } from '../components/rituals/RitualVignettes.jsx';
 import { LiveCountdown } from '../components/ui/LiveCountdown.jsx';
 import { AmbientPetalShower } from '../components/ui/AmbientPetalShower.jsx';
-import { ExtrasSection } from './ExtrasSection.jsx';
 import { sound } from '../utils/sound.js';
 import { haptic } from '../utils/haptics.js';
 
@@ -15,6 +16,30 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
   const { t, formattedDate } = useI18n();
   const [eggTaps, setEggTaps] = useState(0);
   const [showEgg, setShowEgg] = useState(false);
+
+  // Guest-uploaded photos slideshow (ONLY displays real photos people uploaded!)
+  const [uploadedPhotos, setUploadedPhotos] = useState([]);
+  const [slideIdx, setSlideIdx] = useState(0);
+
+  useEffect(() => {
+    if (!IS_LIVE_BACKEND) return;
+    fetchPublicPhotos()
+      .then((list) => {
+        if (Array.isArray(list)) {
+          const onlyImages = list.filter((p) => !(p.mimeType || '').startsWith('video/'));
+          setUploadedPhotos(onlyImages);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (uploadedPhotos.length < 2) return;
+    const id = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % uploadedPhotos.length);
+    }, 4200);
+    return () => clearInterval(id);
+  }, [uploadedPhotos.length]);
 
   const handleBuilderTap = () => {
     const next = eggTaps + 1;
@@ -29,52 +54,52 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
   };
 
   const startCards = [
-    { id: 'rsvp', num: '1', icon: Users, title: 'Guest Tracker', desc: 'Confirm attendance & view our visual celebration wall', accent: 'from-[#15595E] to-[#112A22]' },
-    { id: 'album', num: '2', icon: Images, title: t('startHere.card2Title'), desc: t('startHere.card2Desc'), accent: 'from-[#7A1833] to-[#520E21]' },
-    { id: 'wishes', num: '3', icon: MessageSquareHeart, title: t('startHere.card3Title'), desc: t('startHere.card3Desc'), accent: 'from-[#9E6B13] to-[#6B4408]' },
-    { id: 'takehome', num: '4', icon: Gift, title: t('startHere.card4Title'), desc: t('startHere.card4Desc'), accent: 'from-[#4B2D59] to-[#2C1836]' },
-    { id: 'video', num: '5', icon: PlayCircle, title: 'Invitation', desc: 'View our wedding invitation video for reference', accent: 'from-[#5D1E32] to-[#300D18]' },
+    { id: 'rsvp', num: '1', icon: Users, title: 'Are You Coming?', desc: 'Confirm attendance & view our visual guest wall', bg: 'linear-gradient(135deg, #15595E 0%, #0E2F2C 100%)' },
+    { id: 'album', num: '2', icon: Images, title: 'Share Photos', desc: 'Upload candid photos & videos to our album', bg: 'linear-gradient(135deg, #7A1833 0%, #4E0C1E 100%)' },
+    { id: 'wishes', num: '3', icon: MessageSquareHeart, title: 'Wishes Board', desc: 'Pin a blessing note for Padhu & Venkat', bg: 'linear-gradient(135deg, #9E6B13 0%, #634007 100%)' },
+    { id: 'takehome', num: '4', icon: Gift, title: 'Thamboolam', desc: 'Open our digital silk-wrapped thamboolam', bg: 'linear-gradient(135deg, #4B2D59 0%, #2A1634 100%)' },
+    { id: 'video', num: '5', icon: PlayCircle, title: 'Invitation', desc: 'View our wedding invitation video for reference', bg: 'linear-gradient(135deg, #5D1E32 0%, #300D18 100%)' },
   ];
 
-  return (
-    <div className="pb-24">
-      {/* HERO: Layered Mandapam Dawn Scene with ALWAYS-ON realistic petal shower */}
-      <MandapamScene variant="home" scrimOpacity={0.34} className="relative min-h-[82vh] flex flex-col justify-between pt-8 pb-12 px-4 overflow-hidden">
-        <AmbientPetalShower count={30} />
+  const activePhoto = uploadedPhotos[slideIdx % Math.max(1, uploadedPhotos.length)];
 
-        <div className="relative z-10 max-w-2xl mx-auto w-full flex flex-col items-center text-center">
-          {/* BIG Welcome Headline (NO "elders"!) */}
+  return (
+    <div className="pb-24 bg-[#FAF4E8]">
+      {/* HERO: Compact, well-aligned Mandapam Dawn Scene with ALWAYS-ON realistic petal shower */}
+      <MandapamScene variant="home" scrimOpacity={0.38} className="relative flex flex-col justify-between pt-6 pb-8 px-4 overflow-hidden">
+        <AmbientPetalShower count={26} />
+
+        <div className="relative z-10 max-w-3xl mx-auto w-full flex flex-col items-center text-center">
           <h1
             className="font-serif text-3xl sm:text-5xl font-bold text-[#FFF9EC] leading-tight"
-            style={{ textShadow: '0 3px 18px rgba(18, 5, 9, 0.9), 0 1px 4px rgba(18, 5, 9, 0.85)' }}
+            style={{ textShadow: '0 3px 18px rgba(18, 5, 9, 0.92), 0 1px 4px rgba(18, 5, 9, 0.88)' }}
           >
             Welcome to {CONFIG.brideName} &amp; {CONFIG.groomName}&apos;s Wedding Portal
           </h1>
 
-          {/* Auspicious Kalyana Vaibhogam subtitle */}
           <p
-            className="mt-2 font-serif italic text-xl sm:text-2xl font-semibold text-[#FCE29B]"
-            style={{ textShadow: '0 2px 12px rgba(18, 5, 9, 0.9)' }}
+            className="mt-1.5 font-serif italic text-xl sm:text-2xl font-semibold text-[#FCE29B]"
+            style={{ textShadow: '0 2px 12px rgba(18, 5, 9, 0.92)' }}
           >
             {CONFIG.brideName} &amp; {CONFIG.groomName} Kalyana Vaibhogam
           </p>
 
           <p
-            className="mt-2 text-sm sm:text-base font-semibold text-[#FFF6E5] tracking-wide"
-            style={{ textShadow: '0 2px 10px rgba(18, 5, 9, 0.9)' }}
+            className="mt-1 text-sm font-semibold text-[#FFF6E5] tracking-wide"
+            style={{ textShadow: '0 2px 10px rgba(18, 5, 9, 0.92)' }}
           >
             {formattedDate}
           </p>
 
           {/* Aligned 4-Column Live Countdown */}
-          <LiveCountdown className="mt-6 w-full max-w-md" />
+          <LiveCountdown className="mt-5 w-full max-w-md" />
 
-          {/* Living Couple Hero Portrait */}
-          <div className="relative mt-8 flex flex-col items-center">
+          {/* Living Couple Portrait Arch — compact so Explore sits immediately below */}
+          <div className="relative mt-6 flex flex-col items-center">
             <motion.div
-              className="relative z-10 w-[235px] sm:w-[275px] aspect-[3/4] rounded-t-[140px] rounded-b-3xl overflow-hidden border-[3px] border-[#E6C76B]/90 shadow-[0_18px_50px_rgba(18,6,8,0.68)] bg-[#FAF4E8]"
-              animate={{ y: [0, -5, 0] }}
-              transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut' }}
+              className="relative z-10 w-[210px] sm:w-[238px] aspect-[3/4] rounded-t-[130px] rounded-b-3xl overflow-hidden border-[3px] border-[#E6C76B]/95 shadow-[0_16px_44px_rgba(18,6,8,0.68)] bg-[#FAF4E8]"
+              animate={{ y: [0, -4, 0] }}
+              transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
             >
               <img
                 src={CONFIG.coupleAssets.finalPortrait || '/couple/couple-final.jpg'}
@@ -89,94 +114,171 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
         </div>
       </MandapamScene>
 
-      {/* Delicate Continuous Single-Loop Sikku Kolam Divider */}
-      <div className="bg-[#FAF4E8] pt-6 px-4">
-        <div className="max-w-lg mx-auto opacity-85">
-          <SikkuKolam seed="HomeDivider" variant="border" mode="zari" size={50} stroke="#C5982E" dotColor="#7A1833" glow={false} />
+      {/* Delicate Single-Loop Border Divider */}
+      <div className="bg-[#FAF4E8] pt-4 px-4">
+        <div className="max-w-md mx-auto opacity-80">
+          <SikkuKolam seed="HomeDivider" variant="border" mode="zari" size={44} stroke="#C5982E" dotColor="#7A1833" glow={false} />
         </div>
       </div>
 
-      {/* EXPLORE: Clean navigation cards including optional Invitation video page */}
-      <section className="bg-[#F4ECDC] px-4 py-10 mt-6 border-y border-[#D4AF37]/25">
-        <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-6">
+      {/* EXPLORE OUR PORTAL — compact aligned 2-column grid so scrolling stays effortless */}
+      <section className="px-4 py-6 max-w-3xl mx-auto">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-5 text-center sm:text-left">
+          <OonjalSwayVignette size="sm" />
+          <div>
             <p className="text-[11px] uppercase tracking-[0.26em] text-[#9E6B13] font-semibold">
-              {t('startHere.eyebrow')}
+              Start Here
             </p>
-            <h2 className="mt-1 font-serif text-3xl font-bold text-[#3D0D1A]">
+            <h2 className="mt-0.5 font-serif text-3xl font-bold text-[#3D0D1A]">
               Explore Our Portal
             </h2>
+            <p className="text-xs text-[#6B4A3A] mt-0.5">
+              Everything simple, clear &amp; one tap away
+            </p>
           </div>
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            {startCards.map((card, i) => {
-              const Icon = card.icon;
-              return (
-                <button
-                  key={card.id}
-                  type="button"
-                  onClick={() => {
-                    haptic(12);
-                    onNavigate(card.id);
-                  }}
-                  className={`group text-left rounded-3xl p-5 bg-gradient-to-br ${card.accent} text-[#FAF3E3] border border-[#E6C76B]/45 shadow-lg active:scale-[0.98] transition flex items-start gap-4 min-h-[104px] ${
-                    i === 4 ? 'sm:col-span-2' : ''
-                  }`}
-                >
-                  <div className="w-12 h-12 rounded-2xl bg-white/12 border border-[#E6C76B]/40 flex flex-col items-center justify-center shrink-0">
-                    <span className="text-[10px] font-bold text-[#FBE9B2] leading-none">{card.num}</span>
-                    <Icon className="w-5 h-5 text-[#FFF8EB] mt-0.5" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-serif text-xl font-bold leading-tight text-[#FFF9EC]">
-                      {card.title}
-                    </h3>
-                    <p className="mt-1 text-xs text-[#FAF3E3]/80 leading-snug">{card.desc}</p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {startCards.map((card, i) => {
+            const Icon = card.icon;
+            return (
+              <button
+                key={card.id}
+                type="button"
+                onClick={() => {
+                  haptic(12);
+                  onNavigate(card.id);
+                }}
+                className={`text-left rounded-2xl p-4 text-[#FAF3E3] border border-[#E6C76B]/50 shadow-md active:scale-[0.98] transition flex items-center gap-3.5 min-h-[82px] ${
+                  i === 4 ? 'sm:col-span-2' : ''
+                }`}
+                style={{ background: card.bg }}
+              >
+                <div className="w-11 h-11 rounded-xl bg-white/12 border border-[#E6C76B]/45 flex flex-col items-center justify-center shrink-0">
+                  <span className="text-[9px] font-bold text-[#FBE9B2] leading-none">{card.num}</span>
+                  <Icon className="w-5 h-5 text-[#FFF8EB] mt-0.5" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="font-serif text-lg font-bold leading-tight text-[#FFF8EB]">{card.title}</h3>
+                  <p className="text-xs text-[#FBE9B2]/90 leading-snug mt-0.5">{card.desc}</p>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </section>
 
-      <ExtrasSection onNavigate={onNavigate} guestName={guestName} />
+      {/* GUEST-UPLOADED MEMORIES SLIDESHOW (ONLY images uploaded by guests!) */}
+      <section className="px-4 py-4 max-w-3xl mx-auto">
+        <div className="rounded-3xl bg-white border-2 border-[#D4AF37]/45 p-4 sm:p-5 shadow-md">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.22em] text-[#9E6B13] font-semibold">Live Gallery</p>
+              <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#3D0D1A]">Guest Memories Slideshow</h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('album')}
+              className="shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5"
+              style={{ backgroundColor: '#7A1833', color: '#FFF8EB' }}
+            >
+              <UploadCloud className="w-3.5 h-3.5" /> Upload
+            </button>
+          </div>
 
-      <footer className="bg-[#1A0C10] text-[#FAF3E3]/85 px-4 pt-8 pb-12 text-center border-t border-[#D4AF37]/25">
+          {uploadedPhotos.length > 0 && activePhoto ? (
+            <div className="relative rounded-2xl overflow-hidden bg-[#1D080E] aspect-[16/10] sm:aspect-[16/9]">
+              <img
+                src={activePhoto.thumbUrl || activePhoto.url}
+                alt={activePhoto.caption || 'Guest uploaded wedding memory'}
+                className="w-full h-full object-cover"
+              />
+              <div
+                className="absolute inset-x-0 bottom-0 p-3 flex items-end justify-between text-[#FFF8EB]"
+                style={{ background: 'linear-gradient(180deg, transparent 0%, rgba(20,6,10,0.8) 100%)' }}
+              >
+                <div className="text-left">
+                  <p className="text-xs font-semibold">{activePhoto.name || 'Guest'}</p>
+                  {activePhoto.caption && <p className="text-[11px] opacity-90">{activePhoto.caption}</p>}
+                </div>
+                <span className="text-[10px] font-semibold opacity-85">
+                  {slideIdx + 1} / {uploadedPhotos.length}
+                </span>
+              </div>
+              {uploadedPhotos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous photo"
+                    onClick={() => setSlideIdx((prev) => (prev - 1 + uploadedPhotos.length) % uploadedPhotos.length)}
+                    className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-[#FFF8EB]"
+                    style={{ backgroundColor: 'rgba(20,6,10,0.58)' }}
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next photo"
+                    onClick={() => setSlideIdx((prev) => (prev + 1) % uploadedPhotos.length)}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-[#FFF8EB]"
+                    style={{ backgroundColor: 'rgba(20,6,10,0.58)' }}
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </>
+              )}
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onNavigate('album')}
+              className="w-full rounded-2xl border-2 border-dashed border-[#D4AF37]/60 bg-[#FAF4E8] p-5 text-center transition hover:border-[#7A1833]"
+            >
+              <UploadCloud className="w-7 h-7 mx-auto text-[#7A1833] mb-1.5" />
+              <p className="font-serif text-lg font-bold text-[#3D0D1A]">No guest photos uploaded yet</p>
+              <p className="text-xs text-[#6B4A3A] mt-0.5">
+                Tap here to upload your photos — they&apos;ll automatically shine right here in this slideshow!
+              </p>
+            </button>
+          )}
+        </div>
+      </section>
+
+      {/* Compact Footer with Replay Welcome & Builder Credit */}
+      <footer className="mt-4 text-center py-6 px-4 text-[#FAF3E3]" style={{ backgroundColor: '#1E080F' }}>
         <button
           type="button"
           onClick={() => {
-            haptic(10);
+            haptic(12);
             onReplayOpening?.();
           }}
-          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#E6C76B]/40 text-xs font-semibold text-[#FBE9B2] hover:bg-white/10 transition min-h-[44px]"
+          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#E6C76B]/55 text-xs font-semibold text-[#FBE9B2] hover:bg-white/10 transition"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           Replay welcome
         </button>
 
-        <div className="mt-5">
-          <button
-            type="button"
-            onClick={handleBuilderTap}
-            className="text-xs text-[#FAF3E3]/70 hover:text-[#FBE9B2] transition"
-          >
-            {t('hero.craftedWithLove')}
-          </button>
-          <AnimatePresence>
-            {showEgg && (
-              <motion.p
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                className="mt-2 text-xs text-[#FFE393] font-medium"
-              >
-                {t('hero.builderEgg')}
-              </motion.p>
-            )}
-          </AnimatePresence>
-        </div>
+        <button
+          type="button"
+          onClick={handleBuilderTap}
+          className="block mx-auto mt-3 text-[11px] text-[#FAF3E3]/70 hover:text-[#FBE9B2] transition"
+        >
+          {t('hero.craftedWithLove')}
+        </button>
       </footer>
+
+      <AnimatePresence>
+        {showEgg && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            className="fixed bottom-24 inset-x-4 z-50 max-w-sm mx-auto rounded-2xl bg-[#7A1833] text-[#FBE9B2] border border-[#E6C76B] px-5 py-3 text-center text-sm shadow-2xl"
+          >
+            {t('hero.builderEgg')}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

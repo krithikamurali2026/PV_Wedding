@@ -315,11 +315,11 @@ export function VarmalaOpening({ onComplete, thankYouMode = false, debugTime = n
                   }}
                 >
                   <img
-                    src="/opening/parts/kolam-round-white.webp"
+                    src="/opening/parts/kolam-diamond-white.webp"
                     alt=""
                     draggable={false}
                     className={`w-full h-full object-contain transition-opacity duration-700 ${
-                      lampLit ? 'opacity-95 drop-shadow-[0_0_16px_rgba(255,220,130,0.45)]' : 'opacity-75'
+                      lampLit ? 'opacity-95 drop-shadow-[0_0_16px_rgba(255,220,130,0.45)]' : 'opacity-78'
                     }`}
                   />
                 </div>
@@ -348,27 +348,27 @@ export function VarmalaOpening({ onComplete, thankYouMode = false, debugTime = n
         )}
       </AnimatePresence>
 
-      {/* Final Portal Title Overlay (BIG Welcome, Kalyana Vaibhogam, NO "elders", NO "invite", NO place names!) */}
+      {/* Final Portal Title Banner — sleek royal golden ribbon docked at top so BOTH heads stay 100% clear! */}
       <AnimatePresence>
         {showTitleOverlay && (
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9 }}
-            className="pointer-events-none fixed top-[7%] sm:top-[9%] inset-x-4 z-[125] flex flex-col items-center text-center"
+            transition={{ duration: 0.85 }}
+            className="pointer-events-none fixed top-2.5 sm:top-3.5 inset-x-3 z-[125] flex flex-col items-center text-center"
           >
             <div
-              className="px-6 py-3.5 rounded-3xl shadow-[0_12px_42px_rgba(255,244,220,0.45)] border border-[#D4AF37]/50 max-w-xl"
-              style={{ backgroundColor: 'rgba(255, 248, 235, 0.88)', backdropFilter: 'blur(4px)' }}
+              className="px-5 py-2 sm:px-7 sm:py-2.5 rounded-full border border-[#F2D37E]/75 shadow-[0_8px_28px_rgba(0,0,0,0.45)] max-w-2xl"
+              style={{
+                background: 'linear-gradient(90deg, rgba(58,12,26,0.86) 0%, rgba(96,22,42,0.9) 50%, rgba(58,12,26,0.86) 100%)',
+                backdropFilter: 'blur(6px)',
+              }}
             >
-              <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#4A1020] leading-tight">
+              <h2 className="font-serif text-base sm:text-xl font-bold leading-snug" style={{ color: '#FFE7A3' }}>
                 Welcome to {CONFIG.brideName} &amp; {CONFIG.groomName}&apos;s Wedding Portal
               </h2>
-              <p className="mt-1 text-[11px] sm:text-xs uppercase tracking-[0.24em] text-[#7A3F20] font-semibold">
-                {CONFIG.brideName} &amp; {CONFIG.groomName} Kalyana Vaibhogam
-              </p>
-              <p className="mt-1 text-xs sm:text-sm font-semibold text-[#5A2D28]">
-                Wednesday, 20 January 2027
+              <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-[#FFF6E5]/90 font-semibold">
+                {CONFIG.brideName} &amp; {CONFIG.groomName} Kalyana Vaibhogam · Wednesday, 20 January 2027
               </p>
             </div>
           </motion.div>

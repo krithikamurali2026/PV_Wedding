@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Plus, Lock, BookOpen, Images, Play, Sparkles, ExternalLink, AlertTriangle } from 'lucide-react';
+import { UploadCloud, Lock, BookOpen, Images, Play, Sparkles, ExternalLink, AlertTriangle } from 'lucide-react';
 import { CONFIG, ENV } from '../config.js';
 import { useI18n } from '../i18n/index.jsx';
 import { fetchPublicPhotos, verifyFamilyPin, IS_LIVE_BACKEND } from '../utils/api.js';
@@ -18,7 +18,6 @@ export function AlbumPage({ guestName = '' }) {
   const [viewMode, setViewMode] = useState('chain'); // 'chain' | 'book'
   const [activeTag, setActiveTag] = useState('all');
   const [uploadOpen, setUploadOpen] = useState(false);
-  const [uploadPrivate, setUploadPrivate] = useState(false);
   const [slideshowOpen, setSlideshowOpen] = useState(false);
   const [builderOpen, setBuilderOpen] = useState(false);
 
@@ -72,33 +71,103 @@ export function AlbumPage({ guestName = '' }) {
 
   return (
     <div className="min-h-screen bg-[#FAF4E8] pb-28">
-      <MandapamScene variant="album" showMotes={false} className="pt-6 pb-8 px-4 text-center text-[#FAF3E3]">
-        <div className="max-w-lg mx-auto">
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#FFF9EC]">{t('album.title')}</h1>
-          <p className="mt-1 text-sm text-[#FBE9B2]">{t('album.subtitle')}</p>
+      {/* UPLOAD-FIRST High-Contrast Royal Burgundy Hero */}
+      <MandapamScene variant="album" showMotes={false} className="pt-7 pb-9 px-4 text-center">
+        <div className="max-w-xl mx-auto">
+          <p className="text-[11px] uppercase tracking-[0.26em] font-semibold" style={{ color: '#F6DA84' }}>
+            Memories Together
+          </p>
+          <h1
+            className="mt-1 font-serif text-3xl sm:text-4xl font-bold"
+            style={{ color: '#FFF9EC', textShadow: '0 2px 12px rgba(0,0,0,0.65)' }}
+          >
+            Share Your Wedding Photos &amp; Videos
+          </h1>
+          <p
+            className="mt-2 text-sm sm:text-base max-w-md mx-auto leading-relaxed"
+            style={{ color: '#FCEFC8' }}
+          >
+            Your candid clicks mean the world to {CONFIG.brideName} &amp; {CONFIG.groomName}! Upload any number of photos or videos — inside you can choose whether to share publicly or send privately.
+          </p>
 
-          <div className="mt-5 flex flex-col sm:flex-row gap-2.5 justify-center">
+          {/* SINGLE Clear Primary Upload Button (Public / Private chosen inside modal!) */}
+          <div className="mt-6 flex justify-center">
             <button
               type="button"
-              onClick={() => { setUploadPrivate(false); setUploadOpen(true); }}
-              className="min-h-[54px] px-7 rounded-full bg-gradient-to-r from-[#C89B2B] via-[#E8C868] to-[#C89B2B] text-[#1E0C10] font-bold text-base shadow-lg flex items-center justify-center gap-2"
+              onClick={() => setUploadOpen(true)}
+              className="min-h-[56px] px-8 rounded-full font-bold text-base shadow-[0_10px_28px_rgba(0,0,0,0.38)] inline-flex items-center justify-center gap-2.5 border border-[#FFF2BE] transition active:scale-95"
+              style={{
+                background: 'linear-gradient(90deg, #C89B2B 0%, #F2D273 50%, #C89B2B 100%)',
+                color: '#1E080F',
+              }}
             >
-              <Plus className="w-5 h-5" />
-              {t('album.addPhotos')}
-            </button>
-            <button
-              type="button"
-              onClick={() => { setUploadPrivate(true); setUploadOpen(true); }}
-              className="min-h-[50px] px-5 rounded-full bg-black/35 border border-[#E6C76B]/55 text-[#FAF3E3] text-sm font-medium flex items-center justify-center gap-1.5 backdrop-blur-sm"
-            >
-              <Lock className="w-4 h-4 text-[#E6C76B]" />
-              {t('album.sendPrivately')}
+              <UploadCloud className="w-5 h-5" />
+              Upload Photos or Videos
             </button>
           </div>
+          <p className="mt-2.5 text-[11px]" style={{ color: 'rgba(255,244,218,0.85)' }}>
+            Multiple photos &amp; videos supported · Choose Public or Private inside
+          </p>
         </div>
       </MandapamScene>
 
-      <div className="max-w-3xl mx-auto px-4 mt-4 space-y-5">
+      {/* Gallery Section BELOW Upload Hero */}
+      <div className="max-w-3xl mx-auto px-4 mt-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#D4AF37]/30 pb-3">
+          <div>
+            <h2 className="font-serif text-2xl font-bold text-[#3D0D1A]">Shared Wedding Album</h2>
+            <p className="text-xs text-[#6B4A3A]">Browse memories uploaded by family &amp; friends</p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex rounded-full bg-[#EDE2CB] p-1 border border-[#D4AF37]/40">
+              <button
+                type="button"
+                onClick={() => setViewMode('chain')}
+                className="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition"
+                style={
+                  viewMode === 'chain'
+                    ? { backgroundColor: '#7A1833', color: '#FFF8EB' }
+                    : { color: '#4A2B20' }
+                }
+              >
+                <Images className="w-3.5 h-3.5" /> Polaroids
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('book')}
+                className="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition"
+                style={
+                  viewMode === 'book'
+                    ? { backgroundColor: '#7A1833', color: '#FFF8EB' }
+                    : { color: '#4A2B20' }
+                }
+              >
+                <BookOpen className="w-3.5 h-3.5" /> Album Book
+              </button>
+            </div>
+
+            <button
+              type="button"
+              disabled={!photos.length}
+              onClick={() => setBuilderOpen(true)}
+              className="min-h-[38px] px-3.5 rounded-full text-xs font-semibold flex items-center gap-1.5 disabled:opacity-45 transition"
+              style={{ backgroundColor: '#15595E', color: '#FFF8EB' }}
+            >
+              <Sparkles className="w-3.5 h-3.5" /> Make Album
+            </button>
+            <button
+              type="button"
+              disabled={!photos.length}
+              onClick={() => setSlideshowOpen(true)}
+              className="min-h-[38px] px-3.5 rounded-full border text-xs font-semibold flex items-center gap-1 disabled:opacity-45 transition"
+              style={{ borderColor: '#7A1833', color: '#3D0D1A', backgroundColor: '#FFFFFF' }}
+            >
+              <Play className="w-3.5 h-3.5" /> Slideshow
+            </button>
+          </div>
+        </div>
+
         {!IS_LIVE_BACKEND && ENV.isDev && (
           <div className="rounded-2xl bg-amber-100 border border-amber-400 text-amber-900 p-3 text-xs flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -106,84 +175,47 @@ export function AlbumPage({ guestName = '' }) {
           </div>
         )}
 
-        {/* Controls Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex rounded-full bg-[#EFE5D2] p-1 border border-[#D4AF37]/30">
-            <button
-              type="button"
-              onClick={() => setViewMode('chain')}
-              className={`px-3.5 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 ${
-                viewMode === 'chain' ? 'bg-[#7A1833] text-white' : 'text-[#5A392C]'
-              }`}
-            >
-              <Images className="w-3.5 h-3.5" /> {t('album.styleGarland')}
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('book')}
-              className={`px-3.5 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 ${
-                viewMode === 'book' ? 'bg-[#7A1833] text-white' : 'text-[#5A392C]'
-              }`}
-            >
-              <BookOpen className="w-3.5 h-3.5" /> {t('album.styleBook')}
-            </button>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              disabled={!photos.length}
-              onClick={() => setBuilderOpen(true)}
-              className="min-h-[42px] px-4 rounded-full bg-[#15636E] text-white text-xs font-semibold flex items-center gap-1.5 disabled:opacity-40"
-            >
-              <Sparkles className="w-3.5 h-3.5" /> {t('album.makeAlbum')}
-            </button>
-            <button
-              type="button"
-              disabled={!photos.length}
-              onClick={() => setSlideshowOpen(true)}
-              className="min-h-[42px] px-3.5 rounded-full border border-[#D4AF37]/50 text-[#3D0D1A] text-xs font-semibold flex items-center gap-1 disabled:opacity-40"
-            >
-              <Play className="w-3.5 h-3.5" /> {t('album.slideshow')}
-            </button>
-          </div>
-        </div>
-
         {/* Category Filter Chips */}
         <div className="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-          {CONFIG.eventTags.map((tag) => (
-            <button
-              key={tag.id}
-              type="button"
-              onClick={() => setActiveTag(tag.id)}
-              className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${
-                activeTag === tag.id
-                  ? 'bg-[#7A1833] text-white border-[#7A1833]'
-                  : 'bg-white text-[#3D0D1A] border-[#D4AF37]/35'
-              }`}
-            >
-              {tag.label}
-            </button>
-          ))}
+          {CONFIG.eventTags.map((tag) => {
+            const active = activeTag === tag.id;
+            return (
+              <button
+                key={tag.id}
+                type="button"
+                onClick={() => setActiveTag(tag.id)}
+                className="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition"
+                style={
+                  active
+                    ? { backgroundColor: '#7A1833', color: '#FFF8EB', borderColor: '#7A1833' }
+                    : { backgroundColor: '#FFFFFF', color: '#3D0D1A', borderColor: 'rgba(196,154,50,0.45)' }
+                }
+              >
+                {tag.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Gallery Body */}
         {loading ? (
           <SaptapadiLoader label={t('common.loading')} />
         ) : filtered.length === 0 ? (
-          <div className="rounded-3xl bg-white border-2 border-dashed border-[#D4AF37]/50 p-10 text-center">
+          <div className="rounded-3xl bg-white border-2 border-dashed border-[#D4AF37]/60 p-8 sm:p-10 text-center shadow-sm">
+            <UploadCloud className="w-10 h-10 mx-auto text-[#9E6B13] mb-2" />
             <p className="font-serif text-2xl font-bold text-[#3D0D1A]">
               {IS_LIVE_BACKEND ? t('album.emptyState') : t('common.warmingUpTitle')}
             </p>
-            <p className="mt-1.5 text-sm text-[#6B4A3A]">
+            <p className="mt-1.5 text-sm text-[#6B4A3A] max-w-sm mx-auto">
               {IS_LIVE_BACKEND ? t('album.emptyDesc') : t('common.warmingUpDesc')}
             </p>
             <button
               type="button"
-              onClick={() => { setUploadPrivate(false); setUploadOpen(true); }}
-              className="mt-5 min-h-[48px] px-6 rounded-full bg-[#7A1833] text-white text-sm font-semibold"
+              onClick={() => setUploadOpen(true)}
+              className="mt-5 min-h-[48px] px-7 rounded-full font-semibold text-sm shadow"
+              style={{ backgroundColor: '#7A1833', color: '#FFF8EB' }}
             >
-              {t('album.addPhotos')}
+              Upload First Memory
             </button>
           </div>
         ) : viewMode === 'chain' ? (
@@ -199,7 +231,7 @@ export function AlbumPage({ guestName = '' }) {
               {t('album.downloadAll')} <ExternalLink className="w-3.5 h-3.5" />
             </a>
           )}
-          <button type="button" onClick={() => setPinModalOpen(true)} className="text-[#6B4A3A] underline underline-offset-4 inline-flex items-center gap-1">
+          <button type="button" onClick={() => setPinModalOpen(true)} className="text-[#5A392C] font-semibold underline underline-offset-4 inline-flex items-center gap-1">
             <Lock className="w-3.5 h-3.5" /> {t('album.familyAccess')}
           </button>
         </div>
@@ -223,7 +255,7 @@ export function AlbumPage({ guestName = '' }) {
       {uploadOpen && (
         <AlbumUploadModal
           guestName={guestName}
-          defaultPrivate={uploadPrivate}
+          defaultPrivate={false}
           onClose={() => setUploadOpen(false)}
           onUploaded={load}
         />
@@ -232,7 +264,11 @@ export function AlbumPage({ guestName = '' }) {
       {builderOpen && <AlbumBuilderModal photos={photos} guestName={guestName} onClose={() => setBuilderOpen(false)} />}
 
       {pinModalOpen && (
-        <div className="fixed inset-0 z-[90] bg-black/65 flex items-center justify-center p-4" onClick={() => setPinModalOpen(false)}>
+        <div
+          className="fixed inset-0 z-[90] flex items-center justify-center p-4"
+          style={{ backgroundColor: 'rgba(18, 6, 10, 0.72)' }}
+          onClick={() => setPinModalOpen(false)}
+        >
           <form onSubmit={handlePinSubmit} onClick={(e) => e.stopPropagation()} className="w-full max-w-xs rounded-3xl bg-[#FAF4E8] p-6 border-2 border-[#D4AF37]/60 text-center">
             <h3 className="font-serif text-xl font-bold text-[#3D0D1A]">{t('album.familyAccess')}</h3>
             <input
@@ -242,10 +278,10 @@ export function AlbumPage({ guestName = '' }) {
               value={pinInput}
               onChange={(e) => setPinInput(e.target.value)}
               placeholder={t('album.enterPin')}
-              className="mt-4 w-full min-h-[48px] px-4 rounded-xl border border-[#D4AF37]/50 text-center text-lg tracking-[0.35em]"
+              className="mt-4 w-full min-h-[48px] px-4 rounded-xl bg-white border border-[#D4AF37]/50 text-center text-lg tracking-[0.35em] text-[#2D1418]"
             />
             {pinError && <p className="mt-2 text-xs text-[#A0162D]">{pinError}</p>}
-            <button type="submit" className="mt-4 w-full min-h-[48px] rounded-full bg-[#7A1833] text-white font-semibold">
+            <button type="submit" className="mt-4 w-full min-h-[48px] rounded-full bg-[#7A1833] text-[#FFF8EB] font-semibold">
               {t('album.unlock')}
             </button>
           </form>

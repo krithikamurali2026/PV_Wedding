@@ -59,27 +59,27 @@ export function MandapamScene({
     },
     rsvp: {
       objectPosition: '50% 42%',
-      scale: 1.38,
-      filter: 'saturate(1.08) brightness(0.9)',
-      scrim: 'linear-gradient(180deg, rgba(16,42,34,0.68) 0%, rgba(16,42,34,0.48) 50%, rgba(250,244,232,0.92) 100%)',
+      scale: 1.25,
+      filter: 'saturate(1.06) brightness(0.76)',
+      scrim: 'linear-gradient(180deg, rgba(16,42,34,0.82) 0%, rgba(16,42,34,0.72) 72%, rgba(22,52,42,0.88) 100%)',
     },
     album: {
       objectPosition: '50% 28%',
       scale: 1.18,
-      filter: 'saturate(0.88) brightness(0.92) blur(1.5px)',
-      scrim: 'linear-gradient(180deg, rgba(44,16,24,0.72) 0%, rgba(250,244,232,0.94) 36%, rgba(250,244,232,0.97) 100%)',
+      filter: 'saturate(0.95) brightness(0.74) blur(1px)',
+      scrim: 'linear-gradient(180deg, rgba(48,12,24,0.86) 0%, rgba(68,18,34,0.82) 72%, rgba(36,9,18,0.92) 100%)',
     },
     wishes: {
-      objectPosition: '50% 10%',
-      scale: 1.32,
-      filter: 'saturate(1.02) brightness(0.86) blur(1px)',
-      scrim: 'linear-gradient(180deg, rgba(44,22,12,0.62) 0%, rgba(245,235,214,0.88) 40%, rgba(235,218,186,0.95) 100%)',
+      objectPosition: '50% 18%',
+      scale: 1.22,
+      filter: 'saturate(1.02) brightness(0.72) blur(1px)',
+      scrim: 'linear-gradient(180deg, rgba(58,20,14,0.86) 0%, rgba(78,26,20,0.8) 70%, rgba(44,14,12,0.92) 100%)',
     },
     takehome: {
       objectPosition: '50% 56%',
       scale: 1.12,
-      filter: 'saturate(0.94) brightness(0.98) blur(2px)',
-      scrim: 'linear-gradient(180deg, rgba(250,244,232,0.82) 0%, rgba(246,235,212,0.92) 55%, rgba(250,244,232,0.96) 100%)',
+      filter: 'saturate(0.95) brightness(0.96) blur(2px)',
+      scrim: 'linear-gradient(180deg, rgba(250,244,232,0.84) 0%, rgba(246,235,212,0.92) 60%, rgba(250,244,232,0.98) 100%)',
     },
   };
 

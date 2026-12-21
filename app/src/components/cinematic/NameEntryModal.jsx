@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, History, KeyRound, LogOut, Sparkles, UserCheck, Palette, Clock } from 'lucide-react';
+import { ArrowRight, History, KeyRound, LogOut, Sparkles, UserCheck, Palette, Clock, Camera } from 'lucide-react';
 import { CONFIG } from '../../config.js';
-import { SikkuKolam } from '../art/SikkuKolam.jsx';
+import { AvatarRenderer } from '../art/AvatarRenderer.jsx';
+import { compressImageFile } from '../../utils/imageUtils.js';
 import {
   getGuestProfile,
   saveGuestProfile,
@@ -19,6 +20,16 @@ const THEMES = [
   { id: 'gold', label: 'Dawn Gold', swatch: 'from-[#B8841B] to-[#7A530B]' },
 ];
 
+/** Curated Traditional South Indian Avatar Presets (Women, Men, Elders, Kids) */
+const AVATAR_PRESETS = [
+  { id: 'woman_silk', label: 'Woman', cfg: { skin: '#C68A63', hair: 'bun', outfit: 'saree', outfitColor: '#8B1E3F', accentColor: '#D4AF37', jasmine: true, mark: 'bindi' } },
+  { id: 'man_veshti', label: 'Man', cfg: { skin: '#C68A63', hair: 'short', outfit: 'veshti', outfitColor: '#D4AF37', accentColor: '#8B1E3F', jasmine: false, jewellery: 'none', mark: 'tilak' } },
+  { id: 'aunty_gold', label: 'Elder (F)', cfg: { skin: '#A86D48', hair: 'bun', hairColor: '#3B2820', outfit: 'saree', outfitColor: '#1D6B80', accentColor: '#D4AF37', jasmine: true, glasses: 'round', mark: 'bindi' } },
+  { id: 'uncle_kurta', label: 'Elder (M)', cfg: { skin: '#A86D48', hair: 'short', hairColor: '#7E7E7E', outfit: 'kurta', outfitColor: '#FBF8F3', accentColor: '#D4AF37', jasmine: false, jewellery: 'none', glasses: 'round', mark: 'vibhuti' } },
+  { id: 'girl_pavadai', label: 'Girl', cfg: { skin: '#D49E76', hair: 'long', outfit: 'lehenga', outfitColor: '#C25B28', accentColor: '#D4AF37', jasmine: true, mark: 'bindi' } },
+  { id: 'boy_kurta', label: 'Boy', cfg: { skin: '#D49E76', hair: 'curly', outfit: 'kurta', outfitColor: '#112A22', accentColor: '#D4AF37', jasmine: false, jewellery: 'none', mark: 'none' } },
+];
+
 function formatWhen(iso) {
   if (!iso) return '';
   try {
@@ -33,12 +44,6 @@ function formatWhen(iso) {
   }
 }
 
-/**
- * Persistent basic Guest Portal Sign-In & Profile History modal.
- * Saves locally (per name/phone/email + optional 4-digit passcode) so guests
- * can sign back in on the wedding date or future events, keep their RSVP/upload
- * history, and customize their theme accent.
- */
 export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) {
   const existingProfile = getGuestProfile();
   const isSignedIn = Boolean(existingProfile.signedIn && existingProfile.name);
@@ -49,10 +54,24 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
   const [pin, setPin] = useState('');
   const [team, setTeam] = useState(existingProfile.team || 'bride');
   const [themeAccent, setThemeAccent] = useState(existingProfile.themeAccent || 'maroon');
+  const [selfieData, setSelfieData] = useState(existingProfile.selfieData || '');
+  const [selectedAvatar, setSelectedAvatar] = useState(existingProfile.avatar || AVATAR_PRESETS[0].cfg);
   const [errorMsg, setErrorMsg] = useState('');
   const [statusMsg, setStatusMsg] = useState('');
 
   const savedAccounts = Object.values(getAccounts()).slice(0, 6);
+
+  const handlePhotoUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const { dataUrl } = await compressImageFile(file, 420, 0.82);
+      setSelfieData(dataUrl);
+      haptic(10);
+    } catch {
+      setErrorMsg('Please choose a valid image file.');
+    }
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -63,9 +82,13 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
       setErrorMsg(res.error);
       return;
     }
+    const updated = saveGuestProfile({
+      selfieData: selfieData || '',
+      avatar: selectedAvatar,
+    });
     haptic(15);
     setStatusMsg(res.isReturning ? 'Welcome back! Your history is restored.' : 'Profile saved for future visits!');
-    onSave?.(res.profile.name, res.profile);
+    onSave?.(updated.name, updated);
   };
 
   const handleQuickSwitch = (acct) => {
@@ -73,6 +96,7 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
     setContact(acct.contact || '');
     setTeam(acct.team || 'bride');
     setThemeAccent(acct.themeAccent || 'maroon');
+    setSelfieData(acct.selfieData || '');
     setPin('');
     setErrorMsg('');
     setTab('signin');
@@ -102,7 +126,7 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
       setContact(found.contact || contact);
       setTeam(found.team || team);
       setThemeAccent(found.themeAccent || themeAccent);
-      setStatusMsg(found.pin ? 'Account found! Enter your 4-digit passcode.' : 'Account found! Tap Continue to sign back in.');
+      setStatusMsg(found.pin ? 'Account found! Enter your 4-digit passcode.' : 'Account found! Tap Save & Continue.');
     } else {
       setStatusMsg('No saved profile found yet — continue to create one.');
     }
@@ -113,7 +137,8 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-[#160A0D]/72 backdrop-blur-md"
+      className="fixed inset-0 z-[90] flex items-center justify-center p-4"
+      style={{ backgroundColor: 'rgba(22, 10, 13, 0.78)', backdropFilter: 'blur(6px)' }}
       role="dialog"
       aria-modal="true"
       aria-labelledby="guest-portal-heading"
@@ -122,42 +147,41 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
         initial={{ scale: 0.94, y: 18, opacity: 0 }}
         animate={{ scale: 1, y: 0, opacity: 1 }}
         exit={{ scale: 0.94, y: 10, opacity: 0 }}
-        className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FAF4E8] border-2 border-[#D4AF37]/70 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.48)]"
+        className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FAF4E8] border-2 border-[#D4AF37]/75 p-5 sm:p-6 shadow-[0_24px_60px_rgba(0,0,0,0.48)]"
       >
         <div className="flex flex-col items-center text-center">
-          <div className="w-12 h-12 mb-2 rounded-full bg-[#7A1833]/10 flex items-center justify-center border border-[#D4AF37]/45">
-            <SikkuKolam seed={name.trim() || 'Vanakkam'} size={34} variant="mini" mode="zari" stroke="#8A1E36" dotColor="#D4AF37" glow={false} />
+          <div className="w-16 h-16 mb-2 rounded-full overflow-hidden bg-white border-2 border-[#D4AF37] shadow-md flex items-center justify-center">
+            {selfieData ? (
+              <img src={selfieData} alt="Your portrait" className="w-full h-full object-cover" />
+            ) : (
+              <AvatarRenderer config={selectedAvatar} size={58} />
+            )}
           </div>
           <h2 id="guest-portal-heading" className="font-serif text-2xl font-bold text-[#3D0D1A]">
             {isSignedIn && tab === 'history' ? `Welcome back, ${existingProfile.name}` : 'Sign in to the Portal'}
           </h2>
           <p className="mt-1 text-xs text-[#6B4A3A] max-w-xs">
-            Save your profile on this device so you can log back in across events, view your history, upload photos, and customize your view.
+            Upload your photo or choose a traditional avatar to personalize your portal across visits.
           </p>
         </div>
 
-        {/* Tab switcher when already signed in */}
         {isSignedIn && (
           <div className="mt-4 grid grid-cols-2 gap-1.5 p-1 rounded-full bg-[#EDE3CF] border border-[#D4AF37]/30">
             <button
               type="button"
               onClick={() => setTab('history')}
-              className={`py-2 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
-                tab === 'history' ? 'bg-[#7A1833] text-[#FFF8EB]' : 'text-[#5A392C]'
-              }`}
+              className="py-2 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 transition"
+              style={tab === 'history' ? { backgroundColor: '#7A1833', color: '#FFF8EB' } : { color: '#5A392C' }}
             >
-              <History className="w-3.5 h-3.5" />
-              My History
+              <History className="w-3.5 h-3.5" /> My History
             </button>
             <button
               type="button"
               onClick={() => setTab('signin')}
-              className={`py-2 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
-                tab === 'signin' ? 'bg-[#7A1833] text-[#FFF8EB]' : 'text-[#5A392C]'
-              }`}
+              className="py-2 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 transition"
+              style={tab === 'signin' ? { backgroundColor: '#7A1833', color: '#FFF8EB' } : { color: '#5A392C' }}
             >
-              <UserCheck className="w-3.5 h-3.5" />
-              Account
+              <UserCheck className="w-3.5 h-3.5" /> Profile
             </button>
           </div>
         )}
@@ -179,11 +203,9 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
               </div>
             </div>
 
-            {/* Theme customization */}
             <div className="rounded-2xl bg-white p-3.5 border border-[#D4AF37]/35">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-[#3D0D1A] mb-2">
-                <Palette className="w-3.5 h-3.5 text-[#9E6B13]" />
-                Portal accent theme
+                <Palette className="w-3.5 h-3.5 text-[#9E6B13]" /> Portal accent theme
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {THEMES.map((th) => (
@@ -202,13 +224,11 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
               </div>
             </div>
 
-            {/* Activity Timeline */}
             <div className="rounded-2xl bg-white p-3.5 border border-[#D4AF37]/35">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-[#3D0D1A] mb-2">
-                <Clock className="w-3.5 h-3.5 text-[#9E6B13]" />
-                Recent activity
+                <Clock className="w-3.5 h-3.5 text-[#9E6B13]" /> Recent activity
               </div>
-              <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
+              <div className="space-y-2 max-h-36 overflow-y-auto pr-1">
                 {(existingProfile.activity || []).slice().reverse().map((item, i) => (
                   <div key={i} className="flex items-center justify-between text-xs border-b border-[#EFE4CE] pb-1.5 last:border-0 last:pb-0">
                     <span className="text-[#3D0D1A] font-medium truncate">{item.label}</span>
@@ -216,7 +236,7 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
                   </div>
                 ))}
                 {(!existingProfile.activity || existingProfile.activity.length === 0) && (
-                  <p className="text-xs text-[#7A5B4B]">Your RSVPs, uploads, and wishes will appear here automatically.</p>
+                  <p className="text-xs text-[#7A5B4B]">Your attendance, uploads, and wishes will appear here automatically.</p>
                 )}
               </div>
             </div>
@@ -238,13 +258,53 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
                 }}
                 className="px-4 min-h-[46px] rounded-full border border-[#7A1833]/35 text-[#7A1833] text-xs font-semibold flex items-center gap-1"
               >
-                <LogOut className="w-3.5 h-3.5" />
-                Sign out
+                <LogOut className="w-3.5 h-3.5" /> Sign out
               </button>
             </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+            {/* Photo Upload OR Traditional South Indian Avatar Selector */}
+            <div className="rounded-2xl bg-white p-3 border border-[#D4AF37]/40">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5A392C]">
+                  Your Portrait
+                </span>
+                <label className="text-[11px] font-semibold text-[#7A1833] inline-flex items-center gap-1 cursor-pointer underline">
+                  <Camera className="w-3.5 h-3.5" />
+                  {selfieData ? 'Change photo' : 'Upload photo'}
+                  <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
+                </label>
+              </div>
+              <div className="grid grid-cols-6 gap-1.5">
+                {AVATAR_PRESETS.map((preset) => {
+                  const active = !selfieData && selectedAvatar?.outfit === preset.cfg.outfit && selectedAvatar?.hair === preset.cfg.hair && selectedAvatar?.outfitColor === preset.cfg.outfitColor;
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => {
+                        setSelfieData('');
+                        setSelectedAvatar(preset.cfg);
+                        haptic(8);
+                      }}
+                      title={preset.label}
+                      className="flex flex-col items-center p-1 rounded-xl border-2 transition"
+                      style={{
+                        borderColor: active ? '#7A1833' : 'transparent',
+                        backgroundColor: active ? '#FAF0E2' : '#FAF4E8',
+                      }}
+                    >
+                      <AvatarRenderer config={preset.cfg} size={36} />
+                      <span className="text-[8.5px] font-semibold text-[#3D0D1A] leading-none mt-0.5 truncate w-full text-center">
+                        {preset.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             <div>
               <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5A392C]">Your name</label>
               <input
@@ -253,40 +313,40 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Lakshmi"
                 required
-                className="mt-1 w-full min-h-[46px] px-4 rounded-xl bg-white border border-[#D4AF37]/50 focus:border-[#7A1833] focus:outline-none text-sm text-[#2D1418]"
+                className="mt-1 w-full min-h-[44px] px-4 rounded-xl bg-white border border-[#D4AF37]/50 focus:border-[#7A1833] focus:outline-none text-sm text-[#2D1418]"
               />
             </div>
 
-            <div>
-              <div className="flex items-center justify-between">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5A392C]">Phone or Email (to sign back in)</label>
-                <button type="button" onClick={handleLookup} className="text-[10px] font-semibold text-[#7A1833] underline">
-                  Find saved
-                </button>
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <div className="flex items-center justify-between">
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-[#5A392C]">Phone / Email</label>
+                  <button type="button" onClick={handleLookup} className="text-[9.5px] font-semibold text-[#7A1833] underline">
+                    Find
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  value={contact}
+                  onChange={(e) => setContact(e.target.value)}
+                  placeholder="Optional"
+                  className="mt-1 w-full min-h-[42px] px-3 rounded-xl bg-white border border-[#D4AF37]/50 text-xs text-[#2D1418]"
+                />
               </div>
-              <input
-                type="text"
-                value={contact}
-                onChange={(e) => setContact(e.target.value)}
-                placeholder="Optional — helps restore your profile"
-                className="mt-1 w-full min-h-[46px] px-4 rounded-xl bg-white border border-[#D4AF37]/50 focus:border-[#7A1833] focus:outline-none text-sm text-[#2D1418]"
-              />
-            </div>
-
-            <div>
-              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5A392C] flex items-center gap-1">
-                <KeyRound className="w-3 h-3 text-[#9E6B13]" />
-                4-digit passcode (optional)
-              </label>
-              <input
-                type="password"
-                inputMode="numeric"
-                maxLength={4}
-                value={pin}
-                onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                placeholder="••••"
-                className="mt-1 w-full min-h-[44px] px-4 rounded-xl bg-white border border-[#D4AF37]/50 focus:border-[#7A1833] focus:outline-none text-sm tracking-[0.4em] text-[#2D1418]"
-              />
+              <div>
+                <label className="text-[10px] font-semibold uppercase tracking-wider text-[#5A392C] flex items-center gap-1">
+                  <KeyRound className="w-3 h-3 text-[#9E6B13]" /> 4-digit PIN
+                </label>
+                <input
+                  type="password"
+                  inputMode="numeric"
+                  maxLength={4}
+                  value={pin}
+                  onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                  placeholder="Optional"
+                  className="mt-1 w-full min-h-[42px] px-3 rounded-xl bg-white border border-[#D4AF37]/50 text-xs tracking-[0.25em] text-[#2D1418]"
+                />
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
@@ -298,30 +358,14 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
                   key={opt.id}
                   type="button"
                   onClick={() => setTeam(opt.id)}
-                  className={`min-h-[42px] rounded-xl text-xs font-semibold border transition ${
+                  className="min-h-[40px] rounded-xl text-xs font-semibold border transition"
+                  style={
                     team === opt.id
-                      ? 'bg-[#7A1833] text-[#FFF8EB] border-[#7A1833]'
-                      : 'bg-white text-[#3D0D1A] border-[#D4AF37]/40'
-                  }`}
+                      ? { backgroundColor: '#7A1833', color: '#FFF8EB', borderColor: '#7A1833' }
+                      : { backgroundColor: '#FFFFFF', color: '#3D0D1A', borderColor: 'rgba(212,175,55,0.4)' }
+                  }
                 >
                   {opt.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Theme swatches */}
-            <div className="grid grid-cols-3 gap-2">
-              {THEMES.map((th) => (
-                <button
-                  key={th.id}
-                  type="button"
-                  onClick={() => setThemeAccent(th.id)}
-                  className={`p-1.5 rounded-xl border-2 text-center transition ${
-                    themeAccent === th.id ? 'border-[#7A1833] bg-white' : 'border-transparent bg-[#F0E6D2]'
-                  }`}
-                >
-                  <span className={`block h-3 w-full rounded-full bg-gradient-to-r ${th.swatch} mb-1`} />
-                  <span className="text-[10px] font-semibold text-[#3D0D1A]">{th.label}</span>
                 </button>
               ))}
             </div>
@@ -332,7 +376,7 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
             <button
               type="submit"
               disabled={!name.trim() && !contact.trim()}
-              className="w-full min-h-[50px] rounded-full bg-gradient-to-r from-[#7A1833] to-[#982141] text-[#FFF8EB] font-semibold text-sm shadow-lg disabled:opacity-45 flex items-center justify-center gap-2 active:scale-[0.98] transition"
+              className="w-full min-h-[48px] rounded-full bg-gradient-to-r from-[#7A1833] to-[#982141] text-[#FFF8EB] font-semibold text-sm shadow-lg disabled:opacity-45 flex items-center justify-center gap-2 active:scale-[0.98] transition"
             >
               <span>Save &amp; Continue</span>
               <ArrowRight className="w-4 h-4" />
@@ -349,7 +393,7 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
                       key={a.accountId}
                       type="button"
                       onClick={() => handleQuickSwitch(a)}
-                      className="px-3 py-1 rounded-full bg-white border border-[#D4AF37]/45 text-[11px] font-medium text-[#3D0D1A] hover:border-[#7A1833]"
+                      className="px-3 py-1 rounded-full bg-white border border-[#D4AF37]/45 text-[11px] font-medium text-[#3D0D1A]"
                     >
                       {a.name}
                     </button>

@@ -12,29 +12,27 @@ import { motion } from 'framer-motion';
  *  - ArundhatiTwinkle     : twin golden stars twinkling on the Thank-You screen
  */
 
-export function OonjalSwayVignette({ className = '' }) {
+export function OonjalSwayVignette({ className = '', size = 'md' }) {
+  const dim =
+    size === 'lg'
+      ? 'w-44 sm:w-52'
+      : size === 'sm'
+      ? 'w-28 sm:w-32'
+      : 'w-36 sm:w-44';
   return (
     <motion.div
-      className={`inline-flex flex-col items-center pointer-events-none select-none ${className}`}
-      animate={{ rotate: [-3.5, 3.5, -3.5] }}
-      transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
+      className={`inline-flex flex-col items-center pointer-events-none select-none ${dim} ${className}`}
+      animate={{ rotate: [-2.2, 2.2, -2.2] }}
+      transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut' }}
       style={{ transformOrigin: '50% 0%' }}
-      aria-hidden="true"
     >
-      <svg width="78" height="46" viewBox="0 0 78 46" fill="none">
-        <line x1="16" y1="0" x2="16" y2="34" stroke="#E6C76B" strokeWidth="1.6" />
-        <line x1="62" y1="0" x2="62" y2="34" stroke="#E6C76B" strokeWidth="1.6" />
-        {/* Tiny jasmine studs along chains */}
-        {[8, 16, 24].map((y) => (
-          <React.Fragment key={y}>
-            <circle cx="16" cy={y} r="2.2" fill="#FFFDF6" />
-            <circle cx="62" cy={y} r="2.2" fill="#FFFDF6" />
-          </React.Fragment>
-        ))}
-        {/* Carved wooden oonjal plank */}
-        <rect x="8" y="32" width="62" height="7" rx="3.5" fill="#D4AF37" stroke="#6B4A10" strokeWidth="1.2" />
-        <path d="M 22 39 Q 39 44 56 39" stroke="#C83E62" strokeWidth="1.5" opacity="0.7" />
-      </svg>
+      <div className="relative w-full aspect-[3/4] rounded-[24px] overflow-hidden border-2 border-[#E6C76B]/75 shadow-[0_14px_32px_rgba(0,0,0,0.42)] bg-[#FAF4E8]">
+        <img
+          src="/couple/oonjal-couple.webp"
+          alt="Padhu and Venkat smiling together on the temple oonjal swing"
+          className="w-full h-full object-cover object-top"
+        />
+      </div>
     </motion.div>
   );
 }

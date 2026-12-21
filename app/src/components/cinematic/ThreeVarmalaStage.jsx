@@ -143,6 +143,7 @@ function create3DGarland(texture, tasselTex) {
   };
 
   const ribbon = makeHalf(ROPE_PTS);
+  ribbon.renderOrder = 4;
   group.add(ribbon);
 
   const tasselMat = new THREE.MeshBasicMaterial({
@@ -152,6 +153,7 @@ function create3DGarland(texture, tasselTex) {
     side: THREE.DoubleSide,
   });
   const tassel = new THREE.Mesh(new THREE.PlaneGeometry(0.11, 0.19), tasselMat);
+  tassel.renderOrder = 4;
   group.add(tassel);
 
   const update = (pts3, halfWidth = 0.044, sway = 0) => {
@@ -291,7 +293,7 @@ export function ThreeVarmalaStage({
         loadTex(`/opening/3q/${m3q.groom.files.lift}`),
         loadTex(`/opening/3q/${m3q.groom.files.bow}`),
         loadTex('/opening/parts/groom-full.webp'),
-        loadImg('/opening/parts/kolam-round-white.webp'),
+        loadImg('/opening/parts/kolam-diamond-white.webp'),
       ]);
 
       if (destroyed) return;
@@ -302,19 +304,21 @@ export function ThreeVarmalaStage({
         new THREE.MeshBasicMaterial({ map: sceneTex, depthWrite: false })
       );
       bgPlane.position.set(0, 2.35, -5.6);
+      bgPlane.renderOrder = -20;
       scene.add(bgPlane);
 
       // 2. Soft polished sandstone courtyard floor (NO hard horizon line!)
       const floorTex = buildSandstoneFloorTexture();
       const floor = new THREE.Mesh(
         new THREE.PlaneGeometry(12, 10),
-        new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, opacity: 0.92 })
+        new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, opacity: 0.92, depthWrite: false })
       );
       floor.rotation.x = -Math.PI / 2;
       floor.position.set(0, 0, -0.4);
+      floor.renderOrder = -15;
       scene.add(floor);
 
-      // 3. Authentic round Tamil Sikku Kolam mapped in 3D perspective on the courtyard floor
+      // 3. Authentic Tamil Sikku Kolam mapped in 3D perspective STRICTLY UNDERNEATH feet & saree hems
       const kSize = 768;
       const kolamCanvas = document.createElement('canvas');
       kolamCanvas.width = kSize;
@@ -329,6 +333,7 @@ export function ThreeVarmalaStage({
       );
       kolamMesh.rotation.x = -Math.PI / 2;
       kolamMesh.position.set(0, 0.008, 0.14);
+      kolamMesh.renderOrder = -10;
       scene.add(kolamMesh);
 
       // 4. Brass lamp warm bloom halos on left & right foreground
@@ -389,6 +394,7 @@ export function ThreeVarmalaStage({
           });
           const mesh = new THREE.Mesh(planeGeo, mat);
           mesh.position.set(offsetX, height / 2, 0);
+          mesh.renderOrder = 2;
           group.add(mesh);
           return mesh;
         };
@@ -408,15 +414,17 @@ export function ThreeVarmalaStage({
           })
         );
         front.position.set(0, height / 2, 0.01);
+        front.renderOrder = 2;
         group.add(front);
 
-        // Soft directional floor contact shadow
+        // Soft directional floor contact shadow (strictly above floor kolam, below feet)
         const shadow = new THREE.Mesh(
           new THREE.PlaneGeometry(width * 0.92, 0.48),
           new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.72, depthWrite: false })
         );
         shadow.rotation.x = -Math.PI / 2;
         shadow.position.set(0, 0.012, 0.02);
+        shadow.renderOrder = -4;
         group.add(shadow);
 
         // Soft polished-stone reflection underneath feet!
@@ -430,6 +438,7 @@ export function ThreeVarmalaStage({
         const reflection = new THREE.Mesh(new THREE.PlaneGeometry(width, height * 0.72), reflMat);
         reflection.position.set(offsetX, -height * 0.34, -0.02);
         reflection.scale.y = -1;
+        reflection.renderOrder = -6;
         group.add(reflection);
 
         scene.add(group);

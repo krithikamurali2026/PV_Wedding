@@ -201,11 +201,18 @@ export function RsvpPage({ guestName = '', onUpdateGuestName }) {
 
   return (
     <div className="min-h-screen bg-[#FAF4E8] pb-28">
-      <MandapamScene variant="rsvp" showMotes={false} className="pt-4 pb-8 px-4 text-center text-[#FAF3E3]">
-        <div className="max-w-lg mx-auto">
-          <OonjalSwayVignette className="mb-1" />
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#FFF9EC]">{t('rsvp.title')}</h1>
-          <p className="mt-1 text-sm text-[#FBE9B2]">Share your response and see loved ones joining our celebration tracker.</p>
+      <MandapamScene variant="rsvp" showMotes={false} className="pt-5 pb-10 px-4 text-center">
+        <div className="max-w-lg mx-auto flex flex-col items-center">
+          <OonjalSwayVignette size="md" className="mb-3" />
+          <h1
+            className="font-serif text-3xl sm:text-4xl font-bold"
+            style={{ color: '#FFF9EC', textShadow: '0 2px 12px rgba(0,0,0,0.65)' }}
+          >
+            Are You Coming?
+          </h1>
+          <p className="mt-1.5 text-sm sm:text-base max-w-sm" style={{ color: '#FCEFC8' }}>
+            Please tap below to let {CONFIG.brideName} &amp; {CONFIG.groomName} know if you can join the wedding — simple &amp; takes 10 seconds!
+          </p>
         </div>
       </MandapamScene>
 
@@ -214,24 +221,27 @@ export function RsvpPage({ guestName = '', onUpdateGuestName }) {
         <div className="rounded-3xl bg-white border-2 border-[#D4AF37]/45 p-5 shadow-xl">
           {step === 1 && (
             <div className="text-center">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#9E6B13] font-semibold">Step 1 of 3</p>
-              <h2 className="mt-1 font-serif text-2xl font-bold text-[#3D0D1A]">{t('rsvp.step1Title')}</h2>
-              <div className="mt-5 grid grid-cols-2 gap-3">
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[#9E6B13] font-semibold">Easy 2-step reply</p>
+              <h2 className="mt-1 font-serif text-2xl font-bold text-[#3D0D1A]">Whose side are you joining from?</h2>
+              <p className="mt-0.5 text-xs text-[#6B4A3A]">Tap either side to confirm your attendance</p>
+              <div className="mt-4 grid grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() => { setTeam('bride'); setStep(2); haptic(12); }}
-                  className="min-h-[120px] rounded-2xl p-4 bg-gradient-to-br from-[#7A1833] to-[#4E0C1E] text-[#FFF8EB] border-2 border-[#E6C76B]/60 flex flex-col items-center justify-center gap-1.5 shadow-md active:scale-95 transition"
+                  className="min-h-[112px] rounded-2xl p-4 text-[#FFF8EB] border-2 border-[#E6C76B]/70 flex flex-col items-center justify-center gap-1.5 shadow-md active:scale-95 transition"
+                  style={{ background: 'linear-gradient(135deg, #7A1833 0%, #4E0C1E 100%)' }}
                 >
-                  <span className="font-serif text-xl font-bold">{t('rsvp.teamBride')}</span>
-                  <span className="text-[11px] text-[#FBE9B2]">{t('rsvp.teamBrideSub')}</span>
+                  <span className="font-serif text-xl font-bold">{CONFIG.brideName}&apos;s Side</span>
+                  <span className="text-[11px] text-[#FBE9B2]">Bride&apos;s family &amp; friends</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => { setTeam('groom'); setStep(2); haptic(12); }}
-                  className="min-h-[120px] rounded-2xl p-4 bg-gradient-to-br from-[#15636E] to-[#0D3C43] text-[#FFF8EB] border-2 border-[#E6C76B]/60 flex flex-col items-center justify-center gap-1.5 shadow-md active:scale-95 transition"
+                  className="min-h-[112px] rounded-2xl p-4 text-[#FFF8EB] border-2 border-[#E6C76B]/70 flex flex-col items-center justify-center gap-1.5 shadow-md active:scale-95 transition"
+                  style={{ background: 'linear-gradient(135deg, #15636E 0%, #0D3C43 100%)' }}
                 >
-                  <span className="font-serif text-xl font-bold">{t('rsvp.teamGroom')}</span>
-                  <span className="text-[11px] text-[#D2F0F4]">{t('rsvp.teamGroomSub')}</span>
+                  <span className="font-serif text-xl font-bold">{CONFIG.groomName}&apos;s Side</span>
+                  <span className="text-[11px] text-[#D2F0F4]">Groom&apos;s family &amp; friends</span>
                 </button>
               </div>
             </div>
