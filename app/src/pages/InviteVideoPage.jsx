@@ -12,7 +12,7 @@ export function InviteVideoPage() {
   const openDriveUrl = driveId ? `https://drive.google.com/file/d/${driveId}/view` : '';
 
   return (
-    <div className="min-h-[82vh] bg-[#FAF4E8] px-4 py-8 pb-28 text-center">
+    <div className="min-h-[82vh] bg-transparent silk-bg-pattern px-4 py-8 pb-28 text-center">
       <div className="max-w-md mx-auto">
         <p className="text-[11px] uppercase tracking-[0.26em] text-[#9E6B13] font-semibold">
           {t('invite.eyebrow')}

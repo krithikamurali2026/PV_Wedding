@@ -103,7 +103,7 @@ export function ThankYouPage({ guestName = '', onNavigate, onReplayOpening }) {
   const hasVideo = Boolean(ENV.thankYouVideoDriveId);
 
   return (
-    <div className="min-h-screen bg-[#1A0B10] text-[#FAF3E3] pb-28">
+    <div className="min-h-screen bg-[#3C0818] text-[#FAF3E3] pb-28">
       <MandapamScene variant="home" scrimOpacity={0.62} className="px-4 py-12 text-center">
         <div className="max-w-md mx-auto">
           <ArundhatiTwinkle className="mx-auto mb-3" />

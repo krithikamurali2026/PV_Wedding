@@ -63,13 +63,13 @@ export function BottomNav({ active, onChange, showCoach = false }) {
         )}
       </AnimatePresence>
 
-      {/* Solid high-contrast royal burgundy bottom navigation bar */}
+      {/* Solid high-contrast royal Kanjeevaram crimson bottom navigation bar */}
       <nav
         aria-label="Primary navigation"
-        className="pointer-events-auto w-full border-t px-1.5 pt-1.5 pb-2 shadow-[0_-8px_28px_rgba(0,0,0,0.4)]"
+        className="pointer-events-auto w-full border-t-2 px-1.5 pt-1.5 pb-2 shadow-[0_-8px_28px_rgba(68,10,26,0.38)]"
         style={{
-          backgroundColor: 'rgba(26, 8, 14, 0.97)',
-          borderColor: 'rgba(218, 178, 72, 0.36)',
+          background: 'linear-gradient(180deg, #681028 0%, #48091A 100%)',
+          borderColor: 'rgba(240, 202, 94, 0.65)',
           backdropFilter: 'blur(12px)',
           WebkitBackdropFilter: 'blur(12px)',
         }}

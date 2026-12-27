@@ -183,7 +183,7 @@ export function TakeHomePage({ guestName = '', guestGender = '', onChangeGender 
   const activeGiftMeta = activeGifts.find((g) => g.id === activeGift) || null;
 
   return (
-    <div className="min-h-screen bg-[#FAF4E8] pb-28">
+    <div className="min-h-screen bg-transparent silk-bg-pattern pb-28">
       <MandapamScene variant="takehome" showMotes={false} className="pt-6 pb-8 px-4 text-center">
         <div className="max-w-lg mx-auto">
           <p className="text-[11px] uppercase tracking-[0.26em] text-[#9E6B13] font-semibold">

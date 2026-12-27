@@ -6,6 +6,7 @@ import { useI18n } from '../i18n/index.jsx';
 import { fetchPublicPhotos, IS_LIVE_BACKEND } from '../utils/api.js';
 import { MandapamScene } from '../components/mandapam/MandapamScene.jsx';
 import { SikkuKolam } from '../components/art/SikkuKolam.jsx';
+import { KuthuvilakkuSVG } from '../components/art/RoyalSVGs.jsx';
 import { OonjalSwayVignette } from '../components/rituals/RitualVignettes.jsx';
 import { LiveCountdown } from '../components/ui/LiveCountdown.jsx';
 import { AmbientPetalShower } from '../components/ui/AmbientPetalShower.jsx';
@@ -84,97 +85,132 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
   };
 
   const startCards = [
-    { id: 'rsvp', num: '1', icon: Users, title: 'Are You Coming?', desc: 'Confirm attendance & view our visual guest wall', bg: 'linear-gradient(135deg, #15595E 0%, #0E2F2C 100%)' },
-    { id: 'album', num: '2', icon: Images, title: 'Share Photos', desc: 'Upload candid photos & videos to our album', bg: 'linear-gradient(135deg, #7A1833 0%, #4E0C1E 100%)' },
-    { id: 'wishes', num: '3', icon: MessageSquareHeart, title: 'Wishes Board', desc: 'Pin a blessing note for Padhu & Venkat', bg: 'linear-gradient(135deg, #9E6B13 0%, #634007 100%)' },
-    { id: 'takehome', num: '4', icon: Gift, title: 'Thamboolam', desc: 'Open our digital silk-wrapped thamboolam', bg: 'linear-gradient(135deg, #4B2D59 0%, #2A1634 100%)' },
-    { id: 'video', num: '5', icon: PlayCircle, title: 'Invitation', desc: 'View our wedding invitation video for reference', bg: 'linear-gradient(135deg, #5D1E32 0%, #300D18 100%)' },
+    { id: 'rsvp', num: '1', icon: Users, title: 'Are You Coming?', desc: 'Confirm attendance & view our visual guest wall', bg: 'linear-gradient(135deg, #0F6A73 0%, #0A3E44 100%)' },
+    { id: 'album', num: '2', icon: Images, title: 'Share Photos', desc: 'Upload candid photos & videos to our album', bg: 'linear-gradient(135deg, #981538 0%, #5D0B22 100%)' },
+    { id: 'wishes', num: '3', icon: MessageSquareHeart, title: 'Wishes Board', desc: 'Share a text, voice, or video blessing', bg: 'linear-gradient(135deg, #B97D14 0%, #744B07 100%)' },
+    { id: 'takehome', num: '4', icon: Gift, title: 'Thamboolam', desc: 'Open our digital silk-wrapped thamboolam', bg: 'linear-gradient(135deg, #62266D 0%, #3A1342 100%)' },
+    { id: 'video', num: '5', icon: PlayCircle, title: 'Invitation', desc: 'View our wedding invitation video for reference', bg: 'linear-gradient(135deg, #7C1E38 0%, #440E1E 100%)' },
   ];
 
   const activePhoto = uploadedPhotos[slideIdx % Math.max(1, uploadedPhotos.length)];
 
   return (
-    <div className="pb-24 bg-[#FAF4E8]">
-      {/* HERO: Compact, well-aligned Mandapam Dawn Scene with ALWAYS-ON realistic petal shower */}
-      <MandapamScene variant="home" scrimOpacity={0.38} className="relative flex flex-col justify-between pt-6 pb-8 px-4 overflow-hidden">
+    <div className="pb-24 bg-transparent silk-bg-pattern">
+      {/* HERO: Full sunlit traditional Tamil temple Mandapam with silk canopy, mango leaves, brass bells, banana trees & kalasams */}
+      <MandapamScene variant="home" scrimOpacity={0.34} className="relative flex flex-col justify-between pt-4 sm:pt-5 pb-7 sm:pb-8 px-4 overflow-hidden min-h-[600px] sm:min-h-[630px]">
         <AmbientPetalShower count={26} />
 
-        <div className="relative z-10 max-w-3xl mx-auto w-full flex flex-col items-center text-center">
+        <div className="relative z-10 max-w-4xl mx-auto w-full flex flex-col items-center text-center pt-1">
+          {/* Auspicious Tamil wedding blessing badge */}
+          <span
+            className="inline-flex items-center gap-2 px-4 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-[0.14em] border mb-2 shadow-lg"
+            style={{
+              backgroundColor: 'rgba(82, 12, 32, 0.78)',
+              borderColor: 'rgba(245, 215, 127, 0.78)',
+              color: '#FCE8A6',
+              backdropFilter: 'blur(6px)',
+            }}
+          >
+            <span aria-hidden="true">✦</span>
+            சுப முகூர்த்தம் · {CONFIG.brideName} &amp; {CONFIG.groomName}
+            <span aria-hidden="true">✦</span>
+          </span>
+
           <h1
-            className="font-serif text-3xl sm:text-5xl font-bold text-[#FFF9EC] leading-tight"
-            style={{ textShadow: '0 3px 18px rgba(18, 5, 9, 0.92), 0 1px 4px rgba(18, 5, 9, 0.88)' }}
+            className="font-serif text-[26px] sm:text-[40px] font-bold text-[#FFFDF5] leading-[1.12] max-w-2xl"
+            style={{ textShadow: '0 3px 18px rgba(48, 6, 18, 0.94), 0 1px 4px rgba(48, 6, 18, 0.92)' }}
           >
             Welcome to {CONFIG.brideName} &amp; {CONFIG.groomName}&apos;s Wedding Portal
           </h1>
 
           <p
-            className="mt-1.5 font-serif italic text-xl sm:text-2xl font-semibold text-[#FCE29B]"
-            style={{ textShadow: '0 2px 12px rgba(18, 5, 9, 0.92)' }}
+            className="mt-1 font-serif italic text-lg sm:text-2xl font-semibold text-[#FFE596]"
+            style={{ textShadow: '0 2px 14px rgba(48, 6, 18, 0.95)' }}
           >
-            {CONFIG.brideName} &amp; {CONFIG.groomName} Kalyana Vaibhogam
+            Kalyana Vaibhogam
           </p>
 
           <p
-            className="mt-1 text-sm font-semibold text-[#FFF6E5] tracking-wide"
-            style={{ textShadow: '0 2px 10px rgba(18, 5, 9, 0.92)' }}
+            className="mt-0.5 text-xs sm:text-sm font-semibold text-[#FFF8E8] tracking-wide"
+            style={{ textShadow: '0 2px 10px rgba(48, 6, 18, 0.92)' }}
           >
             {formattedDate}
           </p>
 
           {/* Aligned 4-Column Live Countdown */}
-          <LiveCountdown className="mt-5 w-full max-w-md" />
+          <LiveCountdown className="mt-2.5 sm:mt-3 w-full max-w-md" />
 
-          {/* Living Animated Couple Portrait Arch Slideshow */}
+          {/* Center Mandapam Stage: Flanked by glowing brass Kuthuvilakku lamps + Living Couple Portrait Arch */}
           <div
-            className="relative mt-6 flex flex-col items-center"
+            className="relative mt-4 sm:mt-4 flex flex-col items-center w-full"
             onMouseEnter={() => setHeroPaused(true)}
             onMouseLeave={() => setHeroPaused(false)}
           >
-            <motion.div
-              className="relative z-10 w-[216px] sm:w-[244px] aspect-[3/4] rounded-t-[130px] rounded-b-3xl overflow-hidden border-[3px] border-[#E6C76B]/95 shadow-[0_16px_44px_rgba(18,6,8,0.68)] bg-[#FAF4E8] cursor-pointer select-none"
-              animate={{ y: [0, -4, 0] }}
-              transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
-              onClick={() => {
-                haptic(8);
-                setHeroIdx((prev) => (prev + 1) % HERO_COUPLE_SLIDES.length);
-              }}
-              role="button"
-              tabIndex={0}
-              aria-label={`Next portrait (${heroIdx + 1} of ${HERO_COUPLE_SLIDES.length})`}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setHeroIdx((prev) => (prev + 1) % HERO_COUPLE_SLIDES.length);
-                }
-              }}
-            >
-              <AnimatePresence mode="sync" initial={false}>
-                <motion.img
-                  key={HERO_COUPLE_SLIDES[heroIdx].src}
-                  src={HERO_COUPLE_SLIDES[heroIdx].src}
-                  onError={(e) => {
-                    e.currentTarget.src = '/couple/couple-final.jpg';
-                  }}
-                  alt={HERO_COUPLE_SLIDES[heroIdx].alt}
-                  initial={{ opacity: 0, scale: HERO_COUPLE_SLIDES[heroIdx].fit.includes('contain') ? 0.96 : 1.0, y: 0 }}
-                  animate={{
-                    opacity: 1,
-                    scale: HERO_COUPLE_SLIDES[heroIdx].fit.includes('contain') ? 1.02 : 1.035,
-                    y: HERO_COUPLE_SLIDES[heroIdx].fit.includes('contain') ? -3 : 0,
-                  }}
-                  exit={{ opacity: 0 }}
-                  transition={{
-                    opacity: { duration: 0.7, ease: 'easeInOut' },
-                    scale: { duration: 4.0, ease: 'easeOut' },
-                    y: { duration: 4.0, ease: 'easeInOut' },
-                  }}
-                  className={`absolute inset-0 w-full h-full ${HERO_COUPLE_SLIDES[heroIdx].fit} ${HERO_COUPLE_SLIDES[heroIdx].pos}`}
+            <div className="relative flex items-end justify-center gap-4 sm:gap-10">
+              {/* Left glowing brass Kuthuvilakku lamp (desktop/tablet) */}
+              <div className="hidden sm:flex flex-col items-center mb-1 pointer-events-none select-none drop-shadow-[0_10px_22px_rgba(255,198,82,0.5)]">
+                <KuthuvilakkuSVG lit className="w-16 md:w-[74px] h-auto" />
+              </div>
+
+              {/* Sculpted Royal Temple Arch Portrait Slideshow */}
+              <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-3 rounded-t-[148px] rounded-b-[32px] opacity-65 blur-xl"
+                  style={{ background: 'radial-gradient(circle, rgba(255,214,108,0.65) 0%, transparent 72%)' }}
                 />
-              </AnimatePresence>
-            </motion.div>
+                <motion.div
+                  className="relative z-10 w-[205px] sm:w-[218px] aspect-[3/4] rounded-t-[128px] rounded-b-3xl overflow-hidden border-[3.5px] border-[#F4D473] ring-2 ring-[#7A1530]/60 shadow-[0_18px_48px_rgba(44,8,18,0.66)] bg-[#FFF9EE] cursor-pointer select-none"
+                  animate={{ y: [0, -4, 0] }}
+                  transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
+                  onClick={() => {
+                    haptic(8);
+                    setHeroIdx((prev) => (prev + 1) % HERO_COUPLE_SLIDES.length);
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Next portrait (${heroIdx + 1} of ${HERO_COUPLE_SLIDES.length})`}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setHeroIdx((prev) => (prev + 1) % HERO_COUPLE_SLIDES.length);
+                    }
+                  }}
+                >
+                  <AnimatePresence mode="sync" initial={false}>
+                    <motion.img
+                      key={HERO_COUPLE_SLIDES[heroIdx].src}
+                      src={HERO_COUPLE_SLIDES[heroIdx].src}
+                      onError={(e) => {
+                        e.currentTarget.src = '/couple/couple-final.jpg';
+                      }}
+                      alt={HERO_COUPLE_SLIDES[heroIdx].alt}
+                      initial={{ opacity: 0, scale: HERO_COUPLE_SLIDES[heroIdx].fit.includes('contain') ? 0.96 : 1.0, y: 0 }}
+                      animate={{
+                        opacity: 1,
+                        scale: HERO_COUPLE_SLIDES[heroIdx].fit.includes('contain') ? 1.02 : 1.035,
+                        y: HERO_COUPLE_SLIDES[heroIdx].fit.includes('contain') ? -3 : 0,
+                      }}
+                      exit={{ opacity: 0 }}
+                      transition={{
+                        opacity: { duration: 0.7, ease: 'easeInOut' },
+                        scale: { duration: 4.0, ease: 'easeOut' },
+                        y: { duration: 4.0, ease: 'easeInOut' },
+                      }}
+                      className={`absolute inset-0 w-full h-full ${HERO_COUPLE_SLIDES[heroIdx].fit} ${HERO_COUPLE_SLIDES[heroIdx].pos}`}
+                    />
+                  </AnimatePresence>
+                </motion.div>
+              </div>
+
+              {/* Right glowing brass Kuthuvilakku lamp (desktop/tablet) */}
+              <div className="hidden sm:flex flex-col items-center mb-1 pointer-events-none select-none drop-shadow-[0_10px_22px_rgba(255,198,82,0.5)]">
+                <KuthuvilakkuSVG lit className="w-16 md:w-[74px] h-auto" />
+              </div>
+            </div>
 
             {/* Subtle compact slideshow controls below the arch */}
-            <div className="relative z-10 mt-3 flex items-center gap-2">
+            <div className="relative z-10 mt-2.5 flex items-center gap-2">
               <button
                 type="button"
                 aria-label="Previous couple portrait"
@@ -182,13 +218,13 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
                   haptic(8);
                   setHeroIdx((prev) => (prev - 1 + HERO_COUPLE_SLIDES.length) % HERO_COUPLE_SLIDES.length);
                 }}
-                className="w-6 h-6 rounded-full flex items-center justify-center text-[#FCE29B] border border-[#E6C76B]/55 transition hover:bg-white/15 active:scale-95"
-                style={{ backgroundColor: 'rgba(26, 8, 14, 0.58)' }}
+                className="w-7 h-7 rounded-full flex items-center justify-center text-[#FFE596] border border-[#F0CA5E]/70 transition hover:bg-white/15 active:scale-95"
+                style={{ backgroundColor: 'rgba(72, 11, 28, 0.78)' }}
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
 
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#E6C76B]/35" style={{ backgroundColor: 'rgba(26, 8, 14, 0.48)' }}>
+              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#F0CA5E]/55 shadow" style={{ backgroundColor: 'rgba(72, 11, 28, 0.72)' }}>
                 {HERO_COUPLE_SLIDES.map((s, idx) => {
                   const active = idx === heroIdx;
                   return (
@@ -201,7 +237,7 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
                         setHeroIdx(idx);
                       }}
                       className={`h-1.5 rounded-full transition-all duration-300 ${
-                        active ? 'w-4 bg-[#FCE29B]' : 'w-1.5 bg-[#FFF6E5]/45 hover:bg-[#FFF6E5]/80'
+                        active ? 'w-4 bg-[#FFE596]' : 'w-1.5 bg-[#FFF6E5]/50 hover:bg-[#FFF6E5]/85'
                       }`}
                     />
                   );
@@ -215,8 +251,8 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
                   haptic(8);
                   setHeroIdx((prev) => (prev + 1) % HERO_COUPLE_SLIDES.length);
                 }}
-                className="w-6 h-6 rounded-full flex items-center justify-center text-[#FCE29B] border border-[#E6C76B]/55 transition hover:bg-white/15 active:scale-95"
-                style={{ backgroundColor: 'rgba(26, 8, 14, 0.58)' }}
+                className="w-7 h-7 rounded-full flex items-center justify-center text-[#FFE596] border border-[#F0CA5E]/70 transition hover:bg-white/15 active:scale-95"
+                style={{ backgroundColor: 'rgba(72, 11, 28, 0.78)' }}
               >
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -225,10 +261,13 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
         </div>
       </MandapamScene>
 
+      {/* Rich Woven Kanjeevaram Zari Temple Border Transition */}
+      <div className="kanjeevaram-divider w-full" aria-hidden="true" />
+
       {/* Graceful Symmetrical Gold Kolam Divider */}
-      <div className="bg-[#FAF4E8] pt-5 pb-1 px-4">
+      <div className="pt-5 pb-1 px-4">
         <div className="max-w-md mx-auto">
-          <SikkuKolam seed="HomeDivider" variant="border" mode="zari" size={56} stroke="#8A1E36" glow={false} />
+          <SikkuKolam seed="HomeDivider" variant="border" mode="zari" size={58} stroke="#8B1433" glow={false} />
         </div>
       </div>
 
@@ -356,7 +395,10 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
       </section>
 
       {/* Compact Footer with Replay Welcome & Builder Credit */}
-      <footer className="mt-4 text-center py-6 px-4 text-[#FAF3E3]" style={{ backgroundColor: '#1E080F' }}>
+      <footer
+        className="mt-4 text-center py-6 px-4 text-[#FAF3E3] border-t-2 border-[#E6C76B]/45"
+        style={{ background: 'linear-gradient(180deg, #5A0C22 0%, #3D0716 100%)' }}
+      >
         <button
           type="button"
           onClick={() => {

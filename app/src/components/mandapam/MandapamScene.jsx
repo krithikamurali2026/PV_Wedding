@@ -52,34 +52,34 @@ export function MandapamScene({
 
   const cropStyles = {
     home: {
-      objectPosition: '50% 48%',
-      scale: 1.04,
-      filter: 'saturate(1.06) brightness(0.96)',
-      scrim: `linear-gradient(180deg, rgba(24,10,14,${scrimOpacity}) 0%, rgba(24,10,14,0.08) 38%, rgba(24,10,14,0.18) 68%, rgba(24,10,14,0.72) 100%)`,
+      objectPosition: '50% 6%',
+      scale: 1.0,
+      filter: 'saturate(1.16) brightness(1.03) contrast(1.03)',
+      scrim: `linear-gradient(180deg, rgba(64,10,24,${Math.min(scrimOpacity, 0.56)}) 0%, rgba(72,12,28,0.16) 24%, rgba(255,232,176,0.0) 48%, rgba(64,10,24,0.18) 76%, rgba(64,10,24,0.72) 100%)`,
     },
     rsvp: {
-      objectPosition: '50% 42%',
-      scale: 1.25,
-      filter: 'saturate(1.06) brightness(0.76)',
-      scrim: 'linear-gradient(180deg, rgba(16,42,34,0.82) 0%, rgba(16,42,34,0.72) 72%, rgba(22,52,42,0.88) 100%)',
+      objectPosition: '50% 38%',
+      scale: 1.18,
+      filter: 'saturate(1.14) brightness(0.84)',
+      scrim: 'linear-gradient(180deg, rgba(12,72,76,0.82) 0%, rgba(15,97,105,0.68) 60%, rgba(9,54,58,0.88) 100%)',
     },
     album: {
-      objectPosition: '50% 28%',
-      scale: 1.18,
-      filter: 'saturate(0.95) brightness(0.74) blur(1px)',
-      scrim: 'linear-gradient(180deg, rgba(48,12,24,0.86) 0%, rgba(68,18,34,0.82) 72%, rgba(36,9,18,0.92) 100%)',
+      objectPosition: '50% 24%',
+      scale: 1.16,
+      filter: 'saturate(1.1) brightness(0.82) blur(0.6px)',
+      scrim: 'linear-gradient(180deg, rgba(94,14,38,0.84) 0%, rgba(128,18,48,0.74) 65%, rgba(66,10,26,0.9) 100%)',
     },
     wishes: {
-      objectPosition: '50% 18%',
-      scale: 1.22,
-      filter: 'saturate(1.02) brightness(0.72) blur(1px)',
-      scrim: 'linear-gradient(180deg, rgba(58,20,14,0.86) 0%, rgba(78,26,20,0.8) 70%, rgba(44,14,12,0.92) 100%)',
+      objectPosition: '50% 14%',
+      scale: 1.18,
+      filter: 'saturate(1.12) brightness(0.82) blur(0.6px)',
+      scrim: 'linear-gradient(180deg, rgba(102,22,26,0.82) 0%, rgba(124,38,18,0.72) 65%, rgba(72,14,22,0.88) 100%)',
     },
     takehome: {
-      objectPosition: '50% 56%',
-      scale: 1.12,
-      filter: 'saturate(0.95) brightness(0.96) blur(2px)',
-      scrim: 'linear-gradient(180deg, rgba(250,244,232,0.84) 0%, rgba(246,235,212,0.92) 60%, rgba(250,244,232,0.98) 100%)',
+      objectPosition: '50% 52%',
+      scale: 1.1,
+      filter: 'saturate(1.06) brightness(1.0) blur(1.5px)',
+      scrim: 'linear-gradient(180deg, rgba(255,248,232,0.78) 0%, rgba(252,238,210,0.86) 60%, rgba(255,249,238,0.96) 100%)',
     },
   };
 
@@ -104,15 +104,26 @@ export function MandapamScene({
           }}
         />
 
-        {/* Atmospheric Dawn-to-Gold Light Shafts */}
+        {/* Atmospheric Dawn-to-Gold Light Shafts + Floor Kolam on Home Mandapam */}
         {variant === 'home' && (
-          <div
-            className="absolute inset-0 opacity-45 mix-blend-screen"
-            style={{
-              background:
-                'radial-gradient(ellipse 65% 42% at 62% 38%, rgba(255,222,148,0.65) 0%, rgba(255,196,108,0.18) 45%, transparent 72%)',
-            }}
-          />
+          <>
+            <div
+              className="absolute inset-0 opacity-50 mix-blend-screen"
+              style={{
+                background:
+                  'radial-gradient(ellipse 68% 46% at 50% 42%, rgba(255,228,154,0.68) 0%, rgba(255,198,104,0.22) 45%, transparent 74%)',
+              }}
+            />
+            {/* Authentic white rice-flour floor kolam resting on the mandapam terracotta floor */}
+            <img
+              src="/opening/parts/kolam-diamond-white.webp"
+              alt=""
+              className="absolute left-1/2 -bottom-24 sm:-bottom-28 w-[340px] sm:w-[460px] max-w-none opacity-[0.26] pointer-events-none select-none"
+              style={{
+                transform: 'translateX(-50%) perspective(520px) rotateX(68deg)',
+              }}
+            />
+          </>
         )}
 
         {/* Scrim for guaranteed WCAG text legibility */}

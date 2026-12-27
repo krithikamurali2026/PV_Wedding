@@ -201,7 +201,7 @@ export function RsvpPage({ guestName = '', onUpdateGuestName }) {
   const bridePct = totalTeam ? Math.round((stats.brideCount / totalTeam) * 100) : 50;
 
   return (
-    <div className="min-h-screen bg-[#FAF4E8] pb-28">
+    <div className="min-h-screen bg-transparent silk-bg-pattern pb-28">
       <MandapamScene variant="rsvp" showMotes={false} className="pt-5 pb-10 px-4 text-center">
         <div className="max-w-lg mx-auto flex flex-col items-center">
           <OonjalSwayVignette size="md" className="mb-3" />

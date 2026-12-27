@@ -41,10 +41,10 @@ export function TopBar({
 
   return (
     <header
-      className="sticky top-0 z-40 w-full border-b safe-top shadow-[0_6px_24px_rgba(0,0,0,0.35)]"
+      className="sticky top-0 z-40 w-full border-b-2 safe-top shadow-[0_6px_26px_rgba(68,10,26,0.34)]"
       style={{
-        backgroundColor: 'rgba(26, 8, 14, 0.96)',
-        borderColor: 'rgba(218, 178, 72, 0.34)',
+        background: 'linear-gradient(90deg, #560C21 0%, #76132E 50%, #560C21 100%)',
+        borderColor: 'rgba(240, 202, 94, 0.65)',
         backdropFilter: 'blur(12px)',
         WebkitBackdropFilter: 'blur(12px)',
       }}

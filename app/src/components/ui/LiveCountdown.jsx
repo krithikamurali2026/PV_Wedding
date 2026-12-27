@@ -22,14 +22,14 @@ function RingDigit({ value, max, label, accent = '#E8C868' }) {
 
   return (
     <div className="flex flex-col items-center justify-center">
-      <div className="relative w-[68px] h-[68px] sm:w-[78px] sm:h-[78px] shrink-0">
+      <div className="relative w-[56px] h-[56px] sm:w-[64px] sm:h-[64px] shrink-0">
         <svg viewBox="0 0 68 68" className="block w-full h-full -rotate-90">
           <circle
             cx="34"
             cy="34"
             r={r}
-            fill="rgba(20, 7, 11, 0.82)"
-            stroke="rgba(230, 199, 107, 0.24)"
+            fill="rgba(58, 10, 24, 0.72)"
+            stroke="rgba(240, 202, 94, 0.3)"
             strokeWidth="3.5"
           />
           <circle
@@ -53,14 +53,14 @@ function RingDigit({ value, max, label, accent = '#E8C868' }) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: '1.35rem',
+            fontSize: '1.22rem',
             lineHeight: 1,
           }}
         >
           {padded}
         </span>
       </div>
-      <span className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FCEBB9]">
+      <span className="mt-1 text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#FCEBB9]">
         {label}
       </span>
     </div>
@@ -101,10 +101,10 @@ export function LiveCountdown({ className = '' }) {
 
   return (
     <div
-      className={`rounded-3xl border px-4 sm:px-6 py-4 shadow-[0_14px_40px_rgba(0,0,0,0.45)] ${className}`}
+      className={`rounded-3xl border-[1.5px] px-4 sm:px-5 py-2.5 shadow-[0_14px_40px_rgba(68,10,26,0.38)] ${className}`}
       style={{
-        backgroundColor: 'rgba(24, 8, 13, 0.82)',
-        borderColor: 'rgba(230, 199, 107, 0.5)',
+        background: 'linear-gradient(135deg, rgba(82, 14, 34, 0.82) 0%, rgba(56, 9, 23, 0.86) 100%)',
+        borderColor: 'rgba(240, 202, 94, 0.72)',
         backdropFilter: 'blur(10px)',
         WebkitBackdropFilter: 'blur(10px)',
       }}
@@ -118,7 +118,7 @@ export function LiveCountdown({ className = '' }) {
         <RingDigit value={left.mins} max={60} label="MIN" accent="#F09CB2" />
         <RingDigit value={left.secs} max={60} label="SEC" accent="#6CD1C4" />
       </div>
-      <p className="mt-2.5 text-center text-[11px] font-medium uppercase tracking-[0.22em] text-[#FBE9B2]">
+      <p className="mt-1.5 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-[#FBE9B2]">
         Time left for the big day
       </p>
     </div>

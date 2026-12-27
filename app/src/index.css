@@ -3,15 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --ivory: #FAF4E8;
-  --ivory-silk: #F4E9D6;
-  --sandal: #2B1A13;
-  --kumkum: #7A1833;
-  --gold: #C6972E;
-  --gold-bright: #E0B84C;
-  --turmeric: #D99520;
-  --peacock: #1C5C69;
-  --leaf: #235A42;
+  --ivory: #FFF9EE;
+  --ivory-silk: #FBF0D9;
+  --sandal: #2A1610;
+  --kumkum: #8B1433;
+  --kumkum-deep: #5D0C22;
+  --gold: #C9921D;
+  --gold-bright: #F0CA5E;
+  --turmeric: #DF9416;
+  --peacock: #0F6169;
+  --leaf: #1E5F3E;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-top: env(safe-area-inset-top, 0px);
 }
@@ -24,7 +25,11 @@ html {
 
 body {
   font-family: 'Inter', system-ui, sans-serif;
-  background: linear-gradient(180deg, #FAF4E8 0%, #F5EBD7 50%, #F2E3CA 100%);
+  background:
+    radial-gradient(circle at 12% 14%, rgba(240, 202, 94, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 88% 42%, rgba(139, 20, 51, 0.06) 0%, transparent 42%),
+    radial-gradient(circle at 20% 88%, rgba(15, 97, 105, 0.07) 0%, transparent 40%),
+    linear-gradient(180deg, #FFF9EE 0%, #FBF0D9 52%, #F6E4C1 100%);
   background-attachment: fixed;
   color: var(--sandal);
   overflow-x: hidden;
@@ -154,15 +159,15 @@ html.lite-mode *::after {
 
 /* Fine Kanjeevaram temple border strip */
 .kanjeevaram-divider {
-  height: 6px;
+  height: 7px;
   background-image:
-    linear-gradient(135deg, #C6972E 25%, transparent 25%),
-    linear-gradient(225deg, #C6972E 25%, transparent 25%),
-    linear-gradient(45deg, #7A1833 25%, transparent 25%),
-    linear-gradient(315deg, #7A1833 25%, transparent 25%);
-  background-size: 12px 12px;
-  background-position: 0 0, 0 0, 6px 6px, 6px 6px;
-  opacity: 0.42;
+    linear-gradient(135deg, #E2B84A 25%, transparent 25%),
+    linear-gradient(225deg, #E2B84A 25%, transparent 25%),
+    linear-gradient(45deg, #8B1433 25%, transparent 25%),
+    linear-gradient(315deg, #8B1433 25%, transparent 25%);
+  background-size: 14px 14px;
+  background-position: 0 0, 0 0, 7px 7px, 7px 7px;
+  opacity: 0.78;
 }
 
 /* Warm parchment Wishes bulletin board */

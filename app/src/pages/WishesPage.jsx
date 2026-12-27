@@ -340,7 +340,7 @@ export function WishesPage({ guestName = '' }) {
     (mode === 'text' ? Boolean(note.trim()) : Boolean(mediaBlob));
 
   return (
-    <div className="min-h-screen bg-[#F5ECDB] pb-28">
+    <div className="min-h-screen bg-transparent silk-bg-pattern pb-28">
       {/* Rich Royal Burgundy / Bronze Wishes Header */}
       <MandapamScene variant="wishes" showMotes={false} className="pt-6 pb-8 px-4 text-center">
         <div className="max-w-xl mx-auto">

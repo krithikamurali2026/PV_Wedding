@@ -70,7 +70,7 @@ export function AlbumPage({ guestName = '' }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF4E8] pb-28">
+    <div className="min-h-screen bg-transparent silk-bg-pattern pb-28">
       {/* UPLOAD-FIRST High-Contrast Royal Burgundy Hero */}
       <MandapamScene variant="album" showMotes={false} className="pt-7 pb-9 px-4 text-center">
         <div className="max-w-xl mx-auto">

@@ -128,7 +128,7 @@ function WeddingApp() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF4E8] text-[#2D1418] overflow-x-hidden">
+    <div className="min-h-screen bg-transparent silk-bg-pattern text-[#2A1610] overflow-x-hidden">
       <AnimatePresence>
         {showOpening && (
           <VarmalaOpening
