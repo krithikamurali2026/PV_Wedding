@@ -16,388 +16,486 @@ import { InfoTip } from '../ui/InfoTip.jsx';
 import { haptic } from '../../utils/haptics.js';
 
 /**
- * 5 genuinely UNIQUE live wedding album covers — zero shared arch template,
- * zero "Welcome" text, exact title hierarchy:
- *   Padmini & Venkatramana
- *   Kalyana Vaibhogam
- *   Date + Curated for {Guest}
- * Automatically adapts framing, padding & aspect ratio for Square (1:1) vs A4 (1:1.414)!
+ * Container-query fluid live cover preview — every single one of the 9 themes has its
+ * own unmistakable silhouette, border craft, frame shape, and typography alignment!
+ * Scales mathematically via `cqi` units so text NEVER clips, wraps awkwardly, or touches borders
+ * at any viewport width (mobile card, 3x3 gallery, featured preview, or Step 3 Flipbook).
  */
 function AlbumCoverPreview({ tpl, palette, guestName, formattedDate, format = 'square', compact = false }) {
   const coupleSrc = CONFIG.coupleAssets.finalPortrait || '/couple/couple-final.jpg';
   const isSquare = format !== 'a4';
-  const accent = tpl.id === 'gopuram' && palette?.id === 'maroon' ? '#E2B44A' : palette?.gold || tpl.accent;
-  const primary = tpl.id === 'gopuram' && palette?.id === 'maroon' ? '#9C621C' : palette?.primary || tpl.border;
-  const ink = palette?.ink || tpl.ink;
-  const subInk = palette?.sub || tpl.subInk;
+  const keepGold = tpl.id === 'gopuram' && palette?.id === 'maroon';
+  const keepEmerald = tpl.id === 'peacock' && palette?.id === 'maroon';
+  const keepRose = tpl.id === 'rose' && palette?.id === 'maroon';
+
+  const accent = keepGold ? '#FCE18A' : keepRose ? '#C98E63' : palette?.gold || tpl.accent;
+  const primary = keepGold ? '#B8821D' : keepEmerald ? '#0F5C54' : keepRose ? '#9A3F5B' : palette?.primary || tpl.border;
+  const ink = keepGold ? '#4D2B08' : keepEmerald ? '#0C3B36' : keepRose ? '#5E1E32' : palette?.ink || tpl.ink;
+  const subInk = keepGold ? '#8C5B1A' : keepEmerald ? '#3D6A64' : keepRose ? '#8E5868' : palette?.sub || tpl.subInk;
   const dateText = formattedDate || 'Wednesday, 20 January 2027';
   const curatedText = `Curated for ${guestName || 'Guest'}`;
   const aspectCls = isSquare ? 'aspect-square' : 'aspect-[1/1.414]';
+  const cqStyle = { containerType: 'inline-size' };
 
-  // ── 1. KANJEEVARAM HEIRLOOM — Silk Zari + Double-Gold Octagonal Medallion ──
-  if (tpl.id === 'heirloom') {
+  // ── 1. RADIANT LIQUID-GOLD SRIRANGAM RAJAGOPURAM ──
+  if (tpl.id === 'gopuram') {
     return (
       <div
-        className={`relative w-full ${aspectCls} rounded-2xl overflow-hidden flex flex-col items-center justify-between text-center select-none shadow-lg ${
-          compact ? (isSquare ? 'p-[12%]' : 'py-[13%] px-[11%]') : isSquare ? 'py-[12%] px-[12%]' : 'py-[13%] px-[12%]'
-        }`}
-        style={{
-          backgroundImage: `url(${tpl.coverImg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          border: `2px solid ${accent}`,
-        }}
+        className={`relative w-full ${aspectCls} rounded-2xl overflow-hidden flex flex-col items-center justify-between text-center select-none shadow-lg`}
+        style={{ ...cqStyle, border: `2px solid ${accent}` }}
       >
-        {palette && palette.id !== 'maroon' && (
+        {/* Enhanced liquid-gold sunlit Rajagopuram backdrop */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `url(${tpl.coverImg})`,
+            backgroundSize: 'cover',
+            backgroundPosition: isSquare ? 'center 42%' : 'center 48%',
+            filter: 'brightness(1.08) saturate(1.28) sepia(0.16)',
+          }}
+        />
+        {palette && palette.id !== 'maroon' && palette.id !== 'gold' && (
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
-            style={{ backgroundColor: palette.primary, mixBlendMode: 'color', opacity: 0.72 }}
+            style={{ backgroundColor: palette.primary, mixBlendMode: 'color', opacity: 0.22 }}
           />
         )}
+        {/* Warm champagne-gold sunrise wash — zero muddy dark brown! */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
-          style={{ background: 'radial-gradient(ellipse at 50% 45%, rgba(20,4,10,0.06) 0%, rgba(22,4,10,0.52) 100%)' }}
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(92,48,8,0.58) 0%, rgba(222,166,46,0.16) 24%, rgba(255,226,128,0.12) 52%, rgba(138,82,14,0.34) 76%, rgba(72,36,4,0.82) 100%)',
+          }}
         />
-        <img
-          src="/opening/parts/kolam-diamond-gold.webp"
-          alt=""
+        {/* Double antique liquid-gold frame + corner diamond rosettes */}
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[58%] h-[58%] object-contain opacity-[0.13]"
+          className="pointer-events-none absolute inset-[3%] rounded-[10px]"
+          style={{ border: '1.5px solid #FCE18A', boxShadow: 'inset 0 0 0 3px transparent, inset 0 0 0 4px rgba(255,238,174,0.55)' }}
         />
+        {['top-[2.2%] left-[2.2%]', 'top-[2.2%] right-[2.2%]', 'bottom-[2.2%] left-[2.2%]', 'bottom-[2.2%] right-[2.2%]'].map((pos) => (
+          <span
+            key={pos}
+            aria-hidden="true"
+            className={`pointer-events-none absolute ${pos} w-[3.2cqi] h-[3.2cqi] rotate-45 bg-[#FCE18A] shadow-sm`}
+          />
+        ))}
 
-        <div className="relative z-10 w-full leading-tight">
+        {/* Crowned luminous gold title */}
+        <div className="relative z-10 w-full pt-[8.2%] px-[9%] leading-[1.12]">
           <div
-            className={`font-serif font-bold whitespace-nowrap ${compact ? 'text-[7.8px]' : isSquare ? 'text-[12px]' : 'text-[12.5px]'}`}
-            style={{ color: '#FFE8A3', textShadow: '0 2px 10px rgba(0,0,0,0.85)' }}
+            className="font-serif font-bold whitespace-nowrap"
+            style={{ fontSize: '5.35cqi', color: '#FFF0B2', textShadow: '0 2px 10px rgba(46,20,2,0.9)' }}
           >
             {COUPLE_FULL_TITLE}
           </div>
           <div
-            className={`font-serif italic font-semibold whitespace-nowrap ${compact ? 'text-[5.5px]' : 'text-[8.5px]'}`}
-            style={{ color: '#FCEFC8', textShadow: '0 1px 6px rgba(0,0,0,0.8)' }}
+            className="font-serif italic font-semibold whitespace-nowrap mt-[0.5cqi]"
+            style={{ fontSize: '4.1cqi', color: '#FFF9DF', textShadow: '0 1px 8px rgba(46,20,2,0.88)' }}
           >
             {ALBUM_SUBTITLE}
           </div>
         </div>
 
-        {/* Double-Gold Octagonal Medallion */}
+        {/* Glowing golden sun-halo medallion resting cleanly on lower terrace */}
+        <div className="relative z-10 flex flex-col items-center w-full pb-[6%] px-[6%] gap-[1cqi]">
+          <div className="relative flex items-center justify-center">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute w-[195%] h-[195%] rounded-full"
+              style={{ background: 'radial-gradient(circle, rgba(255,224,122,0.68) 0%, rgba(255,204,84,0) 68%)' }}
+            />
+            <img
+              src="/opening/parts/kolam-round-gold.webp"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute w-[142%] h-[142%] max-w-none object-contain opacity-45"
+            />
+            <div
+              className="relative rounded-full overflow-hidden shadow-2xl"
+              style={{
+                width: isSquare ? '25.5cqi' : '30.5cqi',
+                height: isSquare ? '25.5cqi' : '30.5cqi',
+                border: '2.5px solid #FCE18A',
+                boxShadow: '0 0 0 2px rgba(255,249,223,0.75), 0 8px 20px rgba(56,28,4,0.58)',
+              }}
+            >
+              <img src={coupleSrc} alt={COUPLE_FULL_TITLE} className="w-full h-full object-cover object-top" />
+            </div>
+          </div>
+          {!compact && (
+            <div className="uppercase tracking-[0.12em] whitespace-nowrap mt-[0.6cqi]" style={{ fontSize: '2.4cqi', color: '#FFE89B', textShadow: '0 1px 6px rgba(32,14,2,0.9)' }}>
+              {dateText}
+            </div>
+          )}
+          <div className="font-serif italic truncate max-w-[90%]" style={{ fontSize: compact ? '3.3cqi' : '3.4cqi', color: '#FFF9DF', textShadow: '0 1px 6px rgba(32,14,2,0.9)' }}>
+            {curatedText}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ── 2. KANJEEVARAM SILK (octagon) & MAYURA EMERALD (tall temple arch) ──
+  if (tpl.id === 'heirloom' || tpl.id === 'peacock') {
+    const isPeacock = tpl.id === 'peacock';
+    const shouldTint =
+      palette &&
+      ((tpl.id === 'heirloom' && palette.id !== 'maroon') ||
+        (isPeacock && palette.id !== 'maroon' && palette.id !== 'emerald'));
+    return (
+      <div
+        className={`relative w-full ${aspectCls} rounded-2xl overflow-hidden flex flex-col items-center justify-between text-center select-none shadow-lg`}
+        style={{
+          ...cqStyle,
+          backgroundImage: `url(${tpl.coverImg})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          border: `2px solid ${accent}`,
+          padding: isPeacock
+            ? isSquare
+              ? '14.5% 14%'
+              : '16.5% 14%'
+            : isSquare
+            ? '11.5% 12%'
+            : '13% 12%',
+        }}
+      >
+        {shouldTint && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{ backgroundColor: palette.primary, mixBlendMode: 'color', opacity: 0.7 }}
+          />
+        )}
         <div
-          className={`relative z-10 p-[2.5px] shadow-2xl ${isSquare ? 'w-[42%]' : 'w-[50%]'}`}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'radial-gradient(ellipse at 50% 45%, rgba(10,10,10,0.04) 0%, rgba(14,6,8,0.48) 100%)' }}
+        />
+
+        <div className="relative z-10 w-full leading-[1.12]">
+          <div
+            className="font-serif font-bold whitespace-nowrap"
+            style={{ fontSize: isPeacock ? '4.8cqi' : '5.1cqi', color: '#FFE8A3', textShadow: '0 2px 10px rgba(0,0,0,0.85)' }}
+          >
+            {COUPLE_FULL_TITLE}
+          </div>
+          <div
+            className="font-serif italic font-semibold whitespace-nowrap mt-[0.4cqi]"
+            style={{ fontSize: '3.7cqi', color: '#FCEFC8', textShadow: '0 1px 6px rgba(0,0,0,0.8)' }}
+          >
+            {ALBUM_SUBTITLE}
+          </div>
+        </div>
+
+        {/* Distinct frame: Double-Gold Octagon (Heirloom) vs Tall Gilded Arch (Mayura Emerald) */}
+        <div
+          className="relative z-10 shadow-2xl"
           style={{
-            background: `linear-gradient(155deg, #F8DF8A 0%, ${accent} 50%, #9E6C12 100%)`,
-            clipPath: 'polygon(13% 0%, 87% 0%, 100% 11%, 100% 89%, 87% 100%, 13% 100%, 0% 89%, 0% 11%)',
+            width: isSquare ? '40cqi' : '49cqi',
+            padding: '1.2cqi',
+            background: `linear-gradient(155deg, #FBE498 0%, ${accent} 52%, #9A6810 100%)`,
+            ...(isPeacock
+              ? { borderRadius: '999px 999px 6px 6px' }
+              : { clipPath: 'polygon(13% 0%, 87% 0%, 100% 11%, 100% 89%, 87% 100%, 13% 100%, 0% 89%, 0% 11%)' }),
           }}
         >
           <div
-            className={`w-full overflow-hidden bg-[#FFF9EE] ${isSquare ? 'aspect-[3/3.45]' : 'aspect-[3/3.7]'}`}
+            className="w-full overflow-hidden bg-[#FFF9EE]"
             style={{
-              clipPath: 'polygon(13% 0%, 87% 0%, 100% 11%, 100% 89%, 87% 100%, 13% 100%, 0% 89%, 0% 11%)',
+              aspectRatio: isSquare ? '3 / 3.4' : '3 / 3.7',
+              ...(isPeacock
+                ? { borderRadius: '999px 999px 4px 4px' }
+                : { clipPath: 'polygon(13% 0%, 87% 0%, 100% 11%, 100% 89%, 87% 100%, 13% 100%, 0% 89%, 0% 11%)' }),
             }}
           >
             <img src={coupleSrc} alt={COUPLE_FULL_TITLE} className="w-full h-full object-cover object-top" />
           </div>
         </div>
 
-        <div className="relative z-10 w-full">
-          <div className="w-[40%] h-[1px] mx-auto mb-1" style={{ backgroundColor: `${accent}AA` }} />
-          {!compact ? (
-            <>
-              <div className="text-[5.5px] uppercase tracking-[0.12em] whitespace-nowrap" style={{ color: '#FCEFC8' }}>
-                {dateText}
-              </div>
-              <div className="font-serif italic text-[6.8px] truncate" style={{ color: '#FFE8A3' }}>
-                {curatedText}
-              </div>
-            </>
-          ) : (
-            <div className="font-serif italic text-[4.8px] truncate" style={{ color: '#FFE8A3' }}>
-              {curatedText}
+        <div className="relative z-10 w-full leading-[1.2]">
+          <div className="w-[38%] h-[1px] mx-auto mb-[1cqi]" style={{ backgroundColor: `${accent}AA` }} />
+          {!compact && (
+            <div className="uppercase tracking-[0.12em] whitespace-nowrap" style={{ fontSize: '2.3cqi', color: '#FCEFC8' }}>
+              {dateText}
             </div>
           )}
+          <div className="font-serif italic truncate" style={{ fontSize: compact ? '3.1cqi' : '3.3cqi', color: '#FFE8A3' }}>
+            {curatedText}
+          </div>
         </div>
       </div>
     );
   }
 
-  // ── 2. SRIRANGAM GOLDEN GOPURAM — REAL Rajagopuram + Circular Sun-Halo Medallion ──
-  if (tpl.id === 'gopuram') {
+  // ── 3. LOTUS ROSE SILK — Blush Handmade Paper + Double Rose-Gold Oval Cameo ──
+  if (tpl.id === 'rose') {
     return (
       <div
         className={`relative w-full ${aspectCls} rounded-2xl overflow-hidden flex flex-col items-center justify-between text-center select-none shadow-lg`}
         style={{
-          backgroundImage: `url(${tpl.coverImg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: isSquare ? 'center 44%' : 'center 48%',
-          border: `2px solid ${accent}`,
-        }}
-      >
-        {palette && palette.id !== 'maroon' && palette.id !== 'gold' && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{ backgroundColor: palette.primary, mixBlendMode: 'color', opacity: 0.25 }}
-          />
-        )}
-        {/* Top canopy shadow & bottom plinth shadow — golden Rajagopuram shines 100% clear in center! */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(38,14,4,0.8) 0%, rgba(38,14,4,0.34) 24%, rgba(0,0,0,0) 36%, rgba(0,0,0,0) 62%, rgba(42,18,6,0.56) 78%, rgba(28,10,2,0.9) 100%)',
-          }}
-        />
-        {/* Crisp outer golden hairline */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-[4px] rounded-[11px] border"
-          style={{ borderColor: 'rgba(242, 206, 108, 0.7)' }}
-        />
-
-        {/* Crowned golden title across top crimson silk canopy */}
-        <div className={`relative z-10 w-full leading-tight ${compact ? 'pt-[6%] px-2' : 'pt-[7%] px-3'}`}>
-          <div
-            className={`font-serif font-bold whitespace-nowrap ${compact ? 'text-[7.8px]' : 'text-[12.5px]'}`}
-            style={{ color: '#FFE9A6', textShadow: '0 2px 10px rgba(0,0,0,0.95)' }}
-          >
-            {COUPLE_FULL_TITLE}
-          </div>
-          <div
-            className={`font-serif italic font-semibold whitespace-nowrap ${compact ? 'text-[5.5px]' : 'text-[8.5px]'}`}
-            style={{ color: '#FFF5D8', textShadow: '0 1px 8px rgba(0,0,0,0.9)' }}
-          >
-            {ALBUM_SUBTITLE}
-          </div>
-        </div>
-
-        {/* Lower circular sun-halo medallion resting cleanly on the calm terracotta terrace */}
-        <div className={`relative z-10 flex flex-col items-center w-full ${compact ? 'pb-[5%] gap-0.5' : 'pb-[6%] gap-1'}`}>
-          <div className="relative flex items-center justify-center">
-            <img
-              src="/opening/parts/kolam-round-gold.webp"
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute w-[138%] h-[138%] max-w-none object-contain opacity-30"
-            />
-            <div
-              className={`relative rounded-full overflow-hidden shadow-2xl ${
-                isSquare
-                  ? compact
-                    ? 'w-[28px] h-[28px]'
-                    : 'w-[54px] h-[54px]'
-                  : compact
-                  ? 'w-[34px] h-[34px]'
-                  : 'w-[66px] h-[66px]'
-              }`}
-              style={{ border: `${compact ? 2 : 3}px solid #F3CC64` }}
-            >
-              <img src={coupleSrc} alt={COUPLE_FULL_TITLE} className="w-full h-full object-cover object-top" />
-            </div>
-          </div>
-          {!compact ? (
-            <>
-              <div className="text-[5.4px] uppercase tracking-[0.12em] whitespace-nowrap mt-0.5" style={{ color: '#F9DE96', textShadow: '0 1px 6px rgba(0,0,0,0.9)' }}>
-                {dateText}
-              </div>
-              <div className="font-serif italic text-[6.8px] truncate max-w-[90%]" style={{ color: '#FFF6E5', textShadow: '0 1px 6px rgba(0,0,0,0.9)' }}>
-                {curatedText}
-              </div>
-            </>
-          ) : (
-            <div className="font-serif italic text-[4.8px] truncate max-w-[90%]" style={{ color: '#FFF6E5' }}>
-              {curatedText}
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  }
-
-  // ── 3. MADURAI MALLIPOO — Handmade Cotton Rag + Un-cropped Real Jasmine Garland Window ──
-  if (tpl.id === 'mallipoo') {
-    const titleColor = palette?.id === 'maroon' ? '#174236' : ink;
-    return (
-      <div
-        className={`relative w-full ${aspectCls} rounded-2xl overflow-hidden flex flex-col items-center justify-between text-center select-none shadow-lg ${
-          compact ? 'py-[5%] px-[5%]' : 'py-[5.5%] px-[5%]'
-        }`}
-        style={{ background: 'radial-gradient(circle at 50% 50%, #EFE9DC 0%, #E4DCCB 100%)', border: `2px solid ${accent}` }}
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-[4px] rounded-[11px] border"
-          style={{ borderColor: `${accent}77` }}
-        />
-
-        {/* Deep emerald serif title in top cotton band */}
-        <div className="relative z-10 w-full leading-tight">
-          <div
-            className={`font-serif font-bold whitespace-nowrap ${compact ? 'text-[7.8px]' : 'text-[12px]'}`}
-            style={{ color: titleColor }}
-          >
-            {COUPLE_FULL_TITLE}
-          </div>
-          <div
-            className={`font-serif italic font-semibold whitespace-nowrap ${compact ? 'text-[5.2px]' : 'text-[8px]'}`}
-            style={{ color: primary }}
-          >
-            {ALBUM_SUBTITLE}
-          </div>
-        </div>
-
-        {/* Exact un-cropped 3:4 fresh jasmine garland with portrait inlaid flush inside its gold inner rule */}
-        <div className={`relative z-10 my-auto shadow-[0_3px_12px_rgba(92,72,48,0.14)] ${isSquare ? 'h-[71%] aspect-[3/4]' : 'w-[86%] aspect-[3/4]'}`}>
-          <img
-            src={tpl.coverImg}
-            alt="Madurai Mallipoo Garland"
-            className="w-full h-full object-contain block"
-          />
-          <img
-            src={coupleSrc}
-            alt={COUPLE_FULL_TITLE}
-            className="absolute object-cover object-top"
-            style={{ left: '22.3%', top: '22%', width: '55.4%', height: '56.2%' }}
-          />
-        </div>
-
-        <div className="relative z-10 w-full leading-tight">
-          {!compact ? (
-            <>
-              <div className="text-[5.2px] uppercase tracking-[0.11em] whitespace-nowrap" style={{ color: subInk }}>
-                {dateText}
-              </div>
-              <div className="font-serif italic text-[6.8px] truncate" style={{ color: titleColor }}>
-                {curatedText}
-              </div>
-            </>
-          ) : (
-            <div className="font-serif italic text-[4.8px] truncate" style={{ color: titleColor }}>
-              {curatedText}
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  }
-
-  // ── 4. ROYAL IVORY EDITORIAL — Museum Art-Book + Sharp Rectangular Alabaster Mat ──
-  if (tpl.id === 'editorial') {
-    return (
-      <div
-        className={`relative w-full ${aspectCls} rounded-2xl overflow-hidden flex flex-col items-center justify-between text-center select-none shadow-lg ${
-          compact ? 'py-[11%] px-[11%]' : 'py-[11.5%] px-[11%]'
-        }`}
-        style={{
+          ...cqStyle,
           backgroundImage: `url(${tpl.coverImg})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           border: `2px solid ${accent}`,
+          padding: isSquare ? '16% 16%' : '19% 16%',
         }}
       >
-        <div className="relative z-10 w-full">
-          <div
-            className={`font-serif font-semibold whitespace-nowrap ${compact ? 'text-[7.5px]' : 'text-[11.5px]'}`}
-            style={{ color: ink }}
-          >
+        <div className="relative z-10 w-full leading-[1.12]">
+          <div className="font-serif font-bold whitespace-nowrap" style={{ fontSize: '4.6cqi', color: ink }}>
             {COUPLE_FULL_TITLE}
           </div>
-          <div className="w-[34%] h-[1px] mx-auto my-[2px]" style={{ backgroundColor: accent }} />
-          <div
-            className={`uppercase tracking-[0.2em] whitespace-nowrap ${compact ? 'text-[3.8px]' : 'text-[5.5px]'}`}
-            style={{ color: subInk }}
-          >
+          <div className="font-serif italic font-semibold whitespace-nowrap mt-[0.4cqi]" style={{ fontSize: '3.5cqi', color: primary }}>
             {ALBUM_SUBTITLE}
           </div>
         </div>
 
-        {/* Sharp museum rectangular portrait (NO arch, NO octagon, NO tilt!) */}
         <div
-          className={`relative z-10 bg-white shadow-md ${compact ? 'p-[3px] w-[52%]' : 'p-[5px]'} ${
-            isSquare ? (compact ? 'w-[50%] aspect-[4/4.3]' : 'w-[52%] aspect-[4/4.3]') : 'w-[60%] aspect-[4/5]'
-          }`}
-          style={{ border: `1px solid ${accent}BB` }}
+          className="relative z-10 rounded-full p-[1.3cqi] shadow-xl"
+          style={{
+            width: isSquare ? '38cqi' : '46cqi',
+            aspectRatio: '3 / 3.85',
+            background: `linear-gradient(155deg, #F6DCC8 0%, ${accent} 55%, #9B6443 100%)`,
+          }}
         >
-          <img src={coupleSrc} alt={COUPLE_FULL_TITLE} className="w-full h-full object-cover object-top" />
+          <div className="w-full h-full rounded-full overflow-hidden border border-[#FFF8F6]">
+            <img src={coupleSrc} alt={COUPLE_FULL_TITLE} className="w-full h-full object-cover object-top" />
+          </div>
         </div>
 
-        <div className="relative z-10 w-full leading-tight">
-          {!compact ? (
-            <>
-              <div className="text-[4.8px] uppercase tracking-[0.11em] whitespace-nowrap" style={{ color: subInk }}>
-                {dateText}
-              </div>
-              <div className="font-serif italic text-[6.8px] truncate" style={{ color: ink }}>
-                {curatedText}
-              </div>
-            </>
-          ) : (
-            <div className="font-serif italic text-[4.8px] truncate" style={{ color: subInk }}>
-              {curatedText}
+        <div className="relative z-10 w-full leading-[1.2]">
+          {!compact && (
+            <div className="uppercase tracking-[0.11em] whitespace-nowrap" style={{ fontSize: '2.2cqi', color: subInk }}>
+              {dateText}
             </div>
           )}
+          <div className="font-serif italic font-semibold truncate" style={{ fontSize: compact ? '3.1cqi' : '3.3cqi', color: ink }}>
+            {curatedText}
+          </div>
         </div>
       </div>
     );
   }
 
-  // ── 5. SUNLIT LINEN STORY — Warm Left-Aligned Editorial + Tilted Washi-Taped Polaroid ──
+  // ── 4. REAL INLAID FRAMES: ANGAVASTRAM ZARI & MADURAI MALLIPOO ──
+  if (tpl.id === 'brocade' || tpl.id === 'mallipoo') {
+    const isBrocade = tpl.id === 'brocade';
+    const titleColor = palette?.id === 'maroon' ? (isBrocade ? '#0D4347' : '#174236') : ink;
+    const win = isBrocade
+      ? { left: '28.5%', top: '26.8%', width: '44.3%', height: '48%' }
+      : { left: '22.3%', top: '22%', width: '55.4%', height: '56.2%' };
+    return (
+      <div
+        className={`relative w-full ${aspectCls} rounded-2xl overflow-hidden flex flex-col items-center justify-between text-center select-none shadow-lg`}
+        style={{
+          ...cqStyle,
+          background: isBrocade
+            ? 'radial-gradient(circle at 50% 50%, #F5F2EA 0%, #E5DFD0 100%)'
+            : 'radial-gradient(circle at 50% 50%, #EFE9DC 0%, #E3DBC9 100%)',
+          border: `2px solid ${accent}`,
+          padding: '5.5% 5%',
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-[3%] rounded-[10px] border"
+          style={{ borderColor: `${accent}88` }}
+        />
+
+        <div className="relative z-10 w-full leading-[1.12]">
+          <div className="font-serif font-bold whitespace-nowrap" style={{ fontSize: '5.4cqi', color: titleColor }}>
+            {COUPLE_FULL_TITLE}
+          </div>
+          <div className="font-serif italic font-semibold whitespace-nowrap mt-[0.3cqi]" style={{ fontSize: '3.6cqi', color: primary }}>
+            {ALBUM_SUBTITLE}
+          </div>
+        </div>
+
+        <div className={`relative z-10 my-auto shadow-[0_4px_14px_rgba(72,58,38,0.16)] ${isSquare ? 'h-[70%] aspect-[3/4]' : 'w-[86%] aspect-[3/4]'}`}>
+          <img src={tpl.coverImg} alt={tpl.label} className="w-full h-full object-contain block" />
+          <img
+            src={coupleSrc}
+            alt={COUPLE_FULL_TITLE}
+            className="absolute object-cover object-top"
+            style={win}
+          />
+        </div>
+
+        <div className="relative z-10 w-full leading-[1.2]">
+          {!compact && (
+            <div className="uppercase tracking-[0.11em] whitespace-nowrap" style={{ fontSize: '2.2cqi', color: subInk }}>
+              {dateText}
+            </div>
+          )}
+          <div className="font-serif italic truncate" style={{ fontSize: compact ? '3.1cqi' : '3.3cqi', color: titleColor }}>
+            {curatedText}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ── 5. PATTU KOLAM IVORY — Woven Champagne Silk + Chamfered Gold Frame ──
+  if (tpl.id === 'kolam') {
+    return (
+      <div
+        className={`relative w-full ${aspectCls} rounded-2xl overflow-hidden flex flex-col items-center justify-between text-center select-none shadow-lg`}
+        style={{
+          ...cqStyle,
+          backgroundImage: `url(${tpl.coverImg})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          border: `2px solid ${accent}`,
+          padding: isSquare ? '11% 10%' : '12.5% 10%',
+        }}
+      >
+        <div className="relative z-10 w-full leading-[1.12]">
+          <div className="font-serif font-bold whitespace-nowrap" style={{ fontSize: '5.5cqi', color: ink }}>
+            {COUPLE_FULL_TITLE}
+          </div>
+          <div className="font-serif italic font-semibold whitespace-nowrap mt-[0.4cqi]" style={{ fontSize: '3.6cqi', color: subInk }}>
+            {ALBUM_SUBTITLE}
+          </div>
+        </div>
+
+        <div
+          className="relative z-10 shadow-xl"
+          style={{
+            width: isSquare ? '39cqi' : '48cqi',
+            padding: '1.2cqi',
+            background: 'linear-gradient(145deg, #F1D075 0%, #B8861A 55%, #E7C35E 100%)',
+            clipPath: 'polygon(9% 0%, 91% 0%, 100% 9%, 100% 91%, 91% 100%, 9% 100%, 0% 91%, 0% 9%)',
+          }}
+        >
+          <div
+            className="w-full overflow-hidden bg-[#FFFDF8]"
+            style={{
+              aspectRatio: isSquare ? '3 / 3.35' : '3 / 3.65',
+              clipPath: 'polygon(9% 0%, 91% 0%, 100% 9%, 100% 91%, 91% 100%, 9% 100%, 0% 91%, 0% 9%)',
+            }}
+          >
+            <img src={coupleSrc} alt={COUPLE_FULL_TITLE} className="w-full h-full object-cover object-top" />
+          </div>
+        </div>
+
+        <div className="relative z-10 w-full leading-[1.2]">
+          {!compact && (
+            <div className="uppercase tracking-[0.11em] whitespace-nowrap" style={{ fontSize: '2.2cqi', color: subInk }}>
+              {dateText}
+            </div>
+          )}
+          <div className="font-serif italic font-semibold truncate" style={{ fontSize: compact ? '3.1cqi' : '3.3cqi', color: ink }}>
+            {curatedText}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ── 6. ROYAL IVORY EDITORIAL — Museum Art-Book + Sharp Rectangular Mat ──
+  if (tpl.id === 'editorial') {
+    return (
+      <div
+        className={`relative w-full ${aspectCls} rounded-2xl overflow-hidden flex flex-col items-center justify-between text-center select-none shadow-lg`}
+        style={{
+          ...cqStyle,
+          backgroundImage: `url(${tpl.coverImg})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          border: `2px solid ${accent}`,
+          padding: '11% 10.5%',
+        }}
+      >
+        <div className="relative z-10 w-full leading-[1.15]">
+          <div className="font-serif font-semibold whitespace-nowrap" style={{ fontSize: '5.2cqi', color: ink }}>
+            {COUPLE_FULL_TITLE}
+          </div>
+          <div className="w-[32%] h-[1px] mx-auto my-[0.8cqi]" style={{ backgroundColor: accent }} />
+          <div className="uppercase tracking-[0.22em] whitespace-nowrap" style={{ fontSize: '2.3cqi', color: subInk }}>
+            {ALBUM_SUBTITLE}
+          </div>
+        </div>
+
+        <div
+          className="relative z-10 bg-white shadow-md"
+          style={{
+            width: isSquare ? '48cqi' : '58cqi',
+            aspectRatio: isSquare ? '4 / 4.25' : '4 / 4.95',
+            padding: '1.8cqi',
+            border: `1px solid ${accent}BB`,
+          }}
+        >
+          <img src={coupleSrc} alt={COUPLE_FULL_TITLE} className="w-full h-full object-cover object-top" />
+        </div>
+
+        <div className="relative z-10 w-full leading-[1.2]">
+          {!compact && (
+            <div className="uppercase tracking-[0.11em] whitespace-nowrap" style={{ fontSize: '2.1cqi', color: subInk }}>
+              {dateText}
+            </div>
+          )}
+          <div className="font-serif italic truncate" style={{ fontSize: compact ? '3.1cqi' : '3.3cqi', color: ink }}>
+            {curatedText}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ── 7. SUNLIT LINEN STORY — Left-Aligned Editorial + Tilted Washi-Taped Polaroid ──
   return (
     <div
-      className={`relative w-full ${aspectCls} rounded-2xl overflow-hidden flex items-center justify-between text-left select-none shadow-lg ${
-        compact ? 'p-[8%]' : 'p-[8.5%]'
-      }`}
+      className={`relative w-full ${aspectCls} rounded-2xl overflow-hidden flex items-center justify-between text-left select-none shadow-lg`}
       style={{
+        ...cqStyle,
         backgroundImage: `url(${tpl.coverImg})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         border: `2px solid ${accent}`,
+        padding: '8.5%',
       }}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[5px] rounded-[10px] border border-dashed"
+        className="pointer-events-none absolute inset-[3%] rounded-[10px] border border-dashed"
         style={{ borderColor: `${primary}66` }}
       />
 
-      {/* Left-aligned warm typography tucked into morning sunlight */}
-      <div className={`relative z-10 flex flex-col justify-between h-full ${isSquare ? 'w-[45%]' : 'w-[46%]'}`}>
-        <div className="pt-1 leading-[1.1]">
-          <div className={`font-serif font-bold ${compact ? 'text-[7.2px]' : 'text-[11px]'}`} style={{ color: ink }}>
+      <div className="relative z-10 flex flex-col justify-between h-full w-[45%]">
+        <div className="pt-[3%] leading-[1.08]">
+          <div className="font-serif font-bold" style={{ fontSize: '5cqi', color: ink }}>
             Padmini &amp;
             <br />
             Venkatramana
           </div>
-          <div className={`font-serif italic font-semibold mt-0.5 ${compact ? 'text-[5px]' : 'text-[7.8px]'}`} style={{ color: primary }}>
+          <div className="font-serif italic font-semibold mt-[0.8cqi]" style={{ fontSize: '3.5cqi', color: primary }}>
             {ALBUM_SUBTITLE}
           </div>
-          <div className="w-[38%] h-[1.5px] mt-1.5" style={{ backgroundColor: accent }} />
+          <div className="w-[40%] h-[1.5px] mt-[1.8cqi]" style={{ backgroundColor: accent }} />
         </div>
 
-        <div className="pb-1">
+        <div className="pb-[3%] leading-[1.2]">
           {!compact && (
-            <div className="text-[4.2px] uppercase tracking-[0.06em] leading-tight whitespace-nowrap" style={{ color: subInk }}>
+            <div className="uppercase tracking-[0.06em] whitespace-nowrap" style={{ fontSize: '1.95cqi', color: subInk }}>
               {dateText}
             </div>
           )}
-          <div className={`font-serif italic font-semibold mt-0.5 leading-tight ${compact ? 'text-[4.8px]' : 'text-[6.8px]'}`} style={{ color: ink }}>
+          <div className="font-serif italic font-semibold mt-[0.4cqi]" style={{ fontSize: compact ? '2.9cqi' : '3.2cqi', color: ink }}>
             {curatedText}
           </div>
         </div>
       </div>
 
-      {/* Tilted instant Polaroid pinned with dual translucent gold washi tapes */}
-      <div className={`relative z-10 flex items-center justify-center ${isSquare ? 'w-[51%]' : 'w-[51%]'}`}>
-        <div className={`relative bg-[#FFFDF8] shadow-xl -rotate-3 w-full ${compact ? 'p-[3px] pb-[9px]' : 'p-[5px] pb-[14px]'}`}>
-          <span
-            aria-hidden="true"
-            className="absolute -top-[4px] left-[4px] w-[30%] h-[7px] bg-[#EBCC7A]/90 -rotate-12 rounded-[1px]"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute -top-[4px] right-[4px] w-[30%] h-[7px] bg-[#EBCC7A]/90 rotate-12 rounded-[1px]"
-          />
+      <div className="relative z-10 flex items-center justify-center w-[51%]">
+        <div className="relative bg-[#FFFDF8] shadow-xl -rotate-3 w-full" style={{ padding: '2cqi 2cqi 6cqi' }}>
+          <span aria-hidden="true" className="absolute -top-[1.8cqi] left-[4%] w-[32%] h-[3.2cqi] bg-[#EBCC7A]/90 -rotate-12 rounded-[1px]" />
+          <span aria-hidden="true" className="absolute -top-[1.8cqi] right-[4%] w-[32%] h-[3.2cqi] bg-[#EBCC7A]/90 rotate-12 rounded-[1px]" />
           <div className="aspect-[1/1.08] overflow-hidden bg-[#EFE6D8]">
             <img src={coupleSrc} alt={COUPLE_FULL_TITLE} className="w-full h-full object-cover object-top" />
           </div>
@@ -407,16 +505,16 @@ function AlbumCoverPreview({ tpl, palette, guestName, formattedDate, format = 's
   );
 }
 
-/** Theme-specific inner page frame ornament for the Step 3 live Flipbook preview */
+/** Theme-specific inner spread frame matching all 9 distinct aesthetics */
 function InnerSpreadFrame({ tpl, palette, children, isSquare, pageNum }) {
-  const accent = tpl.id === 'gopuram' && palette?.id === 'maroon' ? '#E2B44A' : palette?.gold || tpl.accent;
-  const primary = tpl.id === 'gopuram' && palette?.id === 'maroon' ? '#9C621C' : palette?.primary || tpl.border;
-  const subInk = tpl.id === 'gopuram' ? '#8A5424' : palette?.sub || tpl.subInk;
-  const aspectCls = isSquare ? 'aspect-square max-w-[295px]' : 'aspect-[1/1.414] max-w-[248px]';
+  const accent = tpl.id === 'gopuram' && palette?.id === 'maroon' ? '#E6B948' : palette?.gold || tpl.accent;
+  const primary = tpl.id === 'gopuram' && palette?.id === 'maroon' ? '#B8821D' : palette?.primary || tpl.border;
+  const subInk = tpl.id === 'gopuram' ? '#8C5B1A' : palette?.sub || tpl.subInk;
+  const aspectCls = isSquare ? 'aspect-square max-w-[300px]' : 'aspect-[1/1.414] max-w-[250px]';
   const isPolaroid = tpl.id === 'polaroid';
   const isGopuram = tpl.id === 'gopuram';
-  const isMallipoo = tpl.id === 'mallipoo';
-  const isHeirloom = tpl.id === 'heirloom';
+  const isFloral = tpl.id === 'mallipoo' || tpl.id === 'rose';
+  const isZari = tpl.id === 'heirloom' || tpl.id === 'peacock' || tpl.id === 'brocade' || tpl.id === 'kolam';
 
   return (
     <motion.div
@@ -432,16 +530,17 @@ function InnerSpreadFrame({ tpl, palette, children, isSquare, pageNum }) {
         border: isPolaroid ? `2px solid ${accent}88` : `2.5px solid ${accent}`,
         backgroundImage: isPolaroid
           ? 'repeating-linear-gradient(0deg, rgba(116,86,56,0.035) 0 1px, transparent 1px 10px), repeating-linear-gradient(90deg, rgba(116,86,56,0.035) 0 1px, transparent 1px 10px)'
+          : isGopuram
+          ? 'radial-gradient(circle at 50% 42%, #FFF9E6 0%, #F7E4B4 100%)'
           : undefined,
       }}
     >
-      {/* Inner theme-specific border layer */}
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-[6px] rounded-[7px] ${isPolaroid ? 'border border-dashed' : 'border'}`}
         style={{
-          borderColor: isHeirloom ? primary : isGopuram ? '#9C621C' : isMallipoo ? `${primary}55` : `${accent}AA`,
-          borderWidth: isHeirloom ? 2 : 1,
+          borderColor: isZari ? primary : isGopuram ? '#B8821D' : isFloral ? `${primary}55` : `${accent}AA`,
+          borderWidth: isZari ? 1.8 : 1,
         }}
       />
 
@@ -451,44 +550,44 @@ function InnerSpreadFrame({ tpl, palette, children, isSquare, pageNum }) {
             src="/opening/parts/kolam-round-gold.webp"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[56%] h-[56%] object-contain opacity-[0.08]"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[56%] h-[56%] object-contain opacity-[0.11]"
           />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-[6px] left-1/2 -translate-x-1/2 w-9 h-2"
-            style={{ backgroundColor: '#9C621C', clipPath: 'polygon(0% 0%, 100% 0%, 50% 100%)' }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-[6px] left-1/2 -translate-x-1/2 w-9 h-2"
-            style={{ backgroundColor: '#9C621C', clipPath: 'polygon(50% 0%, 100% 100%, 0% 100%)' }}
-          />
+          <div aria-hidden="true" className="pointer-events-none absolute top-[6px] left-1/2 -translate-x-1/2 w-9 h-2" style={{ backgroundColor: '#B8821D', clipPath: 'polygon(0% 0%, 100% 0%, 50% 100%)' }} />
+          <div aria-hidden="true" className="pointer-events-none absolute bottom-[6px] left-1/2 -translate-x-1/2 w-9 h-2" style={{ backgroundColor: '#B8821D', clipPath: 'polygon(50% 0%, 100% 100%, 0% 100%)' }} />
         </>
       )}
 
-      {isMallipoo && (
+      {tpl.id === 'kolam' && (
+        <img
+          src="/opening/parts/kolam-diamond-gold.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[54%] h-[54%] object-contain opacity-[0.09]"
+        />
+      )}
+
+      {isFloral && (
         <>
           {['top-[4px] left-[4px]', 'top-[4px] right-[4px]', 'bottom-[4px] left-[4px]', 'bottom-[4px] right-[4px]'].map((pos) => (
             <span
               key={pos}
               aria-hidden="true"
-              className={`pointer-events-none absolute ${pos} w-3 h-3 rounded-full bg-[#FFFDF8] border border-[#3B6E4A]/45 flex items-center justify-center`}
+              className={`pointer-events-none absolute ${pos} w-3 h-3 rounded-full border flex items-center justify-center`}
+              style={{
+                backgroundColor: tpl.id === 'rose' ? '#FBE2E8' : '#FFFDF8',
+                borderColor: tpl.id === 'rose' ? '#9A3F5B66' : '#3B6E4A77',
+              }}
             >
-              <span className="w-1 h-1 rounded-full bg-[#E89AB0]" />
+              <span className="w-1 h-1 rounded-full" style={{ backgroundColor: tpl.id === 'rose' ? '#9A3F5B' : '#E89AB0' }} />
             </span>
           ))}
         </>
       )}
 
-      {isHeirloom && (
+      {isZari && (
         <>
           {['top-[3px] left-[3px]', 'top-[3px] right-[3px]', 'bottom-[3px] left-[3px]', 'bottom-[3px] right-[3px]'].map((pos) => (
-            <span
-              key={pos}
-              aria-hidden="true"
-              className={`pointer-events-none absolute ${pos} w-2.5 h-2.5 rotate-45`}
-              style={{ backgroundColor: accent }}
-            />
+            <span key={pos} aria-hidden="true" className={`pointer-events-none absolute ${pos} w-2.5 h-2.5 rotate-45`} style={{ backgroundColor: accent }} />
           ))}
         </>
       )}
@@ -499,7 +598,7 @@ function InnerSpreadFrame({ tpl, palette, children, isSquare, pageNum }) {
 
       <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-center my-1.5">{children}</div>
 
-      <div className="relative z-10 text-center text-[6.5px] tracking-[0.18em] opacity-80" style={{ color: subInk }}>
+      <div className="relative z-10 text-center text-[6.5px] tracking-[0.18em] opacity-85" style={{ color: subInk }}>
         — {String(pageNum).padStart(2, '0')} —
       </div>
     </motion.div>
@@ -508,9 +607,9 @@ function InnerSpreadFrame({ tpl, palette, children, isSquare, pageNum }) {
 
 export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
   const { t, lang, formattedDate } = useI18n();
-  const [step, setStep] = useState(1); // 1=Pick, 2=Style & Colour, 3=Flipbook Preview & Order, 4=Export
+  const [step, setStep] = useState(1);
   const [selected, setSelected] = useState(() => photos.slice(0, 12));
-  const [templateId, setTemplateId] = useState('heirloom');
+  const [templateId, setTemplateId] = useState('gopuram');
   const [paletteId, setPaletteId] = useState('maroon');
   const [format, setFormat] = useState('square');
   const [flipIdx, setFlipIdx] = useState(0);
@@ -524,7 +623,7 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
   const activePal = ALBUM_PALETTES.find((x) => x.id === paletteId) || ALBUM_PALETTES[0];
   const isSquare = format !== 'a4';
   const spreads = useMemo(() => planSmartSpreads(selected), [selected]);
-  const totalPreviewPages = spreads.length + 3; // Cover + Dedication + Spreads + Closing
+  const totalPreviewPages = spreads.length + 3;
 
   const togglePhoto = (p) => {
     setSelected((prev) => {
@@ -601,37 +700,39 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
     <div className="fixed inset-0 z-[95] bg-black/72 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" onClick={onClose}>
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[92vh] rounded-3xl border-2 flex flex-col overflow-hidden shadow-2xl"
+        className="w-full max-w-3xl max-h-[93vh] rounded-3xl border-2 flex flex-col overflow-hidden shadow-2xl"
         style={{ backgroundColor: 'var(--theme-surface, #FAF4E8)', borderColor: 'var(--theme-gold-muted, #C9921D)' }}
       >
         {/* Header */}
         <div
-          className="px-5 py-3.5 text-[#FAF3E3] flex items-center justify-between"
+          className="px-4 sm:px-6 py-3.5 text-[#FAF3E3] flex items-center justify-between gap-2"
           style={{ background: 'linear-gradient(135deg, var(--theme-header-start, #2A1018) 0%, var(--theme-header-mid, #5A1228) 100%)' }}
         >
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h2 className="font-serif text-xl font-bold text-[#FFE8A3]">Royal Wedding Album Studio</h2>
+              <h2 className="font-serif text-lg sm:text-xl font-bold text-[#FFE8A3] whitespace-nowrap">
+                Royal <span className="hidden sm:inline">Wedding </span>Album Studio
+              </h2>
               <InfoTip
                 tone="dark"
                 size="xs"
                 align="left"
                 title="How to make your album"
-                text="1. Pick your favourite photos. 2. Choose one of 5 unique cover styles, colour, and Square or A4 size. 3. Flip through your live preview. 4. Download as PDF or interactive Flipbook!"
+                text="1. Pick your favourite photos. 2. Choose from 9 royal themes, colour & Square or A4 size. 3. Flip through your live preview. 4. Download as PDF or Flipbook!"
               />
             </div>
-            <p className="text-[11px]" style={{ color: '#FFF6E5' }}>
+            <p className="text-[11px] truncate" style={{ color: '#FFF6E5' }}>
               {COUPLE_FULL_TITLE} · Curated for {guestName || 'Guest'}
             </p>
           </div>
-          <button type="button" onClick={onClose} aria-label={t('common.close')} className="w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center">
+          <button type="button" onClick={onClose} aria-label={t('common.close')} className="w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center shrink-0">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* 4-Step Progress Bar */}
         <div
-          className="grid grid-cols-4 border-b text-[11px] font-semibold"
+          className="grid grid-cols-4 border-b text-[10.5px] sm:text-[11.5px] font-semibold"
           style={{ backgroundColor: 'var(--theme-surface-alt, #F2E7D2)', borderColor: 'var(--theme-border)' }}
         >
           {['1. Pick', '2. Style & Colour', '3. Flipbook', '4. Download'].map((lbl, i) => (
@@ -645,7 +746,7 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
                   if (i === 2) setFlipIdx(0);
                 }
               }}
-              className="py-2.5 text-center transition"
+              className="py-2.5 text-center transition truncate px-1"
               style={
                 step === i + 1
                   ? { backgroundColor: 'var(--theme-primary, #7A1833)', color: '#FFF8EB' }
@@ -657,17 +758,17 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
           ))}
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4">
+        <div className="flex-1 overflow-y-auto p-3.5 sm:p-5">
           {step === 1 && (
             <div>
-              <div className="flex items-center justify-between mb-3 gap-2">
+              <div className="flex flex-wrap items-center justify-between mb-3 gap-2">
                 <span className="text-xs font-semibold flex items-center gap-1.5" style={{ color: 'var(--theme-ink)' }}>
                   {selected.length} / 40 photos selected
                   <InfoTip
                     size="xs"
                     align="left"
                     title="Auto-arranged spreads"
-                    text="Pick as many photos as you like! They automatically arrange into balanced 1, 2, 3, and 4-photo pages with no text clutter under any picture."
+                    text="Pick as many photos as you like! They automatically arrange into balanced 1, 2, 3, and 4-photo pages with zero captions under any picture."
                   />
                 </span>
                 <div className="flex gap-2">
@@ -700,7 +801,7 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
                       className="relative aspect-square rounded-xl overflow-hidden border-2 transition"
                       style={{ borderColor: picked ? 'var(--theme-primary)' : 'transparent' }}
                     >
-                      <img src={p.thumbUrl || p.url} alt="" className="w-full h-full object-cover" />
+                      <img src={p.thumbUrl || p.url} alt="" className="w-full h-full object-cover object-[50%_20%]" />
                       {picked && (
                         <span
                           className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full text-white flex items-center justify-center shadow"
@@ -718,25 +819,24 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
 
           {step === 2 && (
             <div className="space-y-4">
-              {/* Featured Live Cover Preview (dynamically resizes Square vs A4!) */}
-              <div className="rounded-3xl bg-white border p-4 shadow-sm flex flex-col sm:flex-row items-center gap-4" style={{ borderColor: 'var(--theme-border)' }}>
-                <div className={`shrink-0 transition-all duration-300 ${isSquare ? 'w-[228px]' : 'w-[196px]'}`}>
+              {/* Featured Responsive Live Cover Preview */}
+              <div className="rounded-3xl bg-white border p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-center gap-5" style={{ borderColor: 'var(--theme-border)' }}>
+                <div className={`shrink-0 transition-all duration-300 ${isSquare ? 'w-[210px] sm:w-[238px]' : 'w-[180px] sm:w-[200px]'}`}>
                   <AlbumCoverPreview tpl={activeTpl} palette={activePal} guestName={guestName} formattedDate={formattedDate} format={format} />
                 </div>
-                <div className="text-center sm:text-left space-y-2.5 flex-1">
+                <div className="text-center sm:text-left space-y-2.5 flex-1 min-w-0">
                   <span
                     className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider"
                     style={{ backgroundColor: 'var(--theme-soft)', color: 'var(--theme-primary)' }}
                   >
-                    <Eye className="w-3 h-3" /> Live {isSquare ? 'Square' : 'A4'} Cover Preview
+                    <Eye className="w-3 h-3" /> Live {isSquare ? 'Square' : 'A4'} Preview · 9 Themes
                   </span>
-                  <h3 className="font-serif text-2xl font-bold leading-tight" style={{ color: 'var(--theme-ink)' }}>
+                  <h3 className="font-serif text-2xl sm:text-[26px] font-bold leading-tight" style={{ color: 'var(--theme-ink)' }}>
                     {activeTpl.label}
                   </h3>
                   <p className="text-xs leading-relaxed" style={{ color: 'var(--theme-subink)' }}>{activeTpl.desc}</p>
 
-                  {/* Page Size Toggle right next to preview so user sees frames adjust live! */}
-                  <div className="pt-0.5">
+                  <div>
                     <div className="text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: 'var(--theme-ink)' }}>
                       Album Size (Frames Auto-Adjust)
                     </div>
@@ -765,8 +865,7 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
                     </div>
                   </div>
 
-                  {/* Custom Colour Palette Picker */}
-                  <div className="pt-1">
+                  <div className="pt-0.5">
                     <div className="flex items-center justify-center sm:justify-start gap-1.5 text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: 'var(--theme-ink)' }}>
                       <Palette className="w-3 h-3" />
                       <span>Choose Album Colour</span>
@@ -801,8 +900,8 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
                 </div>
               </div>
 
-              {/* All 5 Genuinely Unique Album Cover Themes */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              {/* Symmetrical 3×3 Museum Cover Collection (2-col on narrow phones) */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
                 {ALBUM_TEMPLATES.map((tpl) => {
                   const active = templateId === tpl.id;
                   return (
@@ -814,13 +913,13 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
                         setTemplateId(tpl.id);
                       }}
                       className={`p-2 rounded-2xl border-2 text-left transition flex flex-col ${
-                        active ? 'bg-white shadow-md scale-[1.01]' : 'bg-white/75 hover:bg-white'
+                        active ? 'bg-white shadow-md scale-[1.01]' : 'bg-white/80 hover:bg-white'
                       }`}
                       style={{ borderColor: active ? 'var(--theme-primary)' : 'var(--theme-border)' }}
                     >
                       <AlbumCoverPreview tpl={tpl} palette={activePal} guestName={guestName} formattedDate={formattedDate} format={format} compact />
                       <div className="mt-2 px-0.5 flex items-center justify-between gap-1">
-                        <span className="font-serif text-[12.5px] font-bold leading-tight truncate" style={{ color: 'var(--theme-ink)' }}>
+                        <span className="font-serif text-[12px] sm:text-[13px] font-bold leading-tight truncate" style={{ color: 'var(--theme-ink)' }}>
                           {tpl.label}
                         </span>
                         {active && (
@@ -839,7 +938,6 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
 
           {step === 3 && (
             <div className="space-y-4">
-              {/* Interactive Flipbook Live Spread Preview */}
               <div className="rounded-3xl bg-white border p-4 shadow-sm" style={{ borderColor: 'var(--theme-border)' }}>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold" style={{ color: 'var(--theme-ink)' }}>
@@ -887,11 +985,11 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
                   <AnimatePresence mode="wait">
                     {flipIdx === 0 ? (
                       <motion.div
-                        key={`p-cover-${format}`}
+                        key={`p-cover-${format}-${templateId}`}
                         initial={{ opacity: 0, rotateY: -12 }}
                         animate={{ opacity: 1, rotateY: 0 }}
                         exit={{ opacity: 0 }}
-                        className={isSquare ? 'w-[260px]' : 'w-[218px]'}
+                        className={isSquare ? 'w-[265px]' : 'w-[222px]'}
                       >
                         <AlbumCoverPreview tpl={activeTpl} palette={activePal} guestName={guestName} formattedDate={formattedDate} format={format} />
                       </motion.div>
@@ -913,11 +1011,11 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
                         initial={{ opacity: 0, rotateY: -12 }}
                         animate={{ opacity: 1, rotateY: 0 }}
                         exit={{ opacity: 0 }}
-                        className={`w-full ${isSquare ? 'aspect-square max-w-[295px]' : 'aspect-[1/1.414] max-w-[248px]'} rounded-xl border-2 p-5 flex flex-col items-center justify-center text-center shadow-lg`}
+                        className={`w-full ${isSquare ? 'aspect-square max-w-[300px]' : 'aspect-[1/1.414] max-w-[250px]'} rounded-xl border-2 p-5 flex flex-col items-center justify-center text-center shadow-lg`}
                         style={{
-                          backgroundColor: activeTpl.id === 'heirloom' || activeTpl.id === 'gopuram' ? activePal.deep : activeTpl.bg,
+                          backgroundColor: activeTpl.isDarkCover ? activeTpl.coverColor : activeTpl.bg,
                           borderColor: activePal.gold,
-                          color: activeTpl.id === 'heirloom' || activeTpl.id === 'gopuram' ? '#FFE8A3' : activePal.ink,
+                          color: activeTpl.isDarkCover ? '#FFE8A3' : activePal.ink,
                         }}
                       >
                         <img src="/opening/parts/kolam-round-gold.webp" alt="" className="w-16 h-16 object-contain mb-2 opacity-90" />
@@ -946,7 +1044,7 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
                                     sp.layout === 'trio' && idx === 0 ? 'col-span-2' : ''
                                   }`}
                                   style={{
-                                    border: `1.5px solid ${activeTpl.id === 'gopuram' ? '#D8A438' : activePal.gold}`,
+                                    border: `1.5px solid ${activeTpl.id === 'gopuram' ? '#E6B948' : activePal.gold}`,
                                   }}
                                 >
                                   {isPolaroid && (
@@ -967,7 +1065,6 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
                 </div>
               </div>
 
-              {/* Quick photo order editor */}
               <div className="space-y-2 max-h-44 overflow-y-auto pr-1">
                 {selected.map((p, i) => (
                   <div key={p.id} className="flex items-center gap-2.5 p-2 rounded-xl bg-white border" style={{ borderColor: 'var(--theme-border)' }}>
@@ -1045,7 +1142,7 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
         {/* Footer Controls */}
         {step < 4 && (
           <div
-            className="px-5 py-3 border-t flex items-center justify-between gap-2"
+            className="px-4 sm:px-6 py-3 border-t flex items-center justify-between gap-2"
             style={{ backgroundColor: 'var(--theme-surface-alt)', borderColor: 'var(--theme-border)' }}
           >
             <button

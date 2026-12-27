@@ -9,7 +9,7 @@ export const ALBUM_PALETTES = [
   { id: 'maroon', name: 'Kanjeevaram Maroon', primary: '#7A1833', deep: '#4A0A1C', gold: '#DFB645', soft: '#FBF3E4', ink: '#3B0C19', sub: '#764A32' },
   { id: 'emerald', name: 'Peacock Emerald', primary: '#0F6169', deep: '#08363B', gold: '#E5C158', soft: '#F2FAF8', ink: '#0A3338', sub: '#3E6265' },
   { id: 'gold', name: 'Mysore Sandal Gold', primary: '#8C5C0C', deep: '#4E3206', gold: '#EBC864', soft: '#FCF7E8', ink: '#3B2506', sub: '#72552B' },
-  { id: 'rose', name: 'Madurai Rose Silk', primary: '#8E2D57', deep: '#4F162F', gold: '#EAC2A8', soft: '#FFF6F8', ink: '#461329', sub: '#744256' },
+  { id: 'rose', name: 'Madurai Rose Silk', primary: '#8E2D57', deep: '#4F162F', gold: '#E2B488', soft: '#FFF6F8', ink: '#461329', sub: '#744256' },
   { id: 'indigo', name: 'Srirangam Twilight', primary: '#203A75', deep: '#101F42', gold: '#EED06E', soft: '#F4F7FC', ink: '#122147', sub: '#46567A' },
   { id: 'ivory', name: 'Royal Ivory Pearl', primary: '#6E5835', deep: '#3E301B', gold: '#C99F3D', soft: '#FDFBF6', ink: '#2F2516', sub: '#756750' },
 ];
@@ -17,8 +17,8 @@ export const ALBUM_PALETTES = [
 export const ALBUM_TEMPLATES = [
   {
     id: 'heirloom',
-    label: 'Kanjeevaram Heirloom',
-    desc: 'Woven raw silk zari, double-gold octagonal frame & rekku temple borders',
+    label: 'Kanjeevaram Silk',
+    desc: 'Woven crimson raw silk zari, double-gold octagonal frame & rekku temple borders',
     coverImg: '/album/cover-kanjeevaram.jpg',
     bg: '#FAF3E4',
     coverColor: '#4E0A1D',
@@ -32,23 +32,68 @@ export const ALBUM_TEMPLATES = [
   },
   {
     id: 'gopuram',
-    label: 'Srirangam Gopuram',
-    desc: 'Real golden Rajagopuram over the Kaveri, sunrise halo medallion & sandstone spreads',
+    label: 'Golden Gopuram',
+    desc: 'Luminous liquid-gold Srirangam Rajagopuram over the Kaveri, sunrise halo medallion & golden sandstone spreads',
     coverImg: '/mandapam/mandapam-dawn.jpg',
-    bg: '#FBF3DF',
-    coverColor: '#562B12',
-    coverInk: '#FFE8A3',
-    ink: '#42200D',
-    subInk: '#8A5424',
-    accent: '#D8A438',
-    border: '#9C621C',
-    badge: 'Golden Gopuram',
+    bg: '#FCF2D4',
+    coverColor: '#6B4310',
+    coverInk: '#FFF0B8',
+    ink: '#4D2B08',
+    subInk: '#8C5B1A',
+    accent: '#E6B948',
+    border: '#B8821D',
+    badge: 'Radiant Gold',
     isDarkCover: true,
+  },
+  {
+    id: 'peacock',
+    label: 'Mayura Emerald',
+    desc: 'Hand-embroidered peacock-emerald raw silk hardcover with manga mala gold zari & tall temple arch',
+    coverImg: '/album/cover-peacock.jpg',
+    bg: '#F2F8F6',
+    coverColor: '#0A3E38',
+    coverInk: '#FCE8A4',
+    ink: '#0C3B36',
+    subInk: '#3D6A64',
+    accent: '#DFB64C',
+    border: '#0F5C54',
+    badge: 'Emerald Zari',
+    isDarkCover: true,
+  },
+  {
+    id: 'rose',
+    label: 'Lotus Rose Silk',
+    desc: 'Blush-rose handmade silk-cotton cover with embossed rose-gold lotus vines & oval cameo medallion',
+    coverImg: '/album/cover-lotus-rose.jpg',
+    bg: '#FCF4F5',
+    coverColor: '#F1D9DA',
+    coverInk: '#5E1E32',
+    ink: '#5E1E32',
+    subInk: '#8E5868',
+    accent: '#C98E63',
+    border: '#9A3F5B',
+    badge: 'Blush Cameo',
+    isDarkCover: false,
+  },
+  {
+    id: 'brocade',
+    label: 'Angavastram Zari',
+    desc: 'Photorealistic peacock-teal & antique gold brocade frame laid on handmade cotton paper',
+    coverImg: '/thamboolam/frame-angavastram.jpg',
+    bg: '#F5F2E9',
+    coverColor: '#EDE7DA',
+    coverInk: '#0D4347',
+    ink: '#0D4347',
+    subInk: '#5E584A',
+    accent: '#C89B3C',
+    border: '#0E585D',
+    badge: 'Gold Brocade',
+    isDarkCover: false,
   },
   {
     id: 'mallipoo',
     label: 'Madurai Mallipoo',
-    desc: 'Fresh jasmine garland & rosebud frame on handmade cotton paper with floral corners',
+    desc: 'Fresh jasmine garland & rosebud frame on warm cotton paper with botanical floral corners',
     coverImg: '/thamboolam/frame-mallipoo.jpg',
     bg: '#F8F4EB',
     coverColor: '#EFE9DC',
@@ -61,9 +106,24 @@ export const ALBUM_TEMPLATES = [
     isDarkCover: false,
   },
   {
+    id: 'kolam',
+    label: 'Pattu Kolam Ivory',
+    desc: 'Champagne-ivory woven silk with gold rekku borders, sacred Sikku Kolam & diamond-cut frame',
+    coverImg: '/personal/royal-silk-backdrop.png',
+    bg: '#FBF7ED',
+    coverColor: '#F6EFE0',
+    coverInk: '#5E1629',
+    ink: '#5E1629',
+    subInk: '#7E6440',
+    accent: '#CCA03D',
+    border: '#7A1833',
+    badge: 'Ivory Kolam',
+    isDarkCover: false,
+  },
+  {
     id: 'editorial',
-    label: 'Royal Ivory Editorial',
-    desc: 'Architectural museum art-book with crisp matted frame & embossed gold hairlines',
+    label: 'Royal Editorial',
+    desc: 'Architectural museum art-book with crisp rectangular alabaster mat & embossed gold hairlines',
     coverImg: '/album/cover-editorial.jpg',
     bg: '#FDFBF6',
     coverColor: '#F4EFE4',
@@ -72,13 +132,13 @@ export const ALBUM_TEMPLATES = [
     subInk: '#76644E',
     accent: '#C29D48',
     border: '#C9B382',
-    badge: 'Museum Art-Book',
+    badge: 'Art-Book',
     isDarkCover: false,
   },
   {
     id: 'polaroid',
-    label: 'Sunlit Linen Story',
-    desc: 'Oatmeal woven linen, sunlit shadows, tilted instant prints & gold washi tape',
+    label: 'Sunlit Linen',
+    desc: 'Oatmeal woven linen, morning shadows, tilted instant prints & translucent gold washi tape',
     coverImg: '/album/cover-linen.jpg',
     bg: '#F4ECE0',
     coverColor: '#E5DAC8',
@@ -96,17 +156,20 @@ function resolvePalette(templateId, paletteId) {
   const tpl = ALBUM_TEMPLATES.find((t) => t.id === templateId) || ALBUM_TEMPLATES[0];
   const pal = ALBUM_PALETTES.find((p) => p.id === paletteId);
   if (!pal) return { ...tpl, paletteName: 'Classic', tintHex: tpl.border, paletteId: 'default' };
+  const keepGold = tpl.id === 'gopuram' && pal.id === 'maroon';
+  const keepEmerald = tpl.id === 'peacock' && pal.id === 'maroon';
+  const keepRose = tpl.id === 'rose' && pal.id === 'maroon';
   return {
     ...tpl,
     paletteId: pal.id,
     paletteName: pal.name,
-    accent: tpl.id === 'gopuram' && pal.id === 'maroon' ? '#E2B44A' : pal.gold,
-    border: tpl.id === 'gopuram' && pal.id === 'maroon' ? '#9C621C' : pal.primary,
+    accent: keepGold ? '#E6B948' : keepRose ? '#C98E63' : pal.gold,
+    border: keepGold ? '#B8821D' : keepEmerald ? '#0F5C54' : keepRose ? '#9A3F5B' : pal.primary,
     tintHex: pal.primary,
     bg: tpl.id === 'editorial' ? '#FDFBF6' : tpl.bg,
-    ink: tpl.id === 'gopuram' ? '#42200D' : tpl.id === 'mallipoo' && pal.id === 'maroon' ? '#174236' : pal.ink,
-    subInk: tpl.id === 'gopuram' ? '#8A5424' : pal.sub,
-    coverColor: pal.deep,
+    ink: keepGold ? '#4D2B08' : keepEmerald ? '#0C3B36' : keepRose ? '#5E1E32' : tpl.id === 'mallipoo' && pal.id === 'maroon' ? '#174236' : pal.ink,
+    subInk: keepGold ? '#8C5B1A' : keepEmerald ? '#3D6A64' : keepRose ? '#8E5868' : pal.sub,
+    coverColor: keepGold ? '#6B4310' : keepEmerald ? '#0A3E38' : pal.deep,
   };
 }
 
@@ -207,50 +270,43 @@ function drawTempleCornice(ctx, cx, y, dir, width, gold, stone) {
   ctx.fillStyle = stone;
   ctx.beginPath();
   ctx.moveTo(-width * 0.5, 0);
-  ctx.lineTo(-width * 0.34, 9);
-  ctx.lineTo(-width * 0.22, 9);
-  ctx.lineTo(-width * 0.12, 18);
-  ctx.lineTo(0, 26);
-  ctx.lineTo(width * 0.12, 18);
-  ctx.lineTo(width * 0.22, 9);
-  ctx.lineTo(width * 0.34, 9);
+  ctx.lineTo(-width * 0.34, 8);
+  ctx.lineTo(-width * 0.22, 8);
+  ctx.lineTo(-width * 0.12, 16);
+  ctx.lineTo(0, 22);
+  ctx.lineTo(width * 0.12, 16);
+  ctx.lineTo(width * 0.22, 8);
+  ctx.lineTo(width * 0.34, 8);
   ctx.lineTo(width * 0.5, 0);
   ctx.closePath();
   ctx.fill();
   ctx.fillStyle = gold;
   ctx.beginPath();
-  ctx.arc(0, 10, 4.2, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.arc(-width * 0.24, 4, 2.4, 0, Math.PI * 2);
-  ctx.arc(width * 0.24, 4, 2.4, 0, Math.PI * 2);
+  ctx.arc(0, 9, 4, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 }
 
-function drawJasmineRosette(ctx, cx, cy, scale = 1) {
+function drawJasmineRosette(ctx, cx, cy, scale = 1, petalColor = '#FFFDF8', centerColor = '#E89AB0') {
   ctx.save();
   ctx.translate(cx, cy);
   ctx.scale(scale, scale);
-  // Subtle green leaves
   ctx.fillStyle = '#3B6E4A';
   ctx.beginPath();
   ctx.ellipse(-14, 5, 12, 4.8, -0.45, 0, Math.PI * 2);
   ctx.ellipse(14, -5, 12, 4.8, -0.45, 0, Math.PI * 2);
-  ctx.ellipse(-4, -14, 10, 4.2, -1.25, 0, Math.PI * 2);
   ctx.fill();
-  // Five white jasmine petals
   for (let p = 0; p < 5; p++) {
     const a = (p / 5) * Math.PI * 2 - Math.PI / 2;
-    ctx.fillStyle = '#FFFDF8';
-    ctx.strokeStyle = 'rgba(195,180,150,0.45)';
+    ctx.fillStyle = petalColor;
+    ctx.strokeStyle = 'rgba(180,150,130,0.4)';
     ctx.lineWidth = 0.8;
     ctx.beginPath();
     ctx.ellipse(Math.cos(a) * 6.8, Math.sin(a) * 6.8, 6.4, 4, a, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
   }
-  ctx.fillStyle = '#E89AB0';
+  ctx.fillStyle = centerColor;
   ctx.beginPath();
   ctx.arc(0, 0, 3.3, 0, Math.PI * 2);
   ctx.fill();
@@ -272,54 +328,78 @@ function traceOctagon(ctx, x, y, w, h, cutRatio = 0.13) {
   ctx.closePath();
 }
 
-function drawInteriorThemeBorder(ctx, w, h, tpl, kolamRound = null) {
+function traceArch(ctx, x, y, w, h) {
+  const r = Math.min(w / 2, h * 0.44);
+  ctx.beginPath();
+  ctx.moveTo(x, y + h);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x + w / 2, y - r * 0.35, x + w, y + r);
+  ctx.lineTo(x + w, y + h);
+  ctx.closePath();
+}
+
+function drawInteriorThemeBorder(ctx, w, h, tpl, kolamRound = null, kolamDiamond = null) {
   ctx.save();
   const gold = tpl.accent;
   const edge = tpl.border;
   const m = Math.round(Math.min(w, h) * 0.028);
 
-  if (tpl.id === 'heirloom') {
-    // Rich Kanjeevaram double zari border + woven rekku temple triangles along all 4 sides
+  if (tpl.id === 'heirloom' || tpl.id === 'peacock' || tpl.id === 'brocade') {
     ctx.strokeStyle = edge;
-    ctx.lineWidth = 8;
+    ctx.lineWidth = 7;
     ctx.strokeRect(m, m, w - m * 2, h - m * 2);
     ctx.strokeStyle = gold;
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 2.6;
     ctx.strokeRect(m + 14, m + 14, w - (m + 14) * 2, h - (m + 14) * 2);
-    ctx.globalAlpha = 0.36;
-    drawRekkuStrip(ctx, m + 20, m + 16, w - (m + 20) * 2, true, edge, 22, 9);
-    drawRekkuStrip(ctx, m + 20, h - m - 16, w - (m + 20) * 2, true, edge, 22, -9);
-    drawRekkuStrip(ctx, m + 16, m + 20, h - (m + 20) * 2, false, edge, 22, 9);
-    drawRekkuStrip(ctx, w - m - 16, m + 20, h - (m + 20) * 2, false, edge, 22, -9);
+    ctx.globalAlpha = 0.34;
+    drawRekkuStrip(ctx, m + 20, m + 16, w - (m + 20) * 2, true, edge, 22, 8);
+    drawRekkuStrip(ctx, m + 20, h - m - 16, w - (m + 20) * 2, true, edge, 22, -8);
+    drawRekkuStrip(ctx, m + 16, m + 20, h - (m + 20) * 2, false, edge, 22, 8);
+    drawRekkuStrip(ctx, w - m - 16, m + 20, h - (m + 20) * 2, false, edge, 22, -8);
     ctx.globalAlpha = 1;
     drawOrnateCorner(ctx, m + 14, m + 14, 1, 1, gold, 44);
     drawOrnateCorner(ctx, w - m - 14, m + 14, -1, 1, gold, 44);
     drawOrnateCorner(ctx, m + 14, h - m - 14, 1, -1, gold, 44);
     drawOrnateCorner(ctx, w - m - 14, h - m - 14, -1, -1, gold, 44);
   } else if (tpl.id === 'gopuram') {
-    // Soft golden mandala watermark centered in warm sandstone page
+    // Rich radiant golden sandstone page glow
+    const g = ctx.createRadialGradient(w / 2, h * 0.42, 40, w / 2, h / 2, h * 0.72);
+    g.addColorStop(0, 'rgba(255, 245, 210, 0.75)');
+    g.addColorStop(1, 'rgba(232, 194, 108, 0.25)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
     if (kolamRound) {
       ctx.save();
-      ctx.globalAlpha = 0.055;
-      const ks = Math.min(w, h) * 0.52;
+      ctx.globalAlpha = 0.08;
+      const ks = Math.min(w, h) * 0.54;
       ctx.drawImage(kolamRound, (w - ks) / 2, (h - ks) / 2, ks, ks);
       ctx.restore();
     }
-    // Carved Srirangam sandstone pilaster border + stepped temple cornice crests
-    ctx.strokeStyle = '#9C621C';
+    ctx.strokeStyle = '#B8821D';
     ctx.lineWidth = 6;
     ctx.strokeRect(m, m, w - m * 2, h - m * 2);
-    ctx.strokeStyle = gold;
-    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = '#F2CA5E';
+    ctx.lineWidth = 2.6;
     ctx.strokeRect(m + 14, m + 14, w - (m + 14) * 2, h - (m + 14) * 2);
-    drawTempleCornice(ctx, w / 2, m + 1, 1, 128, gold, '#9C621C');
-    drawTempleCornice(ctx, w / 2, h - m - 1, -1, 128, gold, '#9C621C');
-    drawOrnateCorner(ctx, m + 14, m + 14, 1, 1, '#9C621C', 36);
-    drawOrnateCorner(ctx, w - m - 14, m + 14, -1, 1, '#9C621C', 36);
-    drawOrnateCorner(ctx, m + 14, h - m - 14, 1, -1, '#9C621C', 36);
-    drawOrnateCorner(ctx, w - m - 14, h - m - 14, -1, -1, '#9C621C', 36);
+    drawTempleCornice(ctx, w / 2, m + 1, 1, 118, '#F2CA5E', '#B8821D');
+    drawTempleCornice(ctx, w / 2, h - m - 1, -1, 118, '#F2CA5E', '#B8821D');
+    drawOrnateCorner(ctx, m + 14, m + 14, 1, 1, '#B8821D', 38);
+    drawOrnateCorner(ctx, w - m - 14, m + 14, -1, 1, '#B8821D', 38);
+    drawOrnateCorner(ctx, m + 14, h - m - 14, 1, -1, '#B8821D', 38);
+    drawOrnateCorner(ctx, w - m - 14, h - m - 14, -1, -1, '#B8821D', 38);
+  } else if (tpl.id === 'rose') {
+    ctx.strokeStyle = '#C98E63';
+    ctx.lineWidth = 2.4;
+    ctx.strokeRect(m + 4, m + 4, w - (m + 4) * 2, h - (m + 4) * 2);
+    ctx.strokeStyle = '#9A3F5B33';
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(m + 16, m + 16, w - (m + 16) * 2, h - (m + 16) * 2);
+    drawJasmineRosette(ctx, m + 22, m + 22, 1.15, '#FBE2E8', '#9A3F5B');
+    drawJasmineRosette(ctx, w - m - 22, m + 22, 1.15, '#FBE2E8', '#9A3F5B');
+    drawJasmineRosette(ctx, m + 22, h - m - 22, 1.15, '#FBE2E8', '#9A3F5B');
+    drawJasmineRosette(ctx, w - m - 22, h - m - 22, 1.15, '#FBE2E8', '#9A3F5B');
   } else if (tpl.id === 'mallipoo') {
-    // Handmade cotton rag gold rule + sage botanical hairline + fresh jasmine corner rosettes
     ctx.strokeStyle = gold;
     ctx.lineWidth = 2.8;
     ctx.strokeRect(m + 4, m + 4, w - (m + 4) * 2, h - (m + 4) * 2);
@@ -330,8 +410,22 @@ function drawInteriorThemeBorder(ctx, w, h, tpl, kolamRound = null) {
     drawJasmineRosette(ctx, w - m - 22, m + 22, 1.15);
     drawJasmineRosette(ctx, m + 22, h - m - 22, 1.15);
     drawJasmineRosette(ctx, w - m - 22, h - m - 22, 1.15);
+  } else if (tpl.id === 'kolam') {
+    if (kolamDiamond) {
+      ctx.save();
+      ctx.globalAlpha = 0.08;
+      const ks = Math.min(w, h) * 0.52;
+      ctx.drawImage(kolamDiamond, (w - ks) / 2, (h - ks) / 2, ks, ks);
+      ctx.restore();
+    }
+    ctx.strokeStyle = '#CCA03D';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(m + 4, m + 4, w - (m + 4) * 2, h - (m + 4) * 2);
+    ctx.globalAlpha = 0.45;
+    drawRekkuStrip(ctx, m + 18, m + 6, w - (m + 18) * 2, true, '#CCA03D', 18, 7);
+    drawRekkuStrip(ctx, m + 18, h - m - 6, w - (m + 18) * 2, true, '#CCA03D', 18, -7);
+    ctx.globalAlpha = 1;
   } else if (tpl.id === 'editorial') {
-    // Ultra-clean architectural double hairline museum border
     ctx.strokeStyle = gold;
     ctx.lineWidth = 1.8;
     ctx.strokeRect(m + 6, m + 6, w - (m + 6) * 2, h - (m + 6) * 2);
@@ -343,7 +437,6 @@ function drawInteriorThemeBorder(ctx, w, h, tpl, kolamRound = null) {
     drawOrnateCorner(ctx, m + 6, h - m - 6, 1, -1, gold, 24);
     drawOrnateCorner(ctx, w - m - 6, h - m - 6, -1, -1, gold, 24);
   } else {
-    // Sunlit linen scrapbook stitched thread border
     ctx.strokeStyle = `${edge}66`;
     ctx.lineWidth = 2.4;
     ctx.setLineDash([12, 9]);
@@ -360,13 +453,16 @@ function drawCoverImage(ctx, img, x, y, boxW, boxH, mode = 'rect', yAlign = 0.2)
   ctx.save();
   if (mode === 'octagon') {
     traceOctagon(ctx, x, y, boxW, boxH, 0.13);
+  } else if (mode === 'arch') {
+    traceArch(ctx, x, y, boxW, boxH);
+  } else if (mode === 'oval') {
+    ctx.beginPath();
+    ctx.ellipse(x + boxW / 2, y + boxH / 2, boxW / 2, boxH / 2, 0, 0, Math.PI * 2);
+    ctx.closePath();
   } else if (mode === 'circle') {
     ctx.beginPath();
     ctx.arc(x + boxW / 2, y + boxH / 2, Math.min(boxW, boxH) / 2, 0, Math.PI * 2);
     ctx.closePath();
-  } else if (mode === 'rounded') {
-    ctx.beginPath();
-    ctx.roundRect(x, y, boxW, boxH, 16);
   } else {
     ctx.beginPath();
     ctx.rect(x, y, boxW, boxH);
@@ -417,7 +513,7 @@ function drawPageHeader(ctx, w, h, tpl, isSquare) {
   ctx.fillStyle = tpl.subInk;
   ctx.font = `600 ${Math.round(w * (isSquare ? 0.0155 : 0.0145))}px "Inter", sans-serif`;
   ctx.fillText(`${COUPLE_FULL_TITLE.toUpperCase()}   ·   ${ALBUM_SUBTITLE.toUpperCase()}`, w / 2, y);
-  ctx.strokeStyle = `${tpl.accent}77`;
+  ctx.strokeStyle = `${tpl.accent}88`;
   ctx.lineWidth = 1.2;
   const lineW = Math.round(w * 0.14);
   ctx.beginPath();
@@ -430,24 +526,18 @@ function drawPageHeader(ctx, w, h, tpl, isSquare) {
 function drawPageFooter(ctx, w, h, tpl, pageNum, isSquare, isDark = false) {
   ctx.save();
   ctx.textAlign = 'center';
-  ctx.fillStyle = isDark ? 'rgba(252,233,168,0.82)' : tpl.subInk;
+  ctx.fillStyle = isDark ? 'rgba(252,233,168,0.85)' : tpl.subInk;
   ctx.font = `600 ${Math.round(w * (isSquare ? 0.015 : 0.014))}px "Inter", sans-serif`;
-  const folio = String(pageNum).padStart(2, '0');
   const y = h - Math.round(h * (isSquare ? 0.068 : 0.056));
-  ctx.fillText(`—  ${folio}  —`, w / 2, y);
+  ctx.fillText(`—  ${String(pageNum).padStart(2, '0')}  —`, w / 2, y);
   ctx.restore();
 }
 
-/**
- * Pure photo frame renderer — ZERO captions, ZERO filenames underneath any photo!
- * Adapts mat thickness, bevel & styling to match each of the 5 unique themes.
- */
 function drawFramedPhotoSlot(ctx, img, bx, by, boxW, boxH, tpl, rot = 0) {
   ctx.save();
   const isPolaroid = tpl.id === 'polaroid';
   const isEditorial = tpl.id === 'editorial';
-  const isHeirloom = tpl.id === 'heirloom';
-  const isGopuram = tpl.id === 'gopuram';
+  const isGoldDouble = tpl.id === 'heirloom' || tpl.id === 'gopuram' || tpl.id === 'peacock' || tpl.id === 'brocade';
 
   if (rot !== 0) {
     ctx.translate(bx + boxW / 2, by + boxH / 2);
@@ -459,7 +549,6 @@ function drawFramedPhotoSlot(ctx, img, bx, by, boxW, boxH, tpl, rot = 0) {
   const mat = isPolaroid ? 16 : isEditorial ? 14 : 11;
   const botMat = isPolaroid ? 26 : mat;
 
-  // Soft realistic gallery shadow beneath photo print
   ctx.shadowColor = isPolaroid ? 'rgba(42,24,12,0.22)' : 'rgba(42,20,10,0.14)';
   ctx.shadowBlur = isPolaroid ? 24 : 18;
   ctx.shadowOffsetY = isPolaroid ? 10 : 6;
@@ -467,26 +556,20 @@ function drawFramedPhotoSlot(ctx, img, bx, by, boxW, boxH, tpl, rot = 0) {
   ctx.fillRect(bx - mat, by - mat, boxW + mat * 2, boxH + mat + botMat);
   ctx.shadowColor = 'transparent';
 
-  if (isHeirloom || isGopuram) {
-    // Double antique-gold bevel mat border
+  if (isGoldDouble) {
     ctx.strokeStyle = tpl.accent;
     ctx.lineWidth = 2.6;
     ctx.strokeRect(bx - mat, by - mat, boxW + mat * 2, boxH + mat + botMat);
-    ctx.strokeStyle = isGopuram ? '#9C621C66' : `${tpl.border}55`;
+    ctx.strokeStyle = tpl.id === 'gopuram' ? '#B8821D77' : `${tpl.border}55`;
     ctx.lineWidth = 1.2;
     ctx.strokeRect(bx - mat - 6, by - mat - 6, boxW + (mat + 6) * 2, boxH + (mat + 6) + botMat + 6);
-  } else if (isEditorial) {
-    ctx.strokeStyle = `${tpl.accent}AA`;
-    ctx.lineWidth = 1.4;
-    ctx.strokeRect(bx - mat - 3, by - mat - 3, boxW + (mat + 3) * 2, boxH + (mat + 3) + botMat + 3);
   } else if (!isPolaroid) {
-    // Mallipoo gentle gold inner rule
     ctx.strokeStyle = `${tpl.accent}CC`;
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.5;
     ctx.strokeRect(bx - mat + 2, by - mat + 2, boxW + (mat - 2) * 2, boxH + (mat - 2) + botMat - 2);
   }
 
-  drawCoverImage(ctx, img, bx, by, boxW, boxH, 'rect', 0.28);
+  drawCoverImage(ctx, img, bx, by, boxW, boxH, 'rect', 0.2);
 
   if (isPolaroid) {
     drawWashiTape(ctx, bx + boxW / 2, by - mat, Math.min(116, boxW * 0.34), 24, rot >= 0 ? -0.09 : 0.09);
@@ -494,10 +577,6 @@ function drawFramedPhotoSlot(ctx, img, bx, by, boxW, boxH, tpl, rot = 0) {
   ctx.restore();
 }
 
-/**
- * Smart automatic spread planner — arranges 3 to 50+ photos into varied,
- * balanced museum spreads (single hero, paired duo, asymmetric trio, quad gallery)!
- */
 export function planSmartSpreads(photos = []) {
   const spreads = [];
   let i = 0;
@@ -534,27 +613,109 @@ export function planSmartSpreads(photos = []) {
 }
 
 /**
- * Renders 5 genuinely UNIQUE royal wedding album covers — NO "Welcome" text!
+ * Renders 9 genuinely UNIQUE royal wedding album covers — ZERO "Welcome" text!
  * Exact title hierarchy on every cover:
  *   1. Padmini & Venkatramana
  *   2. Kalyana Vaibhogam
  *   3. Date + Curated for {Guest}
- * Automatically adjusts borders, portrait size & alignment for BOTH Square (1:1) & A4 (1:1.414)!
  */
 function renderCoverToCanvas(ctx, pw, ph, tpl, assets, compiledBy, formattedDate, isSquare) {
   const { coupleImg, coverBg, kolamRound, kolamDiamond } = assets;
   const displayDate = (formattedDate || 'Wednesday, 20 January 2027').toUpperCase();
   const curatedText = `Curated for ${compiledBy || 'Guest'}`;
 
-  if (tpl.id === 'heirloom') {
-    // ── THEME 1: KANJEEVARAM HEIRLOOM — Silk Zari + Double-Gold Octagonal Medallion ──
-    if (coverBg) {
-      drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', 0.5);
-    } else {
-      ctx.fillStyle = tpl.coverColor;
-      ctx.fillRect(0, 0, pw, ph);
+  if (tpl.id === 'gopuram') {
+    // ── RADIANT LIQUID-GOLD SRIRANGAM RAJAGOPURAM ──
+    ctx.save();
+    ctx.filter = 'brightness(1.08) saturate(1.28) sepia(0.16)';
+    if (coverBg) drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', isSquare ? 0.42 : 0.48);
+    ctx.restore();
+
+    // Soft golden sunrise shimmer across sky & horizon (NO muddy dark brown!)
+    const goldWash = ctx.createLinearGradient(0, 0, 0, ph);
+    goldWash.addColorStop(0, 'rgba(92, 48, 8, 0.56)');
+    goldWash.addColorStop(0.24, 'rgba(222, 166, 46, 0.14)');
+    goldWash.addColorStop(0.5, 'rgba(255, 226, 128, 0.12)');
+    goldWash.addColorStop(0.75, 'rgba(138, 82, 14, 0.34)');
+    goldWash.addColorStop(1, 'rgba(72, 36, 4, 0.78)');
+    ctx.fillStyle = goldWash;
+    ctx.fillRect(0, 0, pw, ph);
+
+    // Double antique liquid-gold border + corner diamonds
+    ctx.strokeStyle = '#FCE18A';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(20, 20, pw - 40, ph - 40);
+    ctx.strokeStyle = 'rgba(255, 238, 174, 0.72)';
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(32, 32, pw - 64, ph - 64);
+
+    // Crowned Tanjore gold title
+    ctx.textAlign = 'center';
+    ctx.shadowColor = 'rgba(46, 20, 2, 0.85)';
+    ctx.shadowBlur = 18;
+    ctx.fillStyle = '#FFF0B2';
+    ctx.font = `700 ${Math.round(pw * (isSquare ? 0.05 : 0.054))}px "Cormorant Garamond", serif`;
+    ctx.fillText(COUPLE_FULL_TITLE, pw / 2, ph * (isSquare ? 0.125 : 0.11));
+    ctx.fillStyle = '#FFF9DF';
+    ctx.font = `italic 600 ${Math.round(pw * (isSquare ? 0.036 : 0.04))}px "Cormorant Garamond", serif`;
+    ctx.fillText(ALBUM_SUBTITLE, pw / 2, ph * (isSquare ? 0.17 : 0.15));
+    ctx.shadowBlur = 0;
+
+    // Glowing golden sun-halo medallion resting cleanly on lower terrace
+    const d = Math.round(isSquare ? pw * 0.265 : pw * 0.31);
+    const cx = pw / 2;
+    const cy = ph * (isSquare ? 0.725 : 0.755);
+
+    const halo = ctx.createRadialGradient(cx, cy, d * 0.35, cx, cy, d * 0.92);
+    halo.addColorStop(0, 'rgba(255, 224, 122, 0.65)');
+    halo.addColorStop(1, 'rgba(255, 204, 84, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(cx, cy, d * 0.92, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (kolamRound) {
+      ctx.save();
+      ctx.globalAlpha = 0.42;
+      ctx.drawImage(kolamRound, cx - d * 0.72, cy - d * 0.72, d * 1.44, d * 1.44);
+      ctx.restore();
     }
-    if (tpl.tintHex && tpl.tintHex !== '#7A1833') {
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(66, 36, 4, 0.62)';
+    ctx.shadowBlur = 28;
+    ctx.fillStyle = '#FCE18A';
+    ctx.beginPath();
+    ctx.arc(cx, cy, d / 2 + 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.strokeStyle = '#FFF9DF';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, d / 2 + 3, 0, Math.PI * 2);
+    ctx.stroke();
+
+    drawCoverImage(ctx, coupleImg, cx - d / 2, cy - d / 2, d, d, 'circle', 0.14);
+
+    ctx.shadowColor = 'rgba(32, 14, 2, 0.85)';
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = '#FFE89B';
+    ctx.font = `600 ${Math.round(pw * 0.017)}px "Inter", sans-serif`;
+    ctx.fillText(displayDate, pw / 2, ph * (isSquare ? 0.905 : 0.908));
+    ctx.fillStyle = '#FFF9DF';
+    ctx.font = `italic 500 ${Math.round(pw * 0.024)}px "Cormorant Garamond", serif`;
+    ctx.fillText(curatedText, pw / 2, ph * (isSquare ? 0.945 : 0.94));
+    ctx.shadowBlur = 0;
+    return;
+  }
+
+  if (tpl.id === 'heirloom' || tpl.id === 'peacock') {
+    // ── SILK ZARI (CRIMSON OCTAGON vs EMERALD TEMPLE ARCH) ──
+    const isPeacock = tpl.id === 'peacock';
+    if (coverBg) drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', 0.5);
+    const defaultTint = isPeacock ? '#0F5C54' : '#7A1833';
+    if (tpl.tintHex && tpl.tintHex !== defaultTint && !(isPeacock && tpl.paletteId === 'maroon')) {
       ctx.save();
       ctx.globalCompositeOperation = 'color';
       ctx.fillStyle = tpl.tintHex;
@@ -563,164 +724,101 @@ function renderCoverToCanvas(ctx, pw, ph, tpl, assets, compiledBy, formattedDate
       ctx.restore();
     }
     const ov = ctx.createRadialGradient(pw / 2, ph * 0.45, 50, pw / 2, ph / 2, ph * 0.78);
-    ov.addColorStop(0, 'rgba(20,4,10,0.06)');
-    ov.addColorStop(1, 'rgba(22,4,10,0.52)');
+    ov.addColorStop(0, 'rgba(10,10,10,0.04)');
+    ov.addColorStop(1, 'rgba(10,6,8,0.46)');
     ctx.fillStyle = ov;
     ctx.fillRect(0, 0, pw, ph);
-
-    if (kolamDiamond) {
-      ctx.save();
-      ctx.globalAlpha = 0.13;
-      const ks = Math.min(pw, ph) * 0.58;
-      ctx.drawImage(kolamDiamond, (pw - ks) / 2, (ph - ks) / 2, ks, ks);
-      ctx.restore();
-    }
 
     ctx.textAlign = 'center';
     ctx.shadowColor = 'rgba(0,0,0,0.82)';
     ctx.shadowBlur = 16;
     ctx.fillStyle = '#FFE8A3';
-    ctx.font = `700 ${Math.round(pw * (isSquare ? 0.056 : 0.061))}px "Cormorant Garamond", serif`;
-    ctx.fillText(COUPLE_FULL_TITLE, pw / 2, ph * (isSquare ? 0.185 : 0.18));
+    ctx.font = `700 ${Math.round(pw * (isPeacock ? (isSquare ? 0.048 : 0.05) : (isSquare ? 0.052 : 0.056)))}px "Cormorant Garamond", serif`;
+    ctx.fillText(COUPLE_FULL_TITLE, pw / 2, ph * (isPeacock ? (isSquare ? 0.205 : 0.205) : (isSquare ? 0.185 : 0.175)));
     ctx.fillStyle = '#FCEFC8';
-    ctx.font = `italic 600 ${Math.round(pw * (isSquare ? 0.036 : 0.041))}px "Cormorant Garamond", serif`;
-    ctx.fillText(ALBUM_SUBTITLE, pw / 2, ph * (isSquare ? 0.238 : 0.228));
+    ctx.font = `italic 600 ${Math.round(pw * (isSquare ? 0.034 : 0.038))}px "Cormorant Garamond", serif`;
+    ctx.fillText(ALBUM_SUBTITLE, pw / 2, ph * (isPeacock ? (isSquare ? 0.252 : 0.248) : (isSquare ? 0.238 : 0.224)));
     ctx.shadowBlur = 0;
 
-    // Double-gold octagonal portrait medallion centered cleanly inside zari frame
     const boxW = isSquare ? pw * 0.36 : pw * 0.44;
     const boxH = boxW * (isSquare ? 1.15 : 1.24);
     const bx = (pw - boxW) / 2;
     const by = ph * (isSquare ? 0.295 : 0.285);
     ctx.save();
-    ctx.shadowColor = 'rgba(0,0,0,0.58)';
+    ctx.shadowColor = 'rgba(0,0,0,0.54)';
     ctx.shadowBlur = 32;
     ctx.fillStyle = tpl.accent;
-    traceOctagon(ctx, bx - 10, by - 10, boxW + 20, boxH + 20, 0.13);
+    if (isPeacock) traceArch(ctx, bx - 9, by - 9, boxW + 18, boxH + 18);
+    else traceOctagon(ctx, bx - 10, by - 10, boxW + 20, boxH + 20, 0.13);
     ctx.fill();
     ctx.restore();
-    ctx.strokeStyle = '#FFF3C4';
-    ctx.lineWidth = 2;
-    traceOctagon(ctx, bx - 4, by - 4, boxW + 8, boxH + 8, 0.13);
-    ctx.stroke();
-    drawCoverImage(ctx, coupleImg, bx, by, boxW, boxH, 'octagon', 0.15);
+    drawCoverImage(ctx, coupleImg, bx, by, boxW, boxH, isPeacock ? 'arch' : 'octagon', 0.15);
 
     ctx.strokeStyle = `${tpl.accent}BB`;
-    ctx.lineWidth = 1.8;
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(pw / 2 - 90, ph * (isSquare ? 0.785 : 0.795));
-    ctx.lineTo(pw / 2 + 90, ph * (isSquare ? 0.785 : 0.795));
+    ctx.moveTo(pw / 2 - 90, ph * 0.79);
+    ctx.lineTo(pw / 2 + 90, ph * 0.79);
     ctx.stroke();
 
     ctx.fillStyle = '#FCEFC8';
     ctx.font = `600 ${Math.round(pw * 0.0175)}px "Inter", sans-serif`;
-    ctx.fillText(displayDate, pw / 2, ph * (isSquare ? 0.828 : 0.83));
+    ctx.fillText(displayDate, pw / 2, ph * 0.832);
     ctx.fillStyle = '#FFE8A3';
     ctx.font = `italic 500 ${Math.round(pw * 0.025)}px "Cormorant Garamond", serif`;
-    ctx.fillText(curatedText, pw / 2, ph * (isSquare ? 0.868 : 0.862));
+    ctx.fillText(curatedText, pw / 2, ph * 0.868);
     return;
   }
 
-  if (tpl.id === 'gopuram') {
-    // ── THEME 2: SRIRANGAM GOLDEN GOPURAM — REAL Rajagopuram + Sunrise Circular Halo Medallion ──
-    if (coverBg) {
-      drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', isSquare ? 0.42 : 0.48);
-    } else {
-      ctx.fillStyle = tpl.coverColor;
-      ctx.fillRect(0, 0, pw, ph);
-    }
-    if (tpl.tintHex && tpl.tintHex !== '#7A1833' && tpl.paletteId !== 'gold') {
-      ctx.save();
-      ctx.globalCompositeOperation = 'color';
-      ctx.fillStyle = tpl.tintHex;
-      ctx.globalAlpha = 0.28;
-      ctx.fillRect(0, 0, pw, ph);
-      ctx.restore();
-    }
-    // Gentle canopy shadow top + warm amber dusk shadow bottom, leaving golden Rajagopuram 100% clear!
-    const topGrad = ctx.createLinearGradient(0, 0, 0, ph * 0.34);
-    topGrad.addColorStop(0, 'rgba(38,14,4,0.78)');
-    topGrad.addColorStop(0.68, 'rgba(38,14,4,0.38)');
-    topGrad.addColorStop(1, 'rgba(38,14,4,0)');
-    ctx.fillStyle = topGrad;
-    ctx.fillRect(0, 0, pw, ph * 0.34);
-
-    const botGrad = ctx.createLinearGradient(0, ph * 0.62, 0, ph);
-    botGrad.addColorStop(0, 'rgba(42,18,6,0)');
-    botGrad.addColorStop(0.45, 'rgba(42,18,6,0.48)');
-    botGrad.addColorStop(1, 'rgba(30,12,4,0.88)');
-    ctx.fillStyle = botGrad;
-    ctx.fillRect(0, ph * 0.62, pw, ph * 0.38);
-
-    // Ornate golden hairline frame hugging outer perimeter
-    ctx.strokeStyle = 'rgba(242, 206, 108, 0.72)';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(24, 24, pw - 48, ph - 48);
-
-    // Crowned golden serif title across the top crimson-gold silk canopy
+  if (tpl.id === 'rose') {
+    // ── LOTUS ROSE SILK — Blush Handmade Paper + Oval Rose-Gold Cameo ──
+    if (coverBg) drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', 0.5);
     ctx.textAlign = 'center';
-    ctx.shadowColor = 'rgba(20,6,2,0.92)';
-    ctx.shadowBlur = 18;
-    ctx.fillStyle = '#FFE9A6';
-    ctx.font = `700 ${Math.round(pw * (isSquare ? 0.056 : 0.062))}px "Cormorant Garamond", serif`;
-    ctx.fillText(COUPLE_FULL_TITLE, pw / 2, ph * (isSquare ? 0.115 : 0.1));
-    ctx.fillStyle = '#FFF5D8';
-    ctx.font = `italic 600 ${Math.round(pw * (isSquare ? 0.036 : 0.04))}px "Cormorant Garamond", serif`;
-    ctx.fillText(ALBUM_SUBTITLE, pw / 2, ph * (isSquare ? 0.168 : 0.145));
-    ctx.shadowBlur = 0;
+    ctx.fillStyle = tpl.ink;
+    ctx.font = `700 ${Math.round(pw * (isSquare ? 0.046 : 0.05))}px "Cormorant Garamond", serif`;
+    ctx.fillText(COUPLE_FULL_TITLE, pw / 2, ph * (isSquare ? 0.2 : 0.215));
+    ctx.fillStyle = tpl.border;
+    ctx.font = `italic 600 ${Math.round(pw * (isSquare ? 0.031 : 0.034))}px "Cormorant Garamond", serif`;
+    ctx.fillText(ALBUM_SUBTITLE, pw / 2, ph * (isSquare ? 0.248 : 0.258));
 
-    // Circular sun-halo medallion portrait resting cleanly on the lower terracotta terrace
-    const d = Math.round(isSquare ? pw * 0.255 : pw * 0.305);
-    const cx = pw / 2;
-    const cy = ph * (isSquare ? 0.72 : 0.755);
-
-    if (kolamRound) {
-      ctx.save();
-      ctx.globalAlpha = 0.28;
-      ctx.drawImage(kolamRound, cx - d * 0.68, cy - d * 0.68, d * 1.36, d * 1.36);
-      ctx.restore();
-    }
-
+    const ow = isSquare ? pw * 0.36 : pw * 0.43;
+    const oh = ow * 1.28;
+    const ox = (pw - ow) / 2;
+    const oy = ph * (isSquare ? 0.28 : 0.285);
     ctx.save();
-    ctx.shadowColor = 'rgba(18,8,2,0.68)';
+    ctx.shadowColor = 'rgba(110, 48, 66, 0.22)';
     ctx.shadowBlur = 28;
-    ctx.fillStyle = '#F3CC64';
+    ctx.fillStyle = tpl.accent;
     ctx.beginPath();
-    ctx.arc(cx, cy, d / 2 + 8, 0, Math.PI * 2);
+    ctx.ellipse(pw / 2, oy + oh / 2, ow / 2 + 10, oh / 2 + 10, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
-
-    ctx.strokeStyle = '#FFF4CC';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#FFF9F6';
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.arc(cx, cy, d / 2 + 3, 0, Math.PI * 2);
+    ctx.ellipse(pw / 2, oy + oh / 2, ow / 2 + 4, oh / 2 + 4, 0, 0, Math.PI * 2);
     ctx.stroke();
+    drawCoverImage(ctx, coupleImg, ox, oy, ow, oh, 'oval', 0.15);
 
-    drawCoverImage(ctx, coupleImg, cx - d / 2, cy - d / 2, d, d, 'circle', 0.14);
-
-    // Date & Curated for neatly along lower temple plinth
-    ctx.shadowColor = 'rgba(14,4,0,0.85)';
-    ctx.shadowBlur = 10;
-    ctx.fillStyle = '#F9DE96';
-    ctx.font = `600 ${Math.round(pw * 0.0175)}px "Inter", sans-serif`;
-    ctx.fillText(displayDate, pw / 2, ph * (isSquare ? 0.902 : 0.908));
-    ctx.fillStyle = '#FFF6E5';
-    ctx.font = `italic 500 ${Math.round(pw * 0.024)}px "Cormorant Garamond", serif`;
-    ctx.fillText(curatedText, pw / 2, ph * (isSquare ? 0.942 : 0.94));
-    ctx.shadowBlur = 0;
+    ctx.fillStyle = tpl.subInk;
+    ctx.font = `600 ${Math.round(pw * 0.0165)}px "Inter", sans-serif`;
+    ctx.fillText(displayDate, pw / 2, ph * (isSquare ? 0.84 : 0.835));
+    ctx.fillStyle = tpl.ink;
+    ctx.font = `italic 600 ${Math.round(pw * 0.025)}px "Cormorant Garamond", serif`;
+    ctx.fillText(curatedText, pw / 2, ph * (isSquare ? 0.88 : 0.872));
     return;
   }
 
-  if (tpl.id === 'mallipoo') {
-    // ── THEME 3: MADURAI MALLIPOO — Handmade Cotton Paper + Real Jasmine Garland Window ──
+  if (tpl.id === 'brocade' || tpl.id === 'mallipoo') {
+    // ── EXACT INLAID REAL FRAMES (ANGAVASTRAM BROCADE & MADURAI MALLIPOO) ──
+    const isBrocade = tpl.id === 'brocade';
     const cottonGrad = ctx.createRadialGradient(pw / 2, ph / 2, pw * 0.1, pw / 2, ph / 2, ph * 0.72);
-    cottonGrad.addColorStop(0, '#EFE9DC');
-    cottonGrad.addColorStop(1, '#E3DBC9');
+    cottonGrad.addColorStop(0, isBrocade ? '#F5F2EA' : '#EFE9DC');
+    cottonGrad.addColorStop(1, isBrocade ? '#E6E0D2' : '#E3DBC9');
     ctx.fillStyle = cottonGrad;
     ctx.fillRect(0, 0, pw, ph);
-    drawPaperGrain(ctx, pw, ph, 0.032);
+    drawPaperGrain(ctx, pw, ph, 0.03);
 
-    // Compute un-cropped placement of 3:4 frame-mallipoo.jpg so NO jasmine buds get clipped!
     const topBand = ph * (isSquare ? 0.14 : 0.12);
     const botBand = ph * (isSquare ? 0.12 : 0.11);
     const availH = ph - topBand - botBand;
@@ -735,23 +833,17 @@ function renderCoverToCanvas(ctx, pw, ph, tpl, assets, compiledBy, formattedDate
     const drawX = (pw - drawW) / 2;
     const drawY = topBand + (availH - drawH) / 2;
 
-    if (coverBg) {
-      ctx.drawImage(coverBg, drawX, drawY, drawW, drawH);
-    }
-    // Exact mapped gold-trimmed inner window inside frame-mallipoo.jpg
-    const ix = drawX + drawW * 0.223;
-    const iy = drawY + drawH * 0.22;
-    const iw = drawW * 0.554;
-    const ih = drawH * 0.562;
-    drawCoverImage(ctx, coupleImg, ix, iy, iw, ih, 'rect', 0.15);
+    if (coverBg) ctx.drawImage(coverBg, drawX, drawY, drawW, drawH);
+    const win = isBrocade
+      ? { x: 0.285, y: 0.268, w: 0.443, h: 0.48 }
+      : { x: 0.223, y: 0.22, w: 0.554, h: 0.562 };
+    drawCoverImage(ctx, coupleImg, drawX + drawW * win.x, drawY + drawH * win.y, drawW * win.w, drawH * win.h, 'rect', 0.15);
 
-    // Subtle botanical gold hairline around entire sheet
-    ctx.strokeStyle = `${tpl.accent}88`;
+    ctx.strokeStyle = `${tpl.accent}99`;
     ctx.lineWidth = 2;
     ctx.strokeRect(24, 24, pw - 48, ph - 48);
 
-    // Deep emerald serif title centered cleanly in top cream band
-    const titleColor = tpl.paletteId === 'maroon' ? '#174236' : tpl.ink;
+    const titleColor = tpl.paletteId === 'maroon' ? (isBrocade ? '#0D4347' : '#174236') : tpl.ink;
     ctx.textAlign = 'center';
     ctx.fillStyle = titleColor;
     ctx.font = `700 ${Math.round(pw * (isSquare ? 0.052 : 0.058))}px "Cormorant Garamond", serif`;
@@ -760,7 +852,6 @@ function renderCoverToCanvas(ctx, pw, ph, tpl, assets, compiledBy, formattedDate
     ctx.fillStyle = tpl.border;
     ctx.fillText(ALBUM_SUBTITLE, pw / 2, ph * (isSquare ? 0.13 : 0.112));
 
-    // Bottom cotton margin: Date + Curated for
     ctx.fillStyle = tpl.subInk;
     ctx.font = `600 ${Math.round(pw * 0.017)}px "Inter", sans-serif`;
     ctx.fillText(displayDate, pw / 2, ph * (isSquare ? 0.916 : 0.922));
@@ -770,33 +861,55 @@ function renderCoverToCanvas(ctx, pw, ph, tpl, assets, compiledBy, formattedDate
     return;
   }
 
-  if (tpl.id === 'editorial') {
-    // ── THEME 4: ROYAL IVORY EDITORIAL — Architectural Museum Art-Book + Sharp Rectangular Mat ──
-    if (coverBg) {
-      drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', 0.5);
-    } else {
-      ctx.fillStyle = '#FDFBF6';
-      ctx.fillRect(0, 0, pw, ph);
-    }
+  if (tpl.id === 'kolam') {
+    // ── PATTU KOLAM IVORY — Woven Silk + Rekku Borders + Chamfered Gold Mat ──
+    if (coverBg) drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', 0.5);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = tpl.ink;
+    ctx.font = `700 ${Math.round(pw * (isSquare ? 0.052 : 0.058))}px "Cormorant Garamond", serif`;
+    ctx.fillText(COUPLE_FULL_TITLE, pw / 2, ph * (isSquare ? 0.165 : 0.17));
+    ctx.fillStyle = tpl.subInk;
+    ctx.font = `italic 600 ${Math.round(pw * (isSquare ? 0.033 : 0.037))}px "Cormorant Garamond", serif`;
+    ctx.fillText(ALBUM_SUBTITLE, pw / 2, ph * (isSquare ? 0.214 : 0.216));
 
+    const boxW = isSquare ? pw * 0.37 : pw * 0.45;
+    const boxH = boxW * 1.18;
+    const bx = (pw - boxW) / 2;
+    const by = ph * (isSquare ? 0.275 : 0.285);
+    ctx.save();
+    ctx.shadowColor = 'rgba(84, 58, 22, 0.2)';
+    ctx.shadowBlur = 24;
+    ctx.fillStyle = '#CCA03D';
+    traceOctagon(ctx, bx - 9, by - 9, boxW + 18, boxH + 18, 0.09);
+    ctx.fill();
+    ctx.restore();
+    drawCoverImage(ctx, coupleImg, bx, by, boxW, boxH, 'octagon', 0.15);
+
+    ctx.fillStyle = tpl.subInk;
+    ctx.font = `600 ${Math.round(pw * 0.0165)}px "Inter", sans-serif`;
+    ctx.fillText(displayDate, pw / 2, ph * (isSquare ? 0.83 : 0.825));
+    ctx.fillStyle = tpl.ink;
+    ctx.font = `italic 600 ${Math.round(pw * 0.025)}px "Cormorant Garamond", serif`;
+    ctx.fillText(curatedText, pw / 2, ph * (isSquare ? 0.87 : 0.865));
+    return;
+  }
+
+  if (tpl.id === 'editorial') {
+    if (coverBg) drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', 0.5);
     ctx.textAlign = 'center';
     ctx.fillStyle = tpl.ink;
     ctx.font = `600 ${Math.round(pw * (isSquare ? 0.05 : 0.056))}px "Cormorant Garamond", serif`;
     ctx.fillText(COUPLE_FULL_TITLE, pw / 2, ph * (isSquare ? 0.165 : 0.175));
-
-    // Razor-thin gold hairline rule
     ctx.strokeStyle = tpl.accent;
     ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.moveTo(pw / 2 - 58, ph * (isSquare ? 0.195 : 0.2));
     ctx.lineTo(pw / 2 + 58, ph * (isSquare ? 0.195 : 0.2));
     ctx.stroke();
-
     ctx.fillStyle = tpl.subInk;
     ctx.font = `500 ${Math.round(pw * (isSquare ? 0.019 : 0.021))}px "Inter", sans-serif`;
     ctx.fillText('K A L Y A N A   V A I B H O G A M', pw / 2, ph * (isSquare ? 0.232 : 0.234));
 
-    // Sharp museum rectangular portrait framed with generous alabaster mat
     const boxW = isSquare ? pw * 0.42 : pw * 0.52;
     const boxH = isSquare ? pw * 0.46 : pw * 0.62;
     const bx = (pw - boxW) / 2;
@@ -805,7 +918,6 @@ function renderCoverToCanvas(ctx, pw, ph, tpl, assets, compiledBy, formattedDate
     ctx.fillStyle = '#FFFFFF';
     ctx.shadowColor = 'rgba(60,44,24,0.12)';
     ctx.shadowBlur = 24;
-    ctx.shadowOffsetY = 8;
     ctx.fillRect(bx - 16, by - 16, boxW + 32, boxH + 32);
     ctx.restore();
     ctx.strokeStyle = `${tpl.accent}AA`;
@@ -822,21 +934,14 @@ function renderCoverToCanvas(ctx, pw, ph, tpl, assets, compiledBy, formattedDate
     return;
   }
 
-  // ── THEME 5: SUNLIT LINEN STORY — Warm Left-Aligned Editorial + Tilted Washi-Taped Polaroid ──
-  if (coverBg) {
-    drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', 0.5);
-  } else {
-    ctx.fillStyle = '#E5DAC8';
-    ctx.fillRect(0, 0, pw, ph);
-  }
-  // Subtle stitched linen edge
+  // ── SUNLIT LINEN STORY ──
+  if (coverBg) drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', 0.5);
   ctx.strokeStyle = `${tpl.border}55`;
   ctx.lineWidth = 2;
   ctx.setLineDash([12, 9]);
   ctx.strokeRect(30, 30, pw - 60, ph - 60);
   ctx.setLineDash([]);
 
-  // Left-aligned warm editorial lockup tucked in morning sunlight
   const leftX = pw * 0.095;
   ctx.textAlign = 'left';
   ctx.fillStyle = tpl.ink;
@@ -846,12 +951,9 @@ function renderCoverToCanvas(ctx, pw, ph, tpl, assets, compiledBy, formattedDate
   ctx.fillStyle = tpl.border;
   ctx.font = `italic 600 ${Math.round(pw * (isSquare ? 0.032 : 0.038))}px "Cormorant Garamond", serif`;
   ctx.fillText(ALBUM_SUBTITLE, leftX, ph * (isSquare ? 0.308 : 0.252));
-
-  // Accent bar
   ctx.fillStyle = tpl.accent;
   ctx.fillRect(leftX, ph * (isSquare ? 0.332 : 0.275), 68, 3);
 
-  // Tilted square instant Polaroid print with dual gold washi tape
   const pSize = isSquare ? pw * 0.42 : pw * 0.52;
   const px = isSquare ? pw * 0.68 : pw * 0.53;
   const py = isSquare ? ph * 0.56 : ph * 0.55;
@@ -861,7 +963,6 @@ function renderCoverToCanvas(ctx, pw, ph, tpl, assets, compiledBy, formattedDate
   ctx.fillStyle = '#FFFDF8';
   ctx.shadowColor = 'rgba(42,24,12,0.28)';
   ctx.shadowBlur = 30;
-  ctx.shadowOffsetY = 14;
   ctx.fillRect(-pSize / 2 - 20, -pSize / 2 - 20, pSize + 40, pSize + 82);
   ctx.shadowBlur = 0;
   drawCoverImage(ctx, coupleImg, -pSize / 2, -pSize / 2, pSize, pSize, 'rect', 0.15);
@@ -869,7 +970,6 @@ function renderCoverToCanvas(ctx, pw, ph, tpl, assets, compiledBy, formattedDate
   drawWashiTape(ctx, pSize / 2 - 28, -pSize / 2 - 14, 108, 26, 0.36);
   ctx.restore();
 
-  // Warm footer left-aligned cleanly inside stitched margin
   ctx.textAlign = 'left';
   ctx.fillStyle = tpl.subInk;
   ctx.font = `600 ${Math.round(pw * 0.0165)}px "Inter", sans-serif`;
@@ -879,10 +979,6 @@ function renderCoverToCanvas(ctx, pw, ph, tpl, assets, compiledBy, formattedDate
   ctx.fillText(curatedText, leftX, ph * (isSquare ? 0.902 : 0.922));
 }
 
-/**
- * Generates the bespoke printable Wedding Album PDF client-side via Canvas + jsPDF.
- * Respects chosen Square (1200×1200) vs A4 (1240×1754) dynamically on every single page.
- */
 export async function buildWeddingAlbumFile({
   photos,
   templateId = 'heirloom',
@@ -922,16 +1018,15 @@ export async function buildWeddingAlbumFile({
     })(),
   ]);
 
-  // ── 1. BESPOKE ROYAL COVER PAGE ──
   renderCoverToCanvas(ctx, pw, ph, tpl, { coupleImg, coverBg, kolamRound, kolamDiamond }, compiledBy, formattedDate, isSquare);
   pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, pw, ph);
   onProgress?.(10);
 
-  // ── 2. DEDICATION PAGE ──
+  // Dedication
   ctx.fillStyle = tpl.bg;
   ctx.fillRect(0, 0, pw, ph);
   drawPaperGrain(ctx, pw, ph, 0.025, tpl.id === 'polaroid');
-  drawInteriorThemeBorder(ctx, pw, ph, tpl, kolamRound);
+  drawInteriorThemeBorder(ctx, pw, ph, tpl, kolamRound, kolamDiamond);
   if (kolamDiamond) {
     ctx.save();
     ctx.globalAlpha = 0.88;
@@ -939,7 +1034,6 @@ export async function buildWeddingAlbumFile({
     ctx.drawImage(kolamDiamond, (pw - ks) / 2, ph * (isSquare ? 0.14 : 0.18), ks, ks);
     ctx.restore();
   }
-
   ctx.textAlign = 'center';
   ctx.fillStyle = tpl.accent;
   ctx.font = `700 ${Math.round(pw * 0.019)}px "Inter", sans-serif`;
@@ -962,7 +1056,6 @@ export async function buildWeddingAlbumFile({
     } else line = test;
   }
   if (line) ctx.fillText(line, pw / 2, ty);
-
   ctx.fillStyle = tpl.subInk;
   ctx.font = `500 ${Math.round(pw * 0.026)}px "Caveat", cursive`;
   ctx.fillText(`With love, ${COUPLE_FULL_TITLE}`, pw / 2, ty + (isSquare ? 72 : 84));
@@ -970,7 +1063,7 @@ export async function buildWeddingAlbumFile({
   pdf.addPage([pw, ph], 'portrait');
   pdf.addImage(canvas.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, pw, ph);
 
-  // ── 3. SMART PURE-PHOTO SPREADS (ZERO CAPTIONS / FILENAMES!) ──
+  // Pure-photo spreads
   const spreads = planSmartSpreads(photos);
   let pageNum = 3;
   for (let sIdx = 0; sIdx < spreads.length; sIdx++) {
@@ -978,7 +1071,7 @@ export async function buildWeddingAlbumFile({
     ctx.fillStyle = tpl.bg;
     ctx.fillRect(0, 0, pw, ph);
     drawPaperGrain(ctx, pw, ph, 0.022, tpl.id === 'polaroid');
-    drawInteriorThemeBorder(ctx, pw, ph, tpl, kolamRound);
+    drawInteriorThemeBorder(ctx, pw, ph, tpl, kolamRound, kolamDiamond);
     drawPageHeader(ctx, pw, ph, tpl, isSquare);
 
     const imgs = await Promise.all(
@@ -994,53 +1087,20 @@ export async function buildWeddingAlbumFile({
     if (layout === 'single') {
       const boxW = availW * (isSquare ? 0.86 : 0.9);
       const boxH = availH * (isSquare ? 0.9 : 0.84);
-      drawFramedPhotoSlot(
-        ctx,
-        imgs[0],
-        (pw - boxW) / 2,
-        topY + (availH - boxH) / 2,
-        boxW,
-        boxH,
-        tpl,
-        tpl.id === 'polaroid' ? -0.015 : 0
-      );
+      drawFramedPhotoSlot(ctx, imgs[0], (pw - boxW) / 2, topY + (availH - boxH) / 2, boxW, boxH, tpl, tpl.id === 'polaroid' ? -0.015 : 0);
     } else if (layout === 'pair') {
       if (isSquare) {
-        // Side-by-side balanced tall duo for Square pages
         const gap = 46;
         const boxW = (availW - gap) / 2;
         const boxH = availH * 0.82;
         const by = topY + (availH - boxH) / 2;
-        items.forEach((_, idx) => {
-          drawFramedPhotoSlot(
-            ctx,
-            imgs[idx],
-            padX + idx * (boxW + gap),
-            by,
-            boxW,
-            boxH,
-            tpl,
-            tpl.id === 'polaroid' ? (idx === 0 ? -0.024 : 0.024) : 0
-          );
-        });
+        items.forEach((_, idx) => drawFramedPhotoSlot(ctx, imgs[idx], padX + idx * (boxW + gap), by, boxW, boxH, tpl, tpl.id === 'polaroid' ? (idx === 0 ? -0.024 : 0.024) : 0));
       } else {
-        // Stacked museum landscape duo for vertical A4 pages!
         const gap = 52;
         const boxW = availW * 0.92;
         const bx = (pw - boxW) / 2;
         const boxH = (availH - gap) / 2;
-        items.forEach((_, idx) => {
-          drawFramedPhotoSlot(
-            ctx,
-            imgs[idx],
-            bx,
-            topY + idx * (boxH + gap),
-            boxW,
-            boxH,
-            tpl,
-            tpl.id === 'polaroid' ? (idx === 0 ? -0.016 : 0.016) : 0
-          );
-        });
+        items.forEach((_, idx) => drawFramedPhotoSlot(ctx, imgs[idx], bx, topY + idx * (boxH + gap), boxW, boxH, tpl, tpl.id === 'polaroid' ? (idx === 0 ? -0.016 : 0.016) : 0));
       }
     } else if (layout === 'trio') {
       const gap = isSquare ? 40 : 48;
@@ -1052,7 +1112,6 @@ export async function buildWeddingAlbumFile({
       drawFramedPhotoSlot(ctx, imgs[1], padX, smY, smW, smH, tpl, tpl.id === 'polaroid' ? -0.02 : 0);
       drawFramedPhotoSlot(ctx, imgs[2], padX + smW + gap, smY, smW, smH, tpl, tpl.id === 'polaroid' ? 0.02 : 0);
     } else {
-      // Quad 2x2 museum gallery spread
       const gapX = isSquare ? 42 : 44;
       const gapY = isSquare ? 42 : 50;
       const cw = (availW - gapX) / 2;
@@ -1060,16 +1119,7 @@ export async function buildWeddingAlbumFile({
       items.forEach((_, idx) => {
         const col = idx % 2;
         const row = Math.floor(idx / 2);
-        drawFramedPhotoSlot(
-          ctx,
-          imgs[idx],
-          padX + col * (cw + gapX),
-          topY + row * (ch + gapY),
-          cw,
-          ch,
-          tpl,
-          tpl.id === 'polaroid' ? (idx % 2 === 0 ? -0.016 : 0.016) : 0
-        );
+        drawFramedPhotoSlot(ctx, imgs[idx], padX + col * (cw + gapX), topY + row * (ch + gapY), cw, ch, tpl, tpl.id === 'polaroid' ? (idx % 2 === 0 ? -0.016 : 0.016) : 0);
       });
     }
 
@@ -1079,18 +1129,18 @@ export async function buildWeddingAlbumFile({
     onProgress?.(Math.min(92, Math.round(14 + ((sIdx + 1) / Math.max(1, spreads.length)) * 78)));
   }
 
-  // ── 4. CLOSING BLESSING PAGE ──
-  if (coverBg && (tpl.id === 'heirloom' || tpl.id === 'gopuram')) {
+  // Closing blessing
+  if (coverBg && tpl.isDarkCover) {
     drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', 0.45);
-    ctx.fillStyle = 'rgba(22, 6, 10, 0.62)';
+    ctx.fillStyle = tpl.id === 'gopuram' ? 'rgba(72, 36, 4, 0.62)' : 'rgba(18, 8, 12, 0.58)';
     ctx.fillRect(0, 0, pw, ph);
   } else {
     ctx.fillStyle = tpl.bg;
     ctx.fillRect(0, 0, pw, ph);
     drawPaperGrain(ctx, pw, ph, 0.025, tpl.id === 'polaroid');
-    drawInteriorThemeBorder(ctx, pw, ph, tpl, kolamRound);
+    drawInteriorThemeBorder(ctx, pw, ph, tpl, kolamRound, kolamDiamond);
   }
-  const endInk = tpl.id === 'heirloom' || tpl.id === 'gopuram' ? '#FFE8A3' : tpl.ink;
+  const endInk = tpl.isDarkCover ? '#FFE8A3' : tpl.ink;
   if (kolamRound) {
     const ks = Math.min(pw, ph) * 0.22;
     ctx.drawImage(kolamRound, (pw - ks) / 2, ph * 0.22, ks, ks);
@@ -1116,10 +1166,6 @@ export async function buildWeddingAlbumFile({
   };
 }
 
-/**
- * Generates an interactive offline Royal Flipbook (.html) matching all 5 unique themes,
- * Square vs A4 dimensions, and pure photo spreads (zero captions/filenames)!
- */
 export async function buildWeddingFlipbookHtml({
   photos,
   templateId = 'heirloom',
@@ -1136,152 +1182,74 @@ export async function buildWeddingFlipbookHtml({
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
   const coupleSrc = `${origin}${CONFIG.coupleAssets.finalPortrait || '/couple/couple-final.jpg'}`;
   const dateStr = formattedDate || 'Wednesday, 20 January 2027';
-  const coverClass = `cover cover-${tpl.id}`;
 
   const renderCoverBody = () => {
     if (tpl.id === 'gopuram') {
-      return `
-        <div class="veil-gopuram"></div>
-        <div class="gopuram-frame">
-          <div class="top-title">
-            <h1>${COUPLE_FULL_TITLE}</h1>
-            <p class="sub">${ALBUM_SUBTITLE}</p>
-          </div>
-          <div class="low-cluster">
-            <div class="medallion-circle"><img src="${coupleSrc}" alt=""/></div>
-            <p class="date">${dateStr}</p>
-            <p class="for">Curated for ${compiledBy}</p>
-          </div>
-        </div>`;
+      return `<div class="bg-gold"></div><div class="veil-gopuram"></div><div class="gopuram-frame"><div class="top-title"><h1>${COUPLE_FULL_TITLE}</h1><p class="sub">${ALBUM_SUBTITLE}</p></div><div class="low-cluster"><div class="halo-wrap"><div class="medallion-circle"><img src="${coupleSrc}" alt=""/></div></div><p class="date">${dateStr}</p><p class="for">Curated for ${compiledBy}</p></div></div>`;
     }
-    if (tpl.id === 'mallipoo') {
-      return `
-        <div class="mallipoo-wrap">
-          <div class="top-title dark">
-            <h1>${COUPLE_FULL_TITLE}</h1>
-            <p class="sub">${ALBUM_SUBTITLE}</p>
-          </div>
-          <div class="mallipoo-stage">
-            <img class="garland" src="${origin}${tpl.coverImg}" alt=""/>
-            <img class="inlay" src="${coupleSrc}" alt=""/>
-          </div>
-          <div class="bot-meta dark">
-            <p class="date">${dateStr}</p>
-            <p class="for">Curated for ${compiledBy}</p>
-          </div>
-        </div>`;
+    if (tpl.id === 'brocade' || tpl.id === 'mallipoo') {
+      const win = tpl.id === 'brocade' ? 'left:28.5%;top:26.8%;width:44.3%;height:48%' : 'left:22.3%;top:22%;width:55.4%;height:56.2%';
+      return `<div class="inlay-wrap"><div class="top-title dark"><h1>${COUPLE_FULL_TITLE}</h1><p class="sub">${ALBUM_SUBTITLE}</p></div><div class="inlay-stage"><img class="frame-art" src="${origin}${tpl.coverImg}" alt=""/><img class="inlay" style="${win}" src="${coupleSrc}" alt=""/></div><div class="bot-meta dark"><p class="date">${dateStr}</p><p class="for">Curated for ${compiledBy}</p></div></div>`;
     }
     if (tpl.id === 'polaroid') {
-      return `
-        <div class="polaroid-wrap">
-          <div class="left-title">
-            <h1>Padmini &amp;<br/>Venkatramana</h1>
-            <p class="sub">${ALBUM_SUBTITLE}</p>
-            <div class="bar"></div>
-            <p class="date">${dateStr}</p>
-            <p class="for">Curated for ${compiledBy}</p>
-          </div>
-          <div class="polaroid-card">
-            <span class="tape t1"></span><span class="tape t2"></span>
-            <img src="${coupleSrc}" alt=""/>
-          </div>
-        </div>`;
+      return `<div class="polaroid-wrap"><div class="left-title"><h1>Padmini &amp;<br/>Venkatramana</h1><p class="sub">${ALBUM_SUBTITLE}</p><div class="bar"></div><p class="date">${dateStr}</p><p class="for">Curated for ${compiledBy}</p></div><div class="polaroid-card"><span class="tape t1"></span><span class="tape t2"></span><img src="${coupleSrc}" alt=""/></div></div>`;
+    }
+    if (tpl.id === 'rose') {
+      return `<div class="editorial-wrap"><div class="top-title dark"><h1>${COUPLE_FULL_TITLE}</h1><p class="sub">${ALBUM_SUBTITLE}</p></div><div class="oval-bezel"><img src="${coupleSrc}" alt=""/></div><div class="bot-meta dark"><p class="date">${dateStr}</p><p class="for">Curated for ${compiledBy}</p></div></div>`;
+    }
+    if (tpl.id === 'kolam') {
+      return `<div class="editorial-wrap"><div class="top-title dark"><h1>${COUPLE_FULL_TITLE}</h1><p class="sub">${ALBUM_SUBTITLE}</p></div><div class="chamfer-outer"><img src="${coupleSrc}" alt=""/></div><div class="bot-meta dark"><p class="date">${dateStr}</p><p class="for">Curated for ${compiledBy}</p></div></div>`;
     }
     if (tpl.id === 'editorial') {
-      return `
-        <div class="editorial-wrap">
-          <div class="top-title dark">
-            <h1>${COUPLE_FULL_TITLE}</h1>
-            <div class="rule"></div>
-            <p class="sub tracked">${ALBUM_SUBTITLE}</p>
-          </div>
-          <div class="museum-mat"><img src="${coupleSrc}" alt=""/></div>
-          <p class="bot-line">${dateStr} &nbsp;|&nbsp; Curated for ${compiledBy}</p>
-        </div>`;
+      return `<div class="editorial-wrap"><div class="top-title dark"><h1>${COUPLE_FULL_TITLE}</h1><div class="rule"></div><p class="sub tracked">${ALBUM_SUBTITLE}</p></div><div class="museum-mat"><img src="${coupleSrc}" alt=""/></div><div class="bot-meta dark"><p class="date">${dateStr}</p><p class="for">Curated for ${compiledBy}</p></div></div>`;
     }
-    return `
-      <div class="veil-silk"></div>
-      <div class="inner-silk">
-        <div class="top-title">
-          <h1>${COUPLE_FULL_TITLE}</h1>
-          <p class="sub">${ALBUM_SUBTITLE}</p>
-        </div>
-        <div class="octagon-outer"><div class="octagon-inner"><img src="${coupleSrc}" alt=""/></div></div>
-        <div class="bot-meta">
-          <div class="rule"></div>
-          <p class="date">${dateStr}</p>
-          <p class="for">Curated for ${compiledBy}</p>
-        </div>
-      </div>`;
+    const shapeCls = tpl.id === 'peacock' ? 'arch-outer' : 'octagon-outer';
+    return `<div class="veil-silk"></div><div class="inner-silk"><div class="top-title"><h1>${COUPLE_FULL_TITLE}</h1><p class="sub">${ALBUM_SUBTITLE}</p></div><div class="${shapeCls}"><div class="inner-img"><img src="${coupleSrc}" alt=""/></div></div><div class="bot-meta"><div class="rule"></div><p class="date">${dateStr}</p><p class="for">Curated for ${compiledBy}</p></div></div>`;
   };
 
   const pages = [
-    `<section class="page ${coverClass}" style="${tpl.id === 'mallipoo' ? '' : `background-image:url('${origin}${tpl.coverImg}')`}">${renderCoverBody()}</section>`,
+    `<section class="page cover cover-${tpl.id}" style="${tpl.id === 'mallipoo' || tpl.id === 'brocade' || tpl.id === 'gopuram' ? '' : `background-image:url('${origin}${tpl.coverImg}')`}">${renderCoverBody()}</section>`,
     ...spreads.map(
-      (sp, idx) => `<section class="page spread tpl-${tpl.id}">
-        <div class="frame">
-          <div class="head"><span>${COUPLE_FULL_TITLE} · ${ALBUM_SUBTITLE}</span></div>
-          <div class="grid ${sp.layout} ${isSquare ? 'is-sq' : 'is-a4'}">
-            ${sp.items.map((p) => `<figure><img src="${p.url || p.thumbUrl}" alt=""/></figure>`).join('')}
-          </div>
-          <div class="foot">— ${String(idx + 2).padStart(2, '0')} —</div>
-        </div>
-      </section>`
+      (sp, idx) => `<section class="page spread tpl-${tpl.id}"><div class="frame"><div class="head"><span>${COUPLE_FULL_TITLE} · ${ALBUM_SUBTITLE}</span></div><div class="grid ${sp.layout} ${isSquare ? 'is-sq' : 'is-a4'}">${sp.items.map((p) => `<figure><img src="${p.url || p.thumbUrl}" alt=""/></figure>`).join('')}</div><div class="foot">— ${String(idx + 2).padStart(2, '0')} —</div></div></section>`
     ),
-    `<section class="page closing tpl-${tpl.id}">
-      <div class="frame center">
-        <img class="kolam" src="${origin}/opening/parts/kolam-round-gold.webp" alt=""/>
-        <h2 style="font-size:2.3rem">வாழ்க வளமுடன்</h2>
-        <p class="names">${COUPLE_FULL_TITLE}</p>
-        <p class="note">${ALBUM_SUBTITLE}</p>
-      </div>
-    </section>`,
+    `<section class="page closing tpl-${tpl.id}"><div class="frame center"><img class="kolam" src="${origin}/opening/parts/kolam-round-gold.webp" alt=""/><h2 style="font-size:2.3rem">வாழ்க வளமுடன்</h2><p class="names">${COUPLE_FULL_TITLE}</p><p class="note">${ALBUM_SUBTITLE}</p></div></section>`,
   ];
   onProgress?.(90);
 
-  const bookAspect = isSquare ? 'min(88vw, 620px); height: min(82vh, 620px);' : 'min(88vw, 540px); height: min(82vh, 760px);';
+  const bookSize = isSquare ? 'min(90vw,620px);height:min(82vh,620px)' : 'min(88vw,540px);height:min(82vh,760px)';
   const html = `<!doctype html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>${COUPLE_FULL_TITLE} — ${ALBUM_SUBTITLE}</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#1A0D10;color:${tpl.ink};font-family:Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:16px}
-.book{position:relative;width:${bookAspect}perspective:1800px}
+.book{position:relative;width:${bookSize};perspective:1800px}
 .page{position:absolute;inset:0;background:${tpl.bg};border:3px solid ${tpl.accent};border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s;opacity:0;pointer-events:none;transform:rotateY(-18deg) scale(.97)}
 .page.active{opacity:1;pointer-events:auto;transform:rotateY(0) scale(1)}
-.cover{background-size:cover;background-position:center;color:${tpl.coverInk}}
-.veil-silk{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,rgba(20,4,10,.08),rgba(22,4,10,.55))}
-.veil-gopuram{position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,14,4,.75) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 62%,rgba(30,12,4,.84) 100%)}
-.inner-silk,.gopuram-frame,.editorial-wrap,.mallipoo-wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8% 8%;text-align:center}
-.gopuram-frame{border:2px solid rgba(242,206,108,.7);margin:14px;height:calc(100% - 28px);padding:5% 6%}
-.top-title h1{margin:0;font-size:clamp(1.3rem,3.4vw,2.1rem);color:#FFE8A3;text-shadow:0 2px 12px rgba(0,0,0,.8);white-space:nowrap}
-.top-title.dark h1{color:${tpl.ink};text-shadow:none}
-.sub{margin:3px 0 0;font-style:italic;font-size:clamp(.9rem,2vw,1.25rem);color:#FCEFC8}.top-title.dark .sub{color:${tpl.border}}
+.cover{background-size:cover;background-position:center}
+.bg-gold{position:absolute;inset:0;background:url('${origin}${tpl.coverImg}') center/cover;filter:brightness(1.08) saturate(1.28) sepia(.16)}
+.veil-gopuram{position:absolute;inset:0;background:linear-gradient(180deg,rgba(92,48,8,.56) 0%,rgba(222,166,46,.14) 24%,rgba(255,226,128,.12) 52%,rgba(138,82,14,.34) 76%,rgba(72,36,4,.78) 100%)}
+.veil-silk{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,rgba(10,10,10,.06),rgba(10,6,8,.46))}
+.inner-silk,.gopuram-frame,.editorial-wrap,.inlay-wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8% 8%;text-align:center}
+.gopuram-frame{border:2px solid #FCE18A;margin:14px;height:calc(100% - 28px);padding:5% 6%}
+.top-title h1{margin:0;font-size:clamp(1.25rem,3.4vw,2rem);color:#FFF0B2;text-shadow:0 2px 12px rgba(46,20,2,.85);white-space:nowrap}
+.top-title.dark h1{color:${tpl.ink};text-shadow:none}.sub{margin:3px 0 0;font-style:italic;font-size:clamp(.88rem,2vw,1.2rem);color:#FFF9DF}.top-title.dark .sub{color:${tpl.border}}
 .sub.tracked{font-style:normal;text-transform:uppercase;letter-spacing:.26em;font-size:.7rem;color:${tpl.subInk}}
 .octagon-outer{width:${isSquare ? '38%' : '46%'};aspect-ratio:3/3.6;background:${tpl.accent};padding:5px;clip-path:polygon(13% 0%,87% 0%,100% 11%,100% 89%,87% 100%,13% 100%,0% 89%,0% 11%)}
-.octagon-inner{width:100%;height:100%;overflow:hidden;clip-path:polygon(13% 0%,87% 0%,100% 11%,100% 89%,87% 100%,13% 100%,0% 89%,0% 11%)}
-.octagon-inner img,.medallion-circle img,.museum-mat img,.polaroid-card img{width:100%;height:100%;object-fit:cover;object-position:top}
-.low-cluster{display:flex;flex-direction:column;align-items:center;gap:6px}
-.medallion-circle{width:${isSquare ? '125px' : '155px'};aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:4px solid #F3CC64;box-shadow:0 12px 28px rgba(0,0,0,.6)}
-.cover-mallipoo{background:#ECE6D8;color:${tpl.ink}}
-.mallipoo-stage{position:relative;height:68%;aspect-ratio:3/4;max-width:86%}
-.mallipoo-stage .garland{width:100%;height:100%;object-fit:contain;display:block}
-.mallipoo-stage .inlay{position:absolute;left:22.3%;top:22%;width:55.4%;height:56.2%;object-fit:cover;object-position:top}
-.editorial-wrap{padding:11% 10%}.rule{width:96px;height:1.5px;background:${tpl.accent};margin:8px auto}
-.museum-mat{width:${isSquare ? '48%' : '58%'};aspect-ratio:4/4.6;background:#fff;padding:12px;border:1px solid ${tpl.accent};box-shadow:0 12px 28px rgba(42,30,16,.12)}
-.bot-line{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:${tpl.subInk};margin:0}
-.polaroid-wrap{height:100%;display:flex;align-items:center;justify-content:space-between;padding:8% 8%;gap:16px}
-.left-title h1{margin:0;font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.12;color:${tpl.ink}}.bar{width:46px;height:3px;background:${tpl.accent};margin:10px 0}
-.polaroid-card{position:relative;width:${isSquare ? '46%' : '50%'};background:#FFFDF8;padding:10px 10px 30px;transform:rotate(-3deg);box-shadow:0 16px 36px rgba(42,24,12,.25);aspect-ratio:1/1.12}
-.tape{position:absolute;top:-10px;width:54px;height:14px;background:rgba(235,204,122,.85)}.t1{left:8px;transform:rotate(-20deg)}.t2{right:8px;transform:rotate(18deg)}
-.date{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#FCEFC8;margin:4px 0 0}.for{font-style:italic;font-size:.82rem;color:#FFE8A3;margin:2px 0 0}
-.dark .date,.dark .for,.left-title .date,.left-title .for{color:${tpl.subInk}}
-.frame{height:calc(100% - 28px);margin:14px;border:2px solid ${tpl.accent};border-radius:10px;padding:16px;display:flex;flex-direction:column}
-.tpl-polaroid .frame{border-style:dashed;border-color:${tpl.border}88}
-.head{text-align:center;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:${tpl.subInk};margin-bottom:10px}
-.foot{text-align:center;font-size:.62rem;letter-spacing:.18em;color:${tpl.subInk};margin-top:8px}
+.arch-outer{width:${isSquare ? '38%' : '46%'};aspect-ratio:3/3.6;background:${tpl.accent};padding:5px;border-radius:999px 999px 10px 10px}
+.oval-bezel{width:${isSquare ? '38%' : '44%'};aspect-ratio:3/3.8;border-radius:50%;overflow:hidden;border:5px solid ${tpl.accent};box-shadow:0 12px 28px rgba(110,48,66,.22)}
+.chamfer-outer{width:${isSquare ? '38%' : '45%'};aspect-ratio:3/3.5;overflow:hidden;border:4px solid ${tpl.accent};clip-path:polygon(9% 0%,91% 0%,100% 9%,100% 91%,91% 100%,9% 100%,0% 91%,0% 9%)}
+.inner-img{width:100%;height:100%;overflow:hidden;clip-path:inherit;border-radius:inherit}.inner-img img,.oval-bezel img,.chamfer-outer img,.medallion-circle img,.museum-mat img,.polaroid-card img{width:100%;height:100%;object-fit:cover;object-position:top}
+.low-cluster{display:flex;flex-direction:column;align-items:center;gap:6px}.halo-wrap{padding:10px;border-radius:50%;background:radial-gradient(circle,rgba(255,224,122,.65) 0%,rgba(255,204,84,0) 72%)}
+.medallion-circle{width:${isSquare ? '128px' : '156px'};aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:4px solid #FCE18A;box-shadow:0 10px 26px rgba(66,36,4,.58)}
+.cover-mallipoo,.cover-brocade{background:radial-gradient(circle,#F4EFE3,#E3DBC9)}.inlay-stage{position:relative;height:68%;aspect-ratio:3/4;max-width:86%}.frame-art{width:100%;height:100%;object-fit:contain;display:block}.inlay{position:absolute;object-fit:cover;object-position:top}
+.rule{width:96px;height:1.5px;background:${tpl.accent};margin:6px auto}.museum-mat{width:${isSquare ? '48%' : '58%'};aspect-ratio:4/4.6;background:#fff;padding:12px;border:1px solid ${tpl.accent}}
+.polaroid-wrap{height:100%;display:flex;align-items:center;justify-content:space-between;padding:8% 8%;gap:16px}.left-title h1{margin:0;font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.12;color:${tpl.ink}}.bar{width:46px;height:3px;background:${tpl.accent};margin:10px 0}
+.polaroid-card{position:relative;width:48%;background:#FFFDF8;padding:10px 10px 30px;transform:rotate(-3deg);box-shadow:0 16px 36px rgba(42,24,12,.25);aspect-ratio:1/1.12}.tape{position:absolute;top:-10px;width:54px;height:14px;background:rgba(235,204,122,.85)}.t1{left:8px;transform:rotate(-20deg)}.t2{right:8px;transform:rotate(18deg)}
+.date{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#FFE89B;margin:4px 0 0}.for{font-style:italic;font-size:.82rem;color:#FFF9DF;margin:2px 0 0}.dark .date,.dark .for,.left-title .date,.left-title .for{color:${tpl.subInk}}
+.frame{height:calc(100% - 28px);margin:14px;border:2px solid ${tpl.accent};border-radius:10px;padding:16px;display:flex;flex-direction:column}.tpl-polaroid .frame{border-style:dashed;border-color:${tpl.border}88}
+.head,.foot{text-align:center;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:${tpl.subInk}}.head{margin-bottom:10px}.foot{margin-top:8px}
 .grid{flex:1;display:grid;gap:12px;min-height:0}.grid.pair.is-sq,.grid.quad{grid-template-columns:1fr 1fr}.grid.pair.is-a4{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.grid.trio{grid-template-columns:1fr 1fr}.grid.trio figure:first-child{grid-column:span 2}
-figure{margin:0;background:#fff;padding:8px;border:1px solid ${tpl.accent}88;box-shadow:0 6px 16px rgba(0,0,0,.09);display:flex;min-height:0}
-figure img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.center{align-items:center;justify-content:center;text-align:center;background:${tpl.id === 'heirloom' || tpl.id === 'gopuram' ? tpl.coverColor : tpl.bg};color:${tpl.id === 'heirloom' || tpl.id === 'gopuram' ? '#FFE8A3' : tpl.ink}}.kolam{width:120px;opacity:.9;margin-bottom:12px}.names{font-size:1.5rem;margin:.3em 0}.note{font-style:italic;opacity:.9}
+figure{margin:0;background:#fff;padding:8px;border:1px solid ${tpl.accent}88;display:flex;min-height:0}figure img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.center{align-items:center;justify-content:center;text-align:center;background:${tpl.isDarkCover ? tpl.coverColor : tpl.bg};color:${tpl.isDarkCover ? '#FFE8A3' : tpl.ink}}.kolam{width:120px;opacity:.9;margin-bottom:12px}.names{font-size:1.5rem;margin:.3em 0}
 .nav{margin-top:16px;display:flex;gap:16px;align-items:center;color:#FFE8A3}button{background:${tpl.border};color:#FFF8EB;border:1px solid ${tpl.accent};padding:10px 22px;border-radius:999px;font-weight:600;cursor:pointer}
 </style></head><body>
 <div class="book">${pages.join('')}</div>
