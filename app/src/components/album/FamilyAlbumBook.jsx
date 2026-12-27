@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { CONFIG } from '../../config.js';
 import { useI18n } from '../../i18n/index.jsx';
 import { InfoTip } from '../ui/InfoTip.jsx';
+
+const COUPLE_FULL = 'Padmini & Venkatramana';
 
 export function FamilyAlbumBook({ photos = [] }) {
   const { t, formattedDate } = useI18n();
@@ -12,8 +14,8 @@ export function FamilyAlbumBook({ photos = [] }) {
 
   const coupleSrc = CONFIG.coupleAssets.finalPortrait || '/couple/couple-final.jpg';
 
-  // Build smart alternating editorial spreads (1 hero, 2 paired, 3 collage) so books with many photos feel curated!
-  const spreads = React.useMemo(() => {
+  // Smart alternating spreads (1 hero, 2 paired, 3 collage)
+  const spreads = useMemo(() => {
     const out = [];
     for (let i = 0; i < photos.length; ) {
       const rem = photos.length - i;
@@ -24,7 +26,7 @@ export function FamilyAlbumBook({ photos = [] }) {
     return out;
   }, [photos]);
 
-  const totalPages = Math.max(1, spreads.length + 2); // Cover + Spreads + Closing Blessing
+  const totalPages = Math.max(1, spreads.length + 2);
   const isCover = pageIdx === 0;
   const isClosing = pageIdx === totalPages - 1 && spreads.length > 0;
   const activeSpread = !isCover && !isClosing ? spreads[pageIdx - 1] || [] : [];
@@ -42,13 +44,13 @@ export function FamilyAlbumBook({ photos = [] }) {
         <span>Interactive Album Book</span>
         <InfoTip
           title="How to read this Album Book"
-          text="Tap Next or Back below to flip pages through Padmini & Venkat's wedding book. Photos are automatically arranged into balanced spreads!"
+          text="Tap Next or Back below to flip pages through Padmini & Venkatramana's wedding book. Photos are automatically arranged into balanced spreads!"
           size="xs"
         />
       </div>
 
       <div
-        className="book-spread rounded-3xl overflow-hidden border-2 shadow-2xl min-h-[470px] flex flex-col justify-between"
+        className="book-spread rounded-3xl overflow-hidden border-2 shadow-2xl min-h-[500px] flex flex-col justify-between"
         style={{
           borderColor: 'var(--theme-gold-muted, #C9921D)',
           backgroundColor: 'var(--theme-surface, #FFFBF2)',
@@ -63,72 +65,73 @@ export function FamilyAlbumBook({ photos = [] }) {
                 animate={{ opacity: 1, rotateY: 0, scale: 1 }}
                 exit={{ opacity: 0, rotateY: direction > 0 ? 16 : -16, scale: 0.98 }}
                 transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                className="relative w-full h-full min-h-[416px] flex flex-col items-center justify-between p-6 text-center text-[#FFE8A3]"
+                className="relative w-full h-full min-h-[446px] flex flex-col items-center justify-between py-12 px-10 text-center"
                 style={{
                   backgroundImage: 'url(/album/cover-kanjeevaram.jpg)',
                   backgroundSize: 'cover',
                   backgroundPosition: 'center',
                 }}
               >
-                {/* Soft subtle dark vignette for crisp legible gold lettering */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      'radial-gradient(ellipse at 50% 44%, rgba(30,6,14,0.12) 0%, rgba(28,4,10,0.48) 100%)',
+                      'radial-gradient(ellipse at 50% 44%, rgba(30,6,14,0.12) 0%, rgba(26,4,10,0.48) 100%)',
                   }}
                 />
 
-                {/* Real high-res gold Sikku Kolam watermark (replaces flat cartoon diamond5!) */}
                 <img
                   src="/opening/parts/kolam-diamond-gold.webp"
                   alt=""
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 object-contain opacity-[0.12]"
+                  className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 object-contain opacity-[0.12]"
                 />
 
-                <div className="relative z-10 mt-2">
-                  <p className="font-serif text-[11px] tracking-[0.14em] uppercase" style={{ color: '#FFF6E5' }}>
-                    Welcome to the Wedding Portal
-                  </p>
-                  <p className="text-[10px] tracking-[0.22em] uppercase mt-0.5 font-semibold" style={{ color: '#F6DA84' }}>
-                    Royal Family Album
+                {/* Proper Album Cover Title at TOP */}
+                <div className="relative z-10 w-full">
+                  <h3
+                    className="font-serif text-[22px] sm:text-[24px] font-bold leading-tight whitespace-nowrap"
+                    style={{ color: '#FFE8A3', textShadow: '0 2px 14px rgba(0,0,0,0.78)' }}
+                  >
+                    {COUPLE_FULL}
+                  </h3>
+                  <p
+                    className="font-serif italic text-[16px] font-semibold mt-0.5 leading-tight"
+                    style={{ color: '#FCEFC8', textShadow: '0 1px 10px rgba(0,0,0,0.75)' }}
+                  >
+                    Kalyana Vaibhogam
                   </p>
                 </div>
 
-                {/* Couple Portrait inside regal gold temple arch frame */}
-                <div className="relative z-10 my-2">
+                {/* Couple Portrait inside regal double-gold octagonal frame */}
+                <div className="relative z-10 my-3">
                   <div
-                    className="p-1.5 rounded-t-[110px] rounded-b-xl shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
+                    className="p-[5px] shadow-[0_18px_40px_rgba(0,0,0,0.58)]"
                     style={{
                       background: 'linear-gradient(155deg, #F8DF8A 0%, #B88016 45%, #FCE69C 75%, #8A5B0B 100%)',
+                      clipPath: 'polygon(14% 0%, 86% 0%, 100% 10%, 100% 90%, 86% 100%, 14% 100%, 0% 90%, 0% 10%)',
                     }}
                   >
-                    <div className="w-[152px] aspect-[3/4] rounded-t-[104px] rounded-b-lg overflow-hidden bg-[#FFF9EE]">
+                    <div
+                      className="w-[156px] aspect-[3/4] overflow-hidden bg-[#FFF9EE]"
+                      style={{
+                        clipPath: 'polygon(13% 0%, 87% 0%, 100% 9.5%, 100% 90.5%, 87% 100%, 13% 100%, 0% 90.5%, 0% 9.5%)',
+                      }}
+                    >
                       <img
                         src={coupleSrc}
-                        alt={`${CONFIG.brideName} and ${CONFIG.groomName}`}
+                        alt={COUPLE_FULL}
                         className="w-full h-full object-cover object-top"
                       />
                     </div>
                   </div>
                 </div>
 
-                <div className="relative z-10 mb-1">
-                  <h3
-                    className="font-serif text-[23px] font-bold leading-tight"
-                    style={{ color: '#FFE8A3', textShadow: '0 2px 14px rgba(0,0,0,0.75)' }}
-                  >
-                    {CONFIG.brideName} &amp; {CONFIG.groomName}
-                  </h3>
-                  <p
-                    className="font-serif italic text-[15px] font-semibold leading-tight"
-                    style={{ color: '#FCEFC8', textShadow: '0 1px 10px rgba(0,0,0,0.7)' }}
-                  >
-                    Kalyana Vaibhogam
-                  </p>
-                  <p className="mt-1.5 text-[10px] tracking-[0.2em] uppercase" style={{ color: '#EED06E' }}>
+                {/* Clean date footer */}
+                <div className="relative z-10">
+                  <div className="w-20 h-[1px] bg-[#EED06E]/70 mx-auto mb-2" />
+                  <p className="text-[10px] tracking-[0.2em] uppercase font-semibold" style={{ color: '#FCEFC8' }}>
                     {formattedDate || 'Wednesday, 20 January 2027'}
                   </p>
                 </div>
@@ -140,32 +143,28 @@ export function FamilyAlbumBook({ photos = [] }) {
                 animate={{ opacity: 1, rotateY: 0 }}
                 exit={{ opacity: 0, rotateY: direction > 0 ? 16 : -16 }}
                 transition={{ duration: 0.36 }}
-                className="relative w-full h-full min-h-[416px] flex flex-col items-center justify-center p-8 text-center"
+                className="relative w-full h-full min-h-[446px] flex flex-col items-center justify-center p-10 text-center"
                 style={{
                   backgroundImage: 'url(/album/cover-kanjeevaram.jpg)',
                   backgroundSize: 'cover',
                   backgroundPosition: 'center',
                 }}
               >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0"
-                  style={{ background: 'rgba(28, 4, 10, 0.56)' }}
-                />
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: 'rgba(26, 4, 10, 0.56)' }} />
                 <img
                   src="/opening/parts/kolam-round-gold.webp"
                   alt=""
                   aria-hidden="true"
-                  className="relative z-10 w-28 h-28 object-contain opacity-90 drop-shadow-[0_4px_18px_rgba(240,202,94,0.45)]"
+                  className="relative z-10 w-28 h-28 object-contain opacity-92 drop-shadow-[0_4px_18px_rgba(240,202,94,0.45)]"
                 />
                 <h3 className="relative z-10 mt-4 font-tamil text-3xl font-bold" style={{ color: '#FFE8A3' }}>
                   வாழ்க வளமுடன்
                 </h3>
-                <p className="relative z-10 mt-2 font-serif text-xl font-semibold" style={{ color: '#FFF8EB' }}>
-                  {CONFIG.brideName} &amp; {CONFIG.groomName}
+                <p className="relative z-10 mt-2 font-serif text-lg font-semibold" style={{ color: '#FFF8EB' }}>
+                  {COUPLE_FULL}
                 </p>
-                <p className="relative z-10 mt-2 text-xs italic max-w-[230px]" style={{ color: '#FCEFC8' }}>
-                  Thank you for adding to the beautiful memories made during our wedding.
+                <p className="relative z-10 mt-0.5 font-serif italic text-sm" style={{ color: '#F6DA84' }}>
+                  Kalyana Vaibhogam
                 </p>
               </motion.div>
             ) : (
@@ -175,12 +174,9 @@ export function FamilyAlbumBook({ photos = [] }) {
                 animate={{ opacity: 1, rotateY: 0 }}
                 exit={{ opacity: 0, rotateY: direction > 0 ? 14 : -14 }}
                 transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                className="relative w-full h-full min-h-[416px] p-4 flex flex-col justify-between"
-                style={{
-                  background: 'linear-gradient(160deg, #FFFDF7 0%, var(--theme-surface, #FAF3E3) 100%)',
-                }}
+                className="relative w-full h-full min-h-[446px] p-4 flex flex-col justify-between"
+                style={{ background: 'linear-gradient(160deg, #FFFDF7 0%, var(--theme-surface, #FAF3E3) 100%)' }}
               >
-                {/* Delicate double inner hairline frame */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-2.5 rounded-2xl border"
@@ -188,15 +184,15 @@ export function FamilyAlbumBook({ photos = [] }) {
                 />
 
                 <div className="relative z-10 flex items-center justify-between px-1 mb-2">
-                  <span className="text-[9.5px] font-semibold uppercase tracking-[0.18em]" style={{ color: 'var(--theme-subink)' }}>
-                    {CONFIG.brideName} &amp; {CONFIG.groomName}
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--theme-subink)' }}>
+                    {COUPLE_FULL}
                   </span>
-                  <span className="text-[9.5px] font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--theme-gold-muted)' }}>
-                    Page {pageIdx + 1}
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--theme-gold-muted)' }}>
+                    {String(pageIdx + 1).padStart(2, '0')}
                   </span>
                 </div>
 
-                {/* Smart Auto-Layout: 1 hero, 2 stacked, or 3 magazine collage! */}
+                {/* Pure Photo Spreads — ZERO captions / filenames underneath! */}
                 <div
                   className={`relative z-10 flex-1 grid gap-2.5 ${
                     activeSpread.length === 1
@@ -211,42 +207,19 @@ export function FamilyAlbumBook({ photos = [] }) {
                     return (
                       <div
                         key={p.id || idx}
-                        className={`bg-white p-2 rounded-lg border shadow-md flex flex-col ${
-                          isHeroOfThree ? 'col-span-2' : ''
-                        }`}
+                        className={`bg-white p-2 rounded-lg border shadow-md overflow-hidden ${isHeroOfThree ? 'col-span-2' : ''}`}
                         style={{ borderColor: 'var(--theme-border, rgba(198,151,46,0.45))' }}
                       >
-                        <div
-                          className={`overflow-hidden rounded bg-[#EFE6D8] ${
-                            activeSpread.length === 1
-                              ? 'aspect-[4/3]'
-                              : isHeroOfThree
-                              ? 'aspect-[16/9]'
-                              : 'aspect-[4/3]'
-                          }`}
-                        >
-                          <img
-                            src={p.thumbUrl || p.url}
-                            alt={p.caption || ''}
-                            loading="lazy"
-                            className="w-full h-full object-cover"
-                          />
+                        <div className={`overflow-hidden rounded bg-[#EFE6D8] w-full h-full ${activeSpread.length === 1 ? 'aspect-[4/3]' : isHeroOfThree ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
+                          <img src={p.thumbUrl || p.url} alt="" loading="lazy" className="w-full h-full object-cover object-[50%_20%]" />
                         </div>
-                        {(p.caption || p.name) && (
-                          <p
-                            className="mt-1.5 text-center font-handwriting text-[15px] leading-tight truncate"
-                            style={{ color: 'var(--theme-ink)' }}
-                          >
-                            {p.caption || p.name}
-                          </p>
-                        )}
                       </div>
                     );
                   })}
                 </div>
 
                 <div className="relative z-10 mt-2 text-center">
-                  <span className="inline-flex items-center gap-1 text-[9.5px] tracking-[0.2em] uppercase" style={{ color: 'var(--theme-subink)' }}>
+                  <span className="inline-flex items-center gap-1 text-[9px] tracking-[0.2em] uppercase" style={{ color: 'var(--theme-subink)' }}>
                     <Sparkles className="w-2.5 h-2.5" style={{ color: 'var(--theme-gold-muted)' }} />
                     Kalyana Vaibhogam
                   </span>
@@ -256,7 +229,6 @@ export function FamilyAlbumBook({ photos = [] }) {
           </AnimatePresence>
         </div>
 
-        {/* Footer Controls */}
         <div
           className="px-4 py-2.5 border-t flex items-center justify-between"
           style={{
