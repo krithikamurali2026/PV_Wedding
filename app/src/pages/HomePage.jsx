@@ -5,7 +5,6 @@ import { CONFIG } from '../config.js';
 import { useI18n } from '../i18n/index.jsx';
 import { fetchPublicPhotos, IS_LIVE_BACKEND } from '../utils/api.js';
 import { MandapamScene } from '../components/mandapam/MandapamScene.jsx';
-import { KuthuvilakkuSVG } from '../components/art/RoyalSVGs.jsx';
 import { OonjalSwayVignette } from '../components/rituals/RitualVignettes.jsx';
 import { LiveCountdown } from '../components/ui/LiveCountdown.jsx';
 import { AmbientPetalShower } from '../components/ui/AmbientPetalShower.jsx';
@@ -143,18 +142,13 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
             {formattedDate}
           </p>
 
-          {/* Center Mandapam Stage: Grand Sculpted Couple Portrait Arch flanked by glowing brass Kuthuvilakku lamps */}
+          {/* Center Mandapam Stage: Grand Sculpted Couple Portrait Arch */}
           <div
             className="relative mt-2 sm:mt-2 flex flex-col items-center w-full"
             onMouseEnter={() => setHeroPaused(true)}
             onMouseLeave={() => setHeroPaused(false)}
           >
-            <div className="relative flex items-end justify-center gap-4 sm:gap-9 md:gap-12">
-              {/* Left glowing brass Kuthuvilakku lamp (desktop/tablet) */}
-              <div className="hidden sm:flex flex-col items-center mb-2 pointer-events-none select-none drop-shadow-[0_10px_24px_rgba(255,198,82,0.55)]">
-                <KuthuvilakkuSVG lit className="w-[74px] md:w-[88px] h-auto" />
-              </div>
-
+            <div className="relative flex items-end justify-center">
               {/* Layered Royal Gold Temple Arch Portrait Slideshow */}
               <div className="relative">
                 {/* Soft sunlit golden aura behind the arch */}
@@ -237,11 +231,6 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
                     </div>
                   </div>
                 </motion.div>
-              </div>
-
-              {/* Right glowing brass Kuthuvilakku lamp (desktop/tablet) */}
-              <div className="hidden sm:flex flex-col items-center mb-2 pointer-events-none select-none drop-shadow-[0_10px_24px_rgba(255,198,82,0.55)]">
-                <KuthuvilakkuSVG lit className="w-[74px] md:w-[88px] h-auto" />
               </div>
             </div>
 
