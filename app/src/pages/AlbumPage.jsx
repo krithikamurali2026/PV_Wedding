@@ -10,6 +10,7 @@ import { PolaroidChain } from '../components/album/PolaroidChain.jsx';
 import { FamilyAlbumBook } from '../components/album/FamilyAlbumBook.jsx';
 import { SlideshowModal } from '../components/album/SlideshowModal.jsx';
 import { AlbumBuilderModal } from '../components/album/AlbumBuilderModal.jsx';
+import { InfoTip } from '../components/ui/InfoTip.jsx';
 
 export function AlbumPage({ guestName = '' }) {
   const { t } = useI18n();
@@ -113,22 +114,28 @@ export function AlbumPage({ guestName = '' }) {
 
       {/* Gallery Section BELOW Upload Hero */}
       <div className="max-w-3xl mx-auto px-4 mt-6 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#D4AF37]/30 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b pb-3" style={{ borderColor: 'var(--theme-border)' }}>
           <div>
-            <h2 className="font-serif text-2xl font-bold text-[#3D0D1A]">Shared Wedding Album</h2>
-            <p className="text-xs text-[#6B4A3A]">Browse memories uploaded by family &amp; friends</p>
+            <div className="flex items-center gap-1.5">
+              <h2 className="font-serif text-2xl font-bold" style={{ color: 'var(--theme-ink)' }}>Shared Wedding Album</h2>
+              <InfoTip
+                title="Shared Album & Custom Book"
+                text="Switch between Polaroids and the Royal Album Book to view photos. Tap Make Album to design & download your own PDF or Flipbook with custom themes and colours!"
+              />
+            </div>
+            <p className="text-xs" style={{ color: 'var(--theme-subink)' }}>Browse memories uploaded by family &amp; friends</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex rounded-full bg-[#EDE2CB] p-1 border border-[#D4AF37]/40">
+            <div className="inline-flex rounded-full p-1 border" style={{ backgroundColor: 'var(--theme-surface-alt)', borderColor: 'var(--theme-border)' }}>
               <button
                 type="button"
                 onClick={() => setViewMode('chain')}
                 className="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition"
                 style={
                   viewMode === 'chain'
-                    ? { backgroundColor: '#7A1833', color: '#FFF8EB' }
-                    : { color: '#4A2B20' }
+                    ? { backgroundColor: 'var(--theme-primary)', color: '#FFF8EB' }
+                    : { color: 'var(--theme-ink)' }
                 }
               >
                 <Images className="w-3.5 h-3.5" /> Polaroids
@@ -139,8 +146,8 @@ export function AlbumPage({ guestName = '' }) {
                 className="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition"
                 style={
                   viewMode === 'book'
-                    ? { backgroundColor: '#7A1833', color: '#FFF8EB' }
-                    : { color: '#4A2B20' }
+                    ? { backgroundColor: 'var(--theme-primary)', color: '#FFF8EB' }
+                    : { color: 'var(--theme-ink)' }
                 }
               >
                 <BookOpen className="w-3.5 h-3.5" /> Album Book
@@ -151,8 +158,8 @@ export function AlbumPage({ guestName = '' }) {
               type="button"
               disabled={!photos.length}
               onClick={() => setBuilderOpen(true)}
-              className="min-h-[38px] px-3.5 rounded-full text-xs font-semibold flex items-center gap-1.5 disabled:opacity-45 transition"
-              style={{ backgroundColor: '#15595E', color: '#FFF8EB' }}
+              className="min-h-[38px] px-3.5 rounded-full text-xs font-semibold flex items-center gap-1.5 disabled:opacity-45 transition shadow-sm"
+              style={{ backgroundColor: 'var(--theme-secondary, #15595E)', color: '#FFF8EB' }}
             >
               <Sparkles className="w-3.5 h-3.5" /> Make Album
             </button>
@@ -161,7 +168,7 @@ export function AlbumPage({ guestName = '' }) {
               disabled={!photos.length}
               onClick={() => setSlideshowOpen(true)}
               className="min-h-[38px] px-3.5 rounded-full border text-xs font-semibold flex items-center gap-1 disabled:opacity-45 transition"
-              style={{ borderColor: '#7A1833', color: '#3D0D1A', backgroundColor: '#FFFFFF' }}
+              style={{ borderColor: 'var(--theme-primary)', color: 'var(--theme-ink)', backgroundColor: '#FFFFFF' }}
             >
               <Play className="w-3.5 h-3.5" /> Slideshow
             </button>
@@ -187,8 +194,8 @@ export function AlbumPage({ guestName = '' }) {
                 className="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition"
                 style={
                   active
-                    ? { backgroundColor: '#7A1833', color: '#FFF8EB', borderColor: '#7A1833' }
-                    : { backgroundColor: '#FFFFFF', color: '#3D0D1A', borderColor: 'rgba(196,154,50,0.45)' }
+                    ? { backgroundColor: 'var(--theme-primary)', color: '#FFF8EB', borderColor: 'var(--theme-primary)' }
+                    : { backgroundColor: '#FFFFFF', color: 'var(--theme-ink)', borderColor: 'var(--theme-border)' }
                 }
               >
                 {tag.label}

@@ -5,6 +5,7 @@ import { useI18n } from '../i18n/index.jsx';
 import { getStored, setStored, getGuestProfile, saveGuestProfile } from '../utils/storage.js';
 import { MandapamScene } from '../components/mandapam/MandapamScene.jsx';
 import { ThamboolamTray } from '../components/thamboolam/ThamboolamTray.jsx';
+import { InfoTip } from '../components/ui/InfoTip.jsx';
 import { getThamboolamGifts } from '../components/thamboolam/thamboolamItems.js';
 import { BanglesExperience } from '../components/thamboolam/BanglesExperience.jsx';
 import { BoysKeepsakeExperience } from '../components/thamboolam/BoysKeepsakeExperience.jsx';
@@ -252,9 +253,15 @@ export function TakeHomePage({
           <p className="text-[11px] uppercase tracking-[0.26em] text-[#9E6B13] font-semibold">
             மங்கள தாம்பூலம்
           </p>
-          <h1 className="mt-1 font-serif text-3xl sm:text-4xl font-bold text-[#3D0D1A]">
-            {t('takeHome.title')}
-          </h1>
+          <div className="mt-1 flex items-center justify-center gap-2">
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold" style={{ color: 'var(--theme-ink)' }}>
+              {t('takeHome.title')}
+            </h1>
+            <InfoTip
+              title="About your Thamboolam"
+              text="Tap each gift inside your tray to unwrap its blessing and download it. You can also switch between Girl & Boy editions or upload your photo to create a realistic framed portrait!"
+            />
+          </div>
           <p className="mt-1 text-sm text-[#5A392C] font-medium">
             Our thamboolam tradition, presented digitally with its auspicious meaning.
           </p>

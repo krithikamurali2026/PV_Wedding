@@ -13,12 +13,28 @@
   --turmeric: #DF9416;
   --peacock: #0F6169;
   --leaf: #1E5F3E;
+
+  /* Complete synchronized theme tokens (overridden per data-portal-theme!) */
+  --theme-primary: #7A1833;
+  --theme-primary-mid: #961E3F;
+  --theme-primary-deep: #560C21;
+  --theme-ink: #3D0D1A;
+  --theme-subink: #6B4A3A;
+  --theme-soft: rgba(122, 24, 51, 0.09);
+  --theme-surface: #FFFBF2;
+  --theme-surface-alt: #F4E8D2;
+  --theme-surface-strong: #EDE0C8;
+  --theme-border: rgba(198, 151, 46, 0.36);
   --theme-header-start: #560C21;
   --theme-header-mid: #76132E;
   --theme-nav-top: #681028;
   --theme-nav-bottom: #48091A;
   --theme-accent: #8B1433;
+  --theme-secondary: #15595E;
   --theme-gold: #F0CA5E;
+  --theme-gold-muted: #C9921D;
+  --theme-shadow: rgba(87, 15, 35, 0.14);
+
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-top: env(safe-area-inset-top, 0px);
 }
@@ -61,34 +77,34 @@ html.lite-mode *::after {
 
 .tap-target { min-height: 48px; min-width: 48px; }
 
-/* Luminous Royal Ivory Card */
+/* Luminous Royal Surface Card — fully synced with active portal theme */
 .card-royal {
-  background: rgba(255, 252, 245, 0.88);
+  background: color-mix(in srgb, var(--theme-surface) 92%, white);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(198, 151, 46, 0.34);
-  box-shadow: 0 10px 30px rgba(122, 24, 51, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--theme-border);
+  box-shadow: 0 10px 30px var(--theme-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
-/* Deep Royal Kumkum Surface (used sparingly for dramatic accents) */
+/* Deep Royal Surface (used for rich feature banners & covers) */
 .card-kumkum {
-  background: linear-gradient(145deg, #7A1833 0%, #570F23 100%);
-  border: 1px solid rgba(224, 184, 76, 0.5);
-  box-shadow: 0 14px 36px rgba(87, 15, 35, 0.24);
+  background: linear-gradient(145deg, var(--theme-primary) 0%, var(--theme-primary-deep) 100%);
+  border: 1px solid color-mix(in srgb, var(--theme-gold) 55%, transparent);
+  box-shadow: 0 14px 36px var(--theme-shadow);
   color: #FAF4E8;
 }
 
 /* Soft subtle silk damask/kolam background layer */
 .silk-bg-pattern {
   background-image:
-    radial-gradient(circle at 18% 22%, rgba(198, 151, 46, 0.08) 0%, transparent 44%),
-    radial-gradient(circle at 82% 76%, rgba(122, 24, 51, 0.06) 0%, transparent 48%),
-    radial-gradient(circle at 50% 0%, rgba(217, 149, 32, 0.09) 0%, transparent 38%);
+    radial-gradient(circle at 18% 22%, color-mix(in srgb, var(--theme-gold) 10%, transparent) 0%, transparent 44%),
+    radial-gradient(circle at 82% 76%, color-mix(in srgb, var(--theme-primary) 7%, transparent) 0%, transparent 48%),
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--theme-gold-muted) 10%, transparent) 0%, transparent 38%);
 }
 
 /* Royal Gold Shimmer Text on Light/Cream */
 .text-royal-gold {
-  background: linear-gradient(110deg, #7A1833 10%, #B88720 42%, #7A1833 70%, #9A7218 92%);
+  background: linear-gradient(110deg, var(--theme-primary) 10%, var(--theme-gold-muted) 42%, var(--theme-primary) 70%, var(--theme-primary-deep) 92%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -163,26 +179,26 @@ html.lite-mode *::after {
 }
 .btn-royal:active { transform: scale(0.96); }
 
-/* Fine Kanjeevaram temple border strip */
+/* Fine Kanjeevaram temple border strip — adapts to chosen portal theme! */
 .kanjeevaram-divider {
   height: 7px;
   background-image:
-    linear-gradient(135deg, #E2B84A 25%, transparent 25%),
-    linear-gradient(225deg, #E2B84A 25%, transparent 25%),
-    linear-gradient(45deg, #8B1433 25%, transparent 25%),
-    linear-gradient(315deg, #8B1433 25%, transparent 25%);
+    linear-gradient(135deg, var(--theme-gold) 25%, transparent 25%),
+    linear-gradient(225deg, var(--theme-gold) 25%, transparent 25%),
+    linear-gradient(45deg, var(--theme-primary) 25%, transparent 25%),
+    linear-gradient(315deg, var(--theme-primary) 25%, transparent 25%);
   background-size: 14px 14px;
   background-position: 0 0, 0 0, 7px 7px, 7px 7px;
-  opacity: 0.78;
+  opacity: 0.82;
 }
 
-/* Warm parchment Wishes bulletin board */
+/* Warm parchment Wishes bulletin board — tinted harmoniously with theme */
 .parchment-board {
-  background-color: #EFE0C4;
+  background-color: var(--theme-surface-alt);
   background-image:
-    radial-gradient(rgba(122, 24, 51, 0.05) 1px, transparent 1px),
-    radial-gradient(rgba(198, 151, 46, 0.14) 1px, transparent 1px),
-    linear-gradient(180deg, #F5EAD6 0%, #E7D5B3 100%);
+    radial-gradient(color-mix(in srgb, var(--theme-primary) 6%, transparent) 1px, transparent 1px),
+    radial-gradient(color-mix(in srgb, var(--theme-gold-muted) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(180deg, var(--theme-surface) 0%, var(--theme-surface-strong) 100%);
   background-size: 22px 22px, 32px 32px, 100% 100%;
   background-position: 0 0, 11px 14px, 0 0;
 }
@@ -216,29 +232,55 @@ html.lite-mode *::after {
 ::-webkit-scrollbar-thumb { background: rgba(198, 151, 46, 0.45); border-radius: 999px; }
 
 :focus-visible {
-  outline: 2px solid #7A1833;
+  outline: 2px solid var(--theme-primary);
   outline-offset: 2px;
 }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Guest-customized portal colour themes (5 royal Kanjeevaram palettes) */
+/* Guest-customized portal colour themes (5 royal Kanjeevaram palettes — FULL site sync!) */
 html[data-portal-theme='maroon'] {
+  --theme-primary: #7A1833;
+  --theme-primary-mid: #961E3F;
+  --theme-primary-deep: #560C21;
+  --theme-ink: #3D0D1A;
+  --theme-subink: #6B4A3A;
+  --theme-soft: rgba(122, 24, 51, 0.09);
+  --theme-surface: #FFFBF2;
+  --theme-surface-alt: #F4E8D2;
+  --theme-surface-strong: #EAD9BB;
+  --theme-border: rgba(198, 151, 46, 0.36);
   --theme-header-start: #560C21;
   --theme-header-mid: #76132E;
   --theme-nav-top: #681028;
   --theme-nav-bottom: #48091A;
   --theme-accent: #8B1433;
+  --theme-secondary: #15595E;
   --theme-gold: #F0CA5E;
+  --theme-gold-muted: #C9921D;
+  --theme-shadow: rgba(87, 15, 35, 0.14);
 }
 html[data-portal-theme='emerald'] {
+  --theme-primary: #0F6169;
+  --theme-primary-mid: #167982;
+  --theme-primary-deep: #08383D;
+  --theme-ink: #09353A;
+  --theme-subink: #3B6063;
+  --theme-soft: rgba(15, 97, 105, 0.10);
+  --theme-surface: #F7FCF9;
+  --theme-surface-alt: #E2F2EE;
+  --theme-surface-strong: #CFE6DF;
+  --theme-border: rgba(15, 97, 105, 0.28);
   --theme-header-start: #083438;
   --theme-header-mid: #105C63;
   --theme-nav-top: #0E4E54;
   --theme-nav-bottom: #072C30;
   --theme-accent: #0F6169;
+  --theme-secondary: #154A4F;
   --theme-gold: #EED06E;
+  --theme-gold-muted: #C29628;
+  --theme-shadow: rgba(8, 52, 56, 0.14);
 }
 html[data-portal-theme='emerald'] body {
   background:
@@ -247,12 +289,25 @@ html[data-portal-theme='emerald'] body {
     linear-gradient(180deg, #F2FAF8 0%, #E3F3EE 52%, #CFE8E1 100%);
 }
 html[data-portal-theme='gold'] {
+  --theme-primary: #8C5C0C;
+  --theme-primary-mid: #AA7214;
+  --theme-primary-deep: #523508;
+  --theme-ink: #3E2605;
+  --theme-subink: #6D5128;
+  --theme-soft: rgba(158, 107, 19, 0.11);
+  --theme-surface: #FFFBF0;
+  --theme-surface-alt: #F4E6C5;
+  --theme-surface-strong: #E9D3A3;
+  --theme-border: rgba(168, 118, 22, 0.34);
   --theme-header-start: #4A3007;
   --theme-header-mid: #7F550F;
   --theme-nav-top: #6A460B;
   --theme-nav-bottom: #3F2905;
   --theme-accent: #9E6B13;
+  --theme-secondary: #6E4A0B;
   --theme-gold: #F9E08C;
+  --theme-gold-muted: #B88218;
+  --theme-shadow: rgba(74, 48, 7, 0.16);
 }
 html[data-portal-theme='gold'] body {
   background:
@@ -260,12 +315,25 @@ html[data-portal-theme='gold'] body {
     linear-gradient(180deg, #FCF8EC 0%, #F5E8CA 52%, #EAD5A6 100%);
 }
 html[data-portal-theme='rose'] {
+  --theme-primary: #8E2D57;
+  --theme-primary-mid: #AD3A6B;
+  --theme-primary-deep: #521731;
+  --theme-ink: #461329;
+  --theme-subink: #724256;
+  --theme-soft: rgba(158, 59, 99, 0.10);
+  --theme-surface: #FFF8FA;
+  --theme-surface-alt: #F7E4EC;
+  --theme-surface-strong: #EED0DC;
+  --theme-border: rgba(158, 59, 99, 0.28);
   --theme-header-start: #4E162F;
   --theme-header-mid: #8A2C56;
   --theme-nav-top: #742448;
   --theme-nav-bottom: #421227;
   --theme-accent: #9E3B63;
+  --theme-secondary: #6C2241;
   --theme-gold: #F3CBB2;
+  --theme-gold-muted: #C2876A;
+  --theme-shadow: rgba(78, 22, 47, 0.14);
 }
 html[data-portal-theme='rose'] body {
   background:
@@ -274,16 +342,91 @@ html[data-portal-theme='rose'] body {
     linear-gradient(180deg, #FFF6F8 0%, #F9E5EC 52%, #F0D1DC 100%);
 }
 html[data-portal-theme='indigo'] {
+  --theme-primary: #203A75;
+  --theme-primary-mid: #2C4E99;
+  --theme-primary-deep: #101E40;
+  --theme-ink: #122147;
+  --theme-subink: #435377;
+  --theme-soft: rgba(36, 64, 126, 0.10);
+  --theme-surface: #F8FAFF;
+  --theme-surface-alt: #E5ECF9;
+  --theme-surface-strong: #D2DCF2;
+  --theme-border: rgba(36, 64, 126, 0.26);
   --theme-header-start: #0F1D3F;
   --theme-header-mid: #1F3770;
   --theme-nav-top: #182C59;
   --theme-nav-bottom: #0B152E;
   --theme-accent: #24407E;
+  --theme-secondary: #172B57;
   --theme-gold: #F2D273;
+  --theme-gold-muted: #C59B2C;
+  --theme-shadow: rgba(15, 29, 63, 0.15);
 }
 html[data-portal-theme='indigo'] body {
   background:
     radial-gradient(circle at 14% 16%, rgba(240, 202, 94, 0.12) 0%, transparent 40%),
     radial-gradient(circle at 84% 62%, rgba(36, 64, 126, 0.09) 0%, transparent 42%),
     linear-gradient(180deg, #F4F6FC 0%, #E5EBF8 52%, #D4DDF2 100%);
+}
+
+/* Automatic full-portal colour sync for legacy hardcoded maroon tokens across pages & modals */
+html[data-portal-theme]:not([data-portal-theme='maroon']) .bg-\[\#7A1833\],
+html[data-portal-theme]:not([data-portal-theme='maroon']) .bg-\[\#8B1433\] {
+  background-color: var(--theme-primary) !important;
+}
+html[data-portal-theme]:not([data-portal-theme='maroon']) .bg-\[\#2A1018\],
+html[data-portal-theme]:not([data-portal-theme='maroon']) .bg-\[\#5D0C22\],
+html[data-portal-theme]:not([data-portal-theme='maroon']) .bg-\[\#5D0B22\] {
+  background-color: var(--theme-primary-deep) !important;
+}
+html[data-portal-theme]:not([data-portal-theme='maroon']) .bg-\[\#F2E7D2\],
+html[data-portal-theme]:not([data-portal-theme='maroon']) .bg-\[\#EDE2CB\],
+html[data-portal-theme]:not([data-portal-theme='maroon']) .bg-\[\#F5EAD6\] {
+  background-color: var(--theme-surface-alt) !important;
+}
+html[data-portal-theme]:not([data-portal-theme='maroon']) .bg-\[\#FAF4E8\],
+html[data-portal-theme]:not([data-portal-theme='maroon']) .bg-\[\#FAF3E3\],
+html[data-portal-theme]:not([data-portal-theme='maroon']) .bg-\[\#FFFBF2\] {
+  background-color: var(--theme-surface) !important;
+}
+html[data-portal-theme]:not([data-portal-theme='maroon']) .bg-\[\#7A1833\]\/10 {
+  background-color: var(--theme-soft) !important;
+}
+html[data-portal-theme]:not([data-portal-theme='maroon']) .text-\[\#7A1833\],
+html[data-portal-theme]:not([data-portal-theme='maroon']) .text-\[\#8B1433\] {
+  color: var(--theme-primary) !important;
+}
+html[data-portal-theme]:not([data-portal-theme='maroon']) .text-\[\#3D0D1A\],
+html[data-portal-theme]:not([data-portal-theme='maroon']) .text-\[\#2A1610\] {
+  color: var(--theme-ink) !important;
+}
+html[data-portal-theme]:not([data-portal-theme='maroon']) .text-\[\#6B4A3A\],
+html[data-portal-theme]:not([data-portal-theme='maroon']) .text-\[\#7A5B4B\] {
+  color: var(--theme-subink) !important;
+}
+html[data-portal-theme]:not([data-portal-theme='maroon']) .border-\[\#7A1833\],
+html[data-portal-theme]:not([data-portal-theme='maroon']) .border-\[\#7A1833\]\/30 {
+  border-color: var(--theme-primary) !important;
+}
+html[data-portal-theme]:not([data-portal-theme='maroon']) .border-\[\#D4AF37\]\/30,
+html[data-portal-theme]:not([data-portal-theme='maroon']) .border-\[\#D4AF37\]\/40,
+html[data-portal-theme]:not([data-portal-theme='maroon']) .border-\[\#D4AF37\]\/45,
+html[data-portal-theme]:not([data-portal-theme='maroon']) .border-\[\#D4AF37\]\/65 {
+  border-color: var(--theme-border) !important;
+}
+html[data-portal-theme]:not([data-portal-theme='maroon']) .from-\[\#7A1833\] {
+  --tw-gradient-from: var(--theme-primary) var(--tw-gradient-from-position) !important;
+}
+html[data-portal-theme]:not([data-portal-theme='maroon']) .to-\[\#9E2244\],
+html[data-portal-theme]:not([data-portal-theme='maroon']) .to-\[\#570F23\] {
+  --tw-gradient-to: var(--theme-primary-mid) var(--tw-gradient-to-position) !important;
+}
+html[data-portal-theme]:not([data-portal-theme='maroon']) .from-\[\#5B1126\] {
+  --tw-gradient-from: var(--theme-primary-deep) var(--tw-gradient-from-position) !important;
+}
+html[data-portal-theme]:not([data-portal-theme='maroon']) .via-\[\#7A1833\] {
+  --tw-gradient-stops: var(--tw-gradient-from), var(--theme-primary) var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+html[data-portal-theme]:not([data-portal-theme='maroon']) .to-\[\#3B0A18\] {
+  --tw-gradient-to: var(--theme-header-start) var(--tw-gradient-to-position) !important;
 }

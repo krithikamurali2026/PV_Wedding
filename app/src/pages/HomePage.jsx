@@ -5,11 +5,11 @@ import { CONFIG } from '../config.js';
 import { useI18n } from '../i18n/index.jsx';
 import { fetchPublicPhotos, IS_LIVE_BACKEND } from '../utils/api.js';
 import { MandapamScene } from '../components/mandapam/MandapamScene.jsx';
-import { SikkuKolam } from '../components/art/SikkuKolam.jsx';
 import { KuthuvilakkuSVG } from '../components/art/RoyalSVGs.jsx';
 import { OonjalSwayVignette } from '../components/rituals/RitualVignettes.jsx';
 import { LiveCountdown } from '../components/ui/LiveCountdown.jsx';
 import { AmbientPetalShower } from '../components/ui/AmbientPetalShower.jsx';
+import { InfoTip } from '../components/ui/InfoTip.jsx';
 import { sound } from '../utils/sound.js';
 import { haptic } from '../utils/haptics.js';
 
@@ -306,10 +306,12 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
       {/* Rich Woven Kanjeevaram Zari Temple Border Transition */}
       <div className="kanjeevaram-divider w-full" aria-hidden="true" />
 
-      {/* Graceful Symmetrical Gold Kolam Divider */}
-      <div className="pt-5 pb-1 px-4">
-        <div className="max-w-md mx-auto">
-          <SikkuKolam seed="HomeDivider" variant="border" mode="zari" size={58} stroke="#8B1433" glow={false} />
+      {/* Graceful Symmetrical Real Gold Kolam Divider */}
+      <div className="pt-4 pb-1 px-4">
+        <div className="max-w-md mx-auto flex items-center justify-center gap-3">
+          <span className="h-[1px] flex-1" style={{ background: 'linear-gradient(90deg, transparent, var(--theme-gold-muted))' }} />
+          <img src="/opening/parts/kolam-round-gold.webp" alt="" aria-hidden="true" className="w-11 h-11 object-contain opacity-90" />
+          <span className="h-[1px] flex-1" style={{ background: 'linear-gradient(90deg, var(--theme-gold-muted), transparent)' }} />
         </div>
       </div>
 
@@ -318,13 +320,19 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-5 text-center sm:text-left">
           <OonjalSwayVignette size="sm" />
           <div>
-            <p className="text-[11px] uppercase tracking-[0.26em] text-[#9E6B13] font-semibold">
+            <p className="text-[11px] uppercase tracking-[0.26em] font-semibold" style={{ color: 'var(--theme-gold-muted)' }}>
               Start Here
             </p>
-            <h2 className="mt-0.5 font-serif text-3xl font-bold text-[#3D0D1A]">
-              Explore Our Portal
-            </h2>
-            <p className="text-xs text-[#6B4A3A] mt-0.5">
+            <div className="mt-0.5 flex items-center justify-center sm:justify-start gap-2">
+              <h2 className="font-serif text-3xl font-bold" style={{ color: 'var(--theme-ink)' }}>
+                Explore Our Portal
+              </h2>
+              <InfoTip
+                title="How to use this portal"
+                text="Tap any card below to confirm attendance, upload wedding photos, leave a blessing, or unwrap your special Thamboolam gift. You can change the site colour anytime using the palette button at the top."
+              />
+            </div>
+            <p className="text-xs mt-0.5" style={{ color: 'var(--theme-subink)' }}>
               Everything simple, clear &amp; one tap away
             </p>
           </div>
@@ -365,14 +373,21 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
         <div className="rounded-3xl bg-white border-2 border-[#D4AF37]/45 p-4 sm:p-5 shadow-md">
           <div className="flex items-center justify-between gap-2 mb-3">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.22em] text-[#9E6B13] font-semibold">Live Gallery</p>
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#3D0D1A]">Guest Memories Slideshow</h2>
+              <p className="text-[10px] uppercase tracking-[0.22em] font-semibold" style={{ color: 'var(--theme-gold-muted)' }}>Live Gallery</p>
+              <div className="flex items-center gap-1.5">
+                <h2 className="font-serif text-xl sm:text-2xl font-bold" style={{ color: 'var(--theme-ink)' }}>Guest Memories Slideshow</h2>
+                <InfoTip
+                  size="xs"
+                  title="Live Slideshow"
+                  text="Photos uploaded by family and friends appear here automatically. Tap Upload to add your favourite wedding clicks!"
+                />
+              </div>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('album')}
-              className="shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5"
-              style={{ backgroundColor: '#7A1833', color: '#FFF8EB' }}
+              className="shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 shadow"
+              style={{ backgroundColor: 'var(--theme-primary)', color: '#FFF8EB' }}
             >
               <UploadCloud className="w-3.5 h-3.5" /> Upload
             </button>

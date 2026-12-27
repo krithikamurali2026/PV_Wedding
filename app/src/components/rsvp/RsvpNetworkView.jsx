@@ -1,533 +1,322 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, Sparkles, CheckCircle2, Clock, Users, Share2, X } from 'lucide-react';
+import { Heart, Sparkles, CheckCircle2, Clock, Users, X, ArrowDown } from 'lucide-react';
 import { CONFIG } from '../../config.js';
 import { AvatarRenderer } from '../art/AvatarRenderer.jsx';
 import { haptic } from '../../utils/haptics.js';
 
-const NODE_STATUS = {
-  reached: { label: 'Reached', stroke: '#4AE3B5', ring: '#17684A', badge: 'bg-[#17684A] text-[#E6FFF5]', icon: CheckCircle2 },
-  yes: { label: 'Joining', stroke: '#5FD8E5', ring: '#15636E', badge: 'bg-[#15636E] text-[#E5FAFD]', icon: Sparkles },
-  maybe: { label: 'Checking plans', stroke: '#F4CE62', ring: '#9E6B13', badge: 'bg-[#9E6B13] text-[#FFF8E6]', icon: Clock },
-  blessings: { label: 'Sending blessings', stroke: '#F495B0', ring: '#8B1433', badge: 'bg-[#8B1433] text-[#FFEBF1]', icon: Heart },
+const STATUS_META = {
+  reached: { label: 'Reached', short: 'Reached', stroke: '#4AE3B5', ring: '#17684A', badge: 'bg-[#17684A] text-[#E6FFF5]', icon: CheckCircle2 },
+  yes: { label: 'Joining', short: 'Joining', stroke: '#5FD8E5', ring: '#15636E', badge: 'bg-[#15636E] text-[#E5FAFD]', icon: Sparkles },
+  maybe: { label: 'Checking plans', short: 'Maybe', stroke: '#F4CE62', ring: '#9E6B13', badge: 'bg-[#9E6B13] text-[#FFF8E6]', icon: Clock },
+  blessings: { label: 'Sending blessings', short: 'Blessings', stroke: '#F495B0', ring: '#8B1433', badge: 'bg-[#8B1433] text-[#FFEBF1]', icon: Heart },
 };
 
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth < 640 : true
-  );
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 639px)');
-    const onChange = () => setIsMobile(mq.matches);
-    onChange();
-    mq.addEventListener?.('change', onChange);
-    return () => mq.removeEventListener?.('change', onChange);
-  }, []);
-  return isMobile;
+function getStatusKey(g) {
+  if (String(g.checkedIn) === 'true' || g.checkedIn === true) return 'reached';
+  return g.attending || 'yes';
 }
 
 /**
- * Responsive linked wedding constellation layout:
- * - Mobile (<640px): vertical royal tree so ZERO nodes/labels ever overlap!
- *     Top center: P & V medallion
- *     Mid row: Team Padmini hub | Team Venkat hub
- *     Lower staggered columns: bride guests (left) | groom guests (right)
- * - Desktop (>=640px): wide symmetrical horizontal constellation.
+ * Scalable Royal Celebration Constellation (NO real map!).
+ * - <= 18 guests: crisp individual guest avatar nodes orbiting Team Padmini & Team Venkat.
+ * - 19..10,000+ guests: sleek glowing Status Cluster Medallions with exact family & guest headcounts
+ *   so 500 or 1,000+ guests stay gorgeous, readable & never overlap!
  */
-function buildLayout(guests = [], isMobile = false) {
-  const brideGuests = guests.filter((g) => g.team !== 'groom').slice(0, 16);
-  const groomGuests = guests.filter((g) => g.team === 'groom').slice(0, 16);
+export function RsvpNetworkView({ rsvps = [], stats, onSelectCluster }) {
+  const [selectedNode, setSelectedNode] = useState(null);
 
-  if (isMobile) {
-    const vw = 360;
-    const center = { x: 180, y: 54 };
-    const brideHub = { x: 88, y: 146 };
-    const groomHub = { x: 272, y: 146 };
-    const maxPerSide = Math.max(brideGuests.length, groomGuests.length, 2);
-    const useTwoCols = maxPerSide > 5;
-    const rowStep = 76;
-    const rows = useTwoCols ? Math.ceil(maxPerSide / 2) : maxPerSide;
-    const startY = 236;
-    const vh = Math.max(365, startY + (rows - 1) * rowStep + 56);
+  const brideList = useMemo(() => rsvps.filter((g) => g.team !== 'groom'), [rsvps]);
+  const groomList = useMemo(() => rsvps.filter((g) => g.team === 'groom'), [rsvps]);
 
-    const placeVertical = (list, hub, isLeft) =>
-      list.map((g, i) => {
-        let x;
-        let y;
-        if (useTwoCols) {
-          const row = Math.floor(i / 2);
-          const col = i % 2;
-          const base = isLeft ? [48, 122] : [238, 312];
-          x = base[col];
-          y = startY + row * rowStep;
-        } else {
-          // Gentle zig-zag organic constellation spacing with generous clearance
-          const offsets = isLeft ? [64, 114, 72, 110, 66] : [296, 246, 288, 250, 294];
-          x = offsets[i % offsets.length];
-          y = startY + i * rowStep;
-        }
-        return { ...g, x, y, hub, side: isLeft ? 'bride' : 'groom' };
-      });
+  const useClusterMode = rsvps.length > 18;
 
-    return {
-      vw,
-      vh,
-      center,
-      brideHub,
-      groomHub,
-      brideNodes: placeVertical(brideGuests, brideHub, true),
-      groomNodes: placeVertical(groomGuests, groomHub, false),
-    };
-  }
-
-  // Desktop wide horizontal constellation (generous vertical clearance so zero pills overlap!)
-  const vw = 640;
-  const vh = 470;
-  const center = { x: 320, y: 235 };
-  const brideHub = { x: 198, y: 235 };
-  const groomHub = { x: 442, y: 235 };
-
-  const placeArc = (list, hub, isLeft) => {
-    if (!list.length) return [];
-    return list.map((g, i) => {
-      const ring = i < 5 ? 0 : 1;
-      const ringItems = ring === 0 ? Math.min(list.length, 5) : Math.max(1, list.length - 5);
-      const idxInRing = ring === 0 ? i : i - 5;
-      const radius = ring === 0 ? 132 : 176;
-      const spread = Math.min(Math.PI * 0.88, Math.max(Math.PI * 0.62, ringItems * 0.42));
-      const baseAngle = isLeft ? Math.PI : 0;
-      const offset = ringItems === 1 ? 0 : (idxInRing / (ringItems - 1) - 0.5) * spread;
-      const angle = baseAngle + offset;
-      const x = Math.max(54, Math.min(vw - 54, hub.x + Math.cos(angle) * radius));
-      const y = Math.max(58, Math.min(vh - 64, hub.y + Math.sin(angle) * radius * 1.12));
-      return { ...g, x, y, hub, side: isLeft ? 'bride' : 'groom' };
+  const summarizeClusters = (list) => {
+    const keys = ['reached', 'yes', 'maybe', 'blessings'];
+    return keys.map((k) => {
+      const items = list.filter((g) => getStatusKey(g) === k);
+      const heads = items.reduce((s, r) => s + (Number(r.guests) || 1), 0);
+      return { key: k, meta: STATUS_META[k], count: items.length, heads, samples: items.slice(0, 3) };
     });
   };
 
-  return {
-    vw,
-    vh,
-    center,
-    brideHub,
-    groomHub,
-    brideNodes: placeArc(brideGuests, brideHub, true),
-    groomNodes: placeArc(groomGuests, groomHub, false),
-  };
-}
+  const brideClusters = useMemo(() => summarizeClusters(brideList), [brideList]);
+  const groomClusters = useMemo(() => summarizeClusters(groomList), [groomList]);
 
-/** Graceful curved quadratic bezier path between two points */
-function curvedPath(a, b, bend = 0.16) {
-  const mx = (a.x + b.x) / 2;
-  const my = (a.y + b.y) / 2;
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const cx = mx - dy * bend;
-  const cy = my + dx * bend;
-  return `M ${a.x} ${a.y} Q ${cx} ${cy} ${b.x} ${b.y}`;
-}
-
-export function RsvpNetworkView({ rsvps = [], stats }) {
-  const isMobile = useIsMobile();
-  const [selectedId, setSelectedId] = useState(null);
-  const [focusedSide, setFocusedSide] = useState(null); // null | 'bride' | 'groom'
-
-  const layout = useMemo(() => buildLayout(rsvps, isMobile), [rsvps, isMobile]);
-  const allNodes = useMemo(() => [...layout.brideNodes, ...layout.groomNodes], [layout]);
-
-  const selectedNode = useMemo(
-    () => allNodes.find((n) => (n.rsvpId || n.id || n.name) === selectedId) || null,
-    [allNodes, selectedId]
-  );
-
-  const isEmpty = rsvps.length === 0;
-
-  const previewNodes = useMemo(() => {
-    if (!isEmpty) return [];
-    if (isMobile) {
-      return [
-        { x: 64, y: 238, label: 'Family', color: '#E6A0B4', side: 'bride' },
-        { x: 112, y: 312, label: 'You?', color: '#F4D473', side: 'bride' },
-        { x: 296, y: 238, label: 'Friends', color: '#7EDBE6', side: 'groom' },
-        { x: 248, y: 312, label: 'You?', color: '#F4D473', side: 'groom' },
-      ];
-    }
-    return [
-      { x: 74, y: 116, label: 'Family', color: '#E6A0B4', side: 'bride' },
-      { x: 56, y: 215, label: 'You?', color: '#F4D473', side: 'bride' },
-      { x: 80, y: 318, label: 'Friends', color: '#E6A0B4', side: 'bride' },
-      { x: 566, y: 116, label: 'Friends', color: '#7EDBE6', side: 'groom' },
-      { x: 584, y: 215, label: 'You?', color: '#F4D473', side: 'groom' },
-      { x: 560, y: 318, label: 'Family', color: '#7EDBE6', side: 'groom' },
-    ];
-  }, [isEmpty, isMobile]);
-
-  const { vw, vh } = layout;
+  const brideHeads = useMemo(() => brideList.reduce((s, r) => s + (Number(r.guests) || 1), 0), [brideList]);
+  const groomHeads = useMemo(() => groomList.reduce((s, r) => s + (Number(r.guests) || 1), 0), [groomList]);
 
   return (
     <div className="space-y-3">
-      {/* Interactive Constellation / Linked Network Stage (overflow-clip prevents focus auto-scroll clipping!) */}
       <div
-        className="relative rounded-3xl overflow-clip border-2 border-[#E6C76B]/65 shadow-[0_18px_46px_rgba(44,8,18,0.42)]"
+        className="relative rounded-3xl overflow-clip border-2 border-[#E6C76B]/65 shadow-[0_18px_46px_rgba(32,10,18,0.34)] p-4 sm:p-5 text-[#FFF8EB]"
         style={{
           background:
-            'radial-gradient(ellipse 80% 72% at 50% 35%, #5D0F27 0%, #340816 54%, #132C30 100%)',
+            'radial-gradient(ellipse 85% 75% at 50% 28%, var(--theme-primary, #6E1630) 0%, var(--theme-header-start, #340816) 62%, #14191F 100%)',
         }}
       >
-        {/* Subtle rotating golden Sikku Kolam mandala aura behind couple hub */}
+        {/* Subtle rotating high-res real Sikku Kolam gold aura */}
         <motion.img
           src="/opening/parts/kolam-round-gold.webp"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none select-none absolute left-1/2 top-[28%] sm:top-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] sm:w-[390px] opacity-[0.13]"
           animate={{ rotate: 360 }}
-          transition={{ duration: 90, repeat: Infinity, ease: 'linear' }}
+          transition={{ duration: 120, repeat: Infinity, ease: 'linear' }}
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] object-contain opacity-[0.08]"
         />
 
-        {/* Top micro legend */}
-        <div className="relative z-10 flex items-center justify-between px-4 pt-3 pb-1 text-[10px] font-semibold tracking-wider uppercase text-[#FCEBB9]/85">
-          <span className="inline-flex items-center gap-1.5">
-            <Share2 className="w-3 h-3 text-[#F4D473]" />
-            Linked Guest Network
-          </span>
-          <span className="text-[#FCEBB9]/70 text-[9px] sm:text-[10px]">Tap node to trace</span>
-        </div>
-
-        {/* Scalable SVG + interactive overlay */}
-        <div className="relative w-full" style={{ aspectRatio: `${vw} / ${vh}` }}>
-          <svg
-            viewBox={`0 0 ${vw} ${vh}`}
-            className="w-full h-full block"
-            role="img"
-            aria-label="Interactive wedding guest RSVP network linking guests to Padmini and Venkat"
+        {/* Top Couple Centerpiece Medallion */}
+        <div className="relative z-10 flex flex-col items-center text-center">
+          <div
+            className="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-[3px] shadow-[0_0_28px_rgba(240,202,94,0.45)]"
+            style={{ background: 'linear-gradient(145deg, #FCE79E, #C9921D, #FCE79E)' }}
           >
-            <defs>
-              <linearGradient id="linkBride" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#F5A7BD" stopOpacity="0.92" />
-                <stop offset="100%" stopColor="#F4D473" stopOpacity="0.96" />
-              </linearGradient>
-              <linearGradient id="linkGroom" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#F4D473" stopOpacity="0.96" />
-                <stop offset="100%" stopColor="#72DFEB" stopOpacity="0.92" />
-              </linearGradient>
-              <filter id="nodeGlow" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="4" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-
-            {/* Primary glowing threads: Couple Hub <-> Team Padhu & Team Venkat */}
-            <path
-              d={curvedPath(layout.brideHub, layout.center, isMobile ? -0.18 : -0.06)}
-              fill="none"
-              stroke="url(#linkBride)"
-              strokeWidth={selectedNode?.side === 'bride' || focusedSide === 'bride' ? 3.8 : 2.6}
-              strokeDasharray="6 5"
-              opacity={selectedNode && selectedNode.side !== 'bride' ? 0.25 : 0.94}
-              style={{ transition: 'all 260ms ease' }}
-            >
-              <animate attributeName="stroke-dashoffset" from="22" to="0" dur="2.8s" repeatCount="indefinite" />
-            </path>
-            <path
-              d={curvedPath(layout.center, layout.groomHub, isMobile ? -0.18 : -0.06)}
-              fill="none"
-              stroke="url(#linkGroom)"
-              strokeWidth={selectedNode?.side === 'groom' || focusedSide === 'groom' ? 3.8 : 2.6}
-              strokeDasharray="6 5"
-              opacity={selectedNode && selectedNode.side !== 'groom' ? 0.25 : 0.94}
-              style={{ transition: 'all 260ms ease' }}
-            >
-              <animate attributeName="stroke-dashoffset" from="22" to="0" dur="2.8s" repeatCount="indefinite" />
-            </path>
-
-            {/* Subtle family divider thread on mobile vertical tree */}
-            {isMobile && (
-              <line
-                x1={180}
-                y1={120}
-                x2={180}
-                y2={vh - 20}
-                stroke="rgba(244,212,115,0.16)"
-                strokeWidth="1"
-                strokeDasharray="3 7"
+            <div className="w-full h-full rounded-full overflow-hidden bg-[#FFF8EB]">
+              <img
+                src={CONFIG.coupleAssets.finalPortrait || '/couple/couple-final.jpg'}
+                alt={`${CONFIG.brideName} & ${CONFIG.groomName}`}
+                className="w-full h-full object-cover object-top"
               />
-            )}
-
-            {/* Ghost invitation links when no real RSVPs exist yet */}
-            {previewNodes.map((p, i) => {
-              const hub = p.side === 'bride' ? layout.brideHub : layout.groomHub;
-              return (
-                <g key={i}>
-                  <path
-                    d={curvedPath(hub, p, i % 2 === 0 ? 0.14 : -0.14)}
-                    fill="none"
-                    stroke={p.color}
-                    strokeWidth="1.5"
-                    strokeDasharray="4 6"
-                    opacity="0.45"
-                  />
-                  <circle cx={p.x} cy={p.y} r={isMobile ? 21 : 22} fill="rgba(255,248,232,0.08)" stroke={p.color} strokeWidth="1.5" strokeDasharray="3 3" />
-                  <text x={p.x} y={p.y + 4} textAnchor="middle" fill="#FFF8E8" fontSize="11" fontWeight="600" opacity="0.85">
-                    {p.label}
-                  </text>
-                </g>
-              );
-            })}
-
-            {/* Live Guest Links (curved status-colored threads from each guest node to their team hub) */}
-            {allNodes.map((n, i) => {
-              const nid = n.rsvpId || n.id || n.name;
-              const isSelected = selectedId === nid;
-              const isReached = String(n.checkedIn) === 'true' || n.checkedIn === true;
-              const statusKey = isReached ? 'reached' : n.attending || 'yes';
-              const meta = NODE_STATUS[statusKey] || NODE_STATUS.yes;
-              const dimmed = (selectedId && !isSelected) || (focusedSide && n.side !== focusedSide);
-              return (
-                <path
-                  key={`link_${nid}_${i}`}
-                  d={curvedPath(n.hub, n, n.side === 'bride' ? (i % 2 === 0 ? 0.16 : -0.12) : i % 2 === 0 ? -0.16 : 0.12)}
-                  fill="none"
-                  stroke={isSelected ? '#FFE596' : meta.stroke}
-                  strokeWidth={isSelected ? 3.5 : 1.9}
-                  strokeDasharray={isSelected ? 'none' : '4 4'}
-                  opacity={dimmed ? 0.16 : isSelected ? 1 : 0.78}
-                  filter={isSelected ? 'url(#nodeGlow)' : undefined}
-                  style={{ transition: 'all 260ms ease' }}
-                />
-              );
-            })}
-          </svg>
-
-          {/* HTML Interactive Nodes Layer */}
-          <div className="absolute inset-0">
-            {/* Team Padhu Hub */}
-            <button
-              type="button"
-              onClick={() => {
-                haptic(8);
-                setSelectedId(null);
-                setFocusedSide((s) => (s === 'bride' ? null : 'bride'));
-              }}
-              style={{ left: `${(layout.brideHub.x / vw) * 100}%`, top: `${(layout.brideHub.y / vh) * 100}%` }}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 w-[60px] h-[60px] sm:w-[74px] sm:h-[74px] rounded-full border-2 flex flex-col items-center justify-center text-center shadow-xl transition active:scale-95 ${
-                focusedSide === 'bride' ? 'border-[#FFE596] scale-105' : 'border-[#F5A7BD]/85'
-              }`}
-              title={`Filter ${CONFIG.brideName}'s side`}
-            >
-              <span
-                className="w-full h-full rounded-full flex flex-col items-center justify-center px-1"
-                style={{ background: 'linear-gradient(135deg, #981538 0%, #560B21 100%)' }}
-              >
-                <span className="font-serif text-[10.5px] sm:text-xs font-bold text-[#FFF8EB] leading-tight">
-                  {CONFIG.brideName}
-                </span>
-                <span className="text-[9.5px] text-[#FCEBB9] font-semibold mt-0.5 tabular-nums">
-                  {stats?.brideCount ?? 0}
-                </span>
-              </span>
-            </button>
-
-            {/* Center Couple Medallion Hub */}
-            <button
-              type="button"
-              onClick={() => {
-                haptic(8);
-                setSelectedId(null);
-                setFocusedSide(null);
-              }}
-              style={{ left: `${(layout.center.x / vw) * 100}%`, top: `${(layout.center.y / vh) * 100}%` }}
-              className="absolute -translate-x-1/2 -translate-y-1/2 w-[72px] h-[72px] sm:w-[96px] sm:h-[96px] rounded-full p-[3px] shadow-[0_0_28px_rgba(244,212,115,0.55)] transition hover:scale-105 active:scale-95"
-              title="Reset network view"
-            >
-              <span
-                className="w-full h-full rounded-full flex flex-col items-center justify-center text-center border border-[#FFF4CE]/60"
-                style={{
-                  background: 'linear-gradient(145deg, #F6DC84 0%, #B87F16 48%, #73112B 100%)',
-                }}
-              >
-                <Heart className="w-3 h-3 sm:w-4 sm:h-4 text-[#FFFDF5] fill-[#FFFDF5] mb-0.5" />
-                <span className="font-serif text-[10px] sm:text-xs font-bold text-[#FFFDF5] leading-none">
-                  P &amp; V
-                </span>
-                <span className="text-[8px] sm:text-[9px] text-[#FFF4CE] font-semibold mt-0.5 tabular-nums">
-                  {stats?.totalGuests ?? rsvps.length} guests
-                </span>
-              </span>
-            </button>
-
-            {/* Team Venkat Hub */}
-            <button
-              type="button"
-              onClick={() => {
-                haptic(8);
-                setSelectedId(null);
-                setFocusedSide((s) => (s === 'groom' ? null : 'groom'));
-              }}
-              style={{ left: `${(layout.groomHub.x / vw) * 100}%`, top: `${(layout.groomHub.y / vh) * 100}%` }}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 w-[60px] h-[60px] sm:w-[74px] sm:h-[74px] rounded-full border-2 flex flex-col items-center justify-center text-center shadow-xl transition active:scale-95 ${
-                focusedSide === 'groom' ? 'border-[#FFE596] scale-105' : 'border-[#72DFEB]/85'
-              }`}
-              title={`Filter ${CONFIG.groomName}'s side`}
-            >
-              <span
-                className="w-full h-full rounded-full flex flex-col items-center justify-center px-1"
-                style={{ background: 'linear-gradient(135deg, #136B74 0%, #093C42 100%)' }}
-              >
-                <span className="font-serif text-[10.5px] sm:text-xs font-bold text-[#FFF8EB] leading-tight">
-                  {CONFIG.groomName}
-                </span>
-                <span className="text-[9.5px] text-[#D2F6FA] font-semibold mt-0.5 tabular-nums">
-                  {stats?.groomCount ?? 0}
-                </span>
-              </span>
-            </button>
-
-            {/* Live Guest Nodes */}
-            {allNodes.map((n, idx) => {
-              const nid = n.rsvpId || n.id || n.name;
-              const isSelected = selectedId === nid;
-              const isReached = String(n.checkedIn) === 'true' || n.checkedIn === true;
-              const statusKey = isReached ? 'reached' : n.attending || 'yes';
-              const meta = NODE_STATUS[statusKey] || NODE_STATUS.yes;
-              const dimmed = (selectedId && !isSelected) || (focusedSide && n.side !== focusedSide);
-
-              return (
-                <button
-                  key={`node_${nid}_${idx}`}
-                  type="button"
-                  onClick={() => {
-                    haptic(10);
-                    setFocusedSide(null);
-                    setSelectedId((prev) => (prev === nid ? null : nid));
-                  }}
-                  style={{
-                    left: `${(n.x / vw) * 100}%`,
-                    top: `${(n.y / vh) * 100}%`,
-                    opacity: dimmed ? 0.28 : 1,
-                  }}
-                  className={`absolute -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center transition duration-200 ${
-                    isSelected ? 'z-20 scale-110' : 'z-10 hover:scale-105'
-                  }`}
-                  aria-label={`${n.name}, ${meta.label}`}
-                >
-                  <span
-                    className={`w-[42px] h-[42px] sm:w-12 sm:h-12 rounded-full overflow-hidden border-[2.5px] shadow-lg flex items-center justify-center ${
-                      isReached ? 'ring-2 ring-[#4AE3B5]/50' : ''
-                    } ${isSelected ? 'ring-2 ring-[#FFE596]/80' : ''}`}
-                    style={{
-                      borderColor: isSelected ? '#FFE596' : meta.stroke,
-                      backgroundColor: n.side === 'groom' ? '#0F4F56' : '#6A122B',
-                    }}
-                  >
-                    {n.selfieData || n.avatarUrl ? (
-                      <img src={n.selfieData || n.avatarUrl} alt={n.name} className="w-full h-full object-cover object-top" />
-                    ) : n.avatar ? (
-                      <AvatarRenderer config={n.avatar} size={42} />
-                    ) : (
-                      <span className="font-serif text-sm font-bold text-[#FFF8EB]">
-                        {(n.name || '?').trim().charAt(0).toUpperCase()}
-                      </span>
-                    )}
-                  </span>
-                  <span className="mt-1 px-2 py-[1px] rounded-full text-[9px] font-semibold text-[#FFF8E8] bg-[#240710]/90 border border-[#F4D473]/25 whitespace-nowrap max-w-[78px] truncate shadow">
-                    {n.name}
-                  </span>
-                </button>
-              );
-            })}
+            </div>
           </div>
+          <div className="mt-2 font-serif text-lg sm:text-xl font-bold text-[#FFE8A3]">
+            {CONFIG.brideName} &amp; {CONFIG.groomName}
+          </div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-[#FCEFC8]/85">
+            {stats?.totalGuests || 0} Guest{(stats?.totalGuests || 0) === 1 ? '' : 's'} · {rsvps.length} Response{rsvps.length === 1 ? '' : 's'}
+          </div>
+
+          {/* Decorative gold connector trunk */}
+          <div className="w-[1.5px] h-4 bg-gradient-to-b from-[#F0CA5E]/80 to-[#F0CA5E]/25 mt-2" />
+          <div className="w-[54%] sm:w-[58%] h-[1.5px] bg-gradient-to-r from-[#E6A0B4]/65 via-[#F0CA5E]/90 to-[#7EDBE6]/65 rounded-full" />
         </div>
 
-        {/* Docked Selected Guest Detail Card right inside the network frame (visible immediately without scrolling!) */}
-        <AnimatePresence mode="wait">
-          {selectedNode && (
-            <motion.div
-              key={selectedNode.rsvpId || selectedNode.name}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 6 }}
-              className="relative z-20 mx-3 mb-2.5 rounded-2xl bg-[#FFF9EE] border-2 border-[#E6C76B] p-3 shadow-xl flex items-center gap-3"
+        {/* Two Balanced Wings: Team Padmini | Team Venkat */}
+        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-3">
+          {[
+            {
+              key: 'bride',
+              title: `Team ${CONFIG.brideName}`,
+              ring: '#E6A0B4',
+              bg: 'rgba(122, 24, 51, 0.28)',
+              border: 'rgba(230, 160, 180, 0.45)',
+              list: brideList,
+              heads: brideHeads,
+              clusters: brideClusters,
+            },
+            {
+              key: 'groom',
+              title: `Team ${CONFIG.groomName}`,
+              ring: '#7EDBE6',
+              bg: 'rgba(15, 97, 105, 0.28)',
+              border: 'rgba(126, 219, 230, 0.45)',
+              list: groomList,
+              heads: groomHeads,
+              clusters: groomClusters,
+            },
+          ].map((wing) => (
+            <div
+              key={wing.key}
+              className="rounded-2xl p-3.5 border backdrop-blur-sm flex flex-col gap-3"
+              style={{ backgroundColor: wing.bg, borderColor: wing.border }}
             >
-              <button
-                type="button"
-                onClick={() => setSelectedId(null)}
-                aria-label="Close guest details"
-                className="absolute top-2 right-2 w-7 h-7 rounded-full hover:bg-[#7A1833]/10 flex items-center justify-center text-[#5A392C]"
-              >
-                <X className="w-4 h-4" />
-              </button>
-              <div
-                className="w-12 h-12 rounded-full overflow-hidden border-[2.5px] shrink-0 flex items-center justify-center"
-                style={{
-                  borderColor: selectedNode.side === 'groom' ? '#15636E' : '#8B1433',
-                  backgroundColor: selectedNode.side === 'groom' ? '#15636E' : '#8B1433',
-                }}
-              >
-                {selectedNode.selfieData || selectedNode.avatarUrl ? (
-                  <img src={selectedNode.selfieData || selectedNode.avatarUrl} alt={selectedNode.name} className="w-full h-full object-cover object-top" />
-                ) : (
-                  <span className="font-serif text-lg font-bold text-[#FFF8EB]">
-                    {(selectedNode.name || '?').trim().charAt(0).toUpperCase()}
-                  </span>
-                )}
-              </div>
-              <div className="min-w-0 pr-6">
-                <div className="font-serif text-base font-bold text-[#3D0D1A] leading-tight truncate">
-                  {selectedNode.name}
-                </div>
-                <div className="text-[11px] font-medium text-[#6B4A3A] mt-0.5 flex flex-wrap items-center gap-1.5">
-                  <span className="inline-flex items-center gap-1">
-                    <Users className="w-3 h-3 text-[#9E6B13]" />
-                    {selectedNode.side === 'groom' ? `Team ${CONFIG.groomName}` : `Team ${CONFIG.brideName}`} · {selectedNode.guests || 1} guest{(selectedNode.guests || 1) > 1 ? 's' : ''}
+              {/* Wing Header Hub */}
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span
+                    className="w-2.5 h-2.5 rounded-full shrink-0"
+                    style={{ backgroundColor: wing.ring, boxShadow: `0 0 10px ${wing.ring}` }}
+                  />
+                  <span className="font-serif text-[16px] font-bold text-[#FFF8EB] truncate">
+                    {wing.title}
                   </span>
                 </div>
-                <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                  {(() => {
-                    const isR = String(selectedNode.checkedIn) === 'true' || selectedNode.checkedIn === true;
-                    const sk = isR ? 'reached' : selectedNode.attending || 'yes';
-                    const meta = NODE_STATUS[sk] || NODE_STATUS.yes;
-                    const Icon = meta.icon;
-                    return (
-                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-semibold ${meta.badge}`}>
-                        <Icon className="w-2.5 h-2.5" /> {meta.label}
-                      </span>
-                    );
-                  })()}
-                  {selectedNode.foodNote && (
-                    <span className="text-[10.5px] text-[#5A392C] italic truncate max-w-[165px]">
-                      “{selectedNode.foodNote}”
-                    </span>
-                  )}
-                </div>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/30 text-[#FFE8A3] tabular-nums shrink-0">
+                  {wing.heads} guest{wing.heads === 1 ? '' : 's'}
+                </span>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
 
-        {/* Status dot legend bar */}
-        <div className="relative z-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-3 py-2.5 border-t border-[#F4D473]/25 bg-black/30 text-[9.5px] text-[#FCEBB9]">
-          {Object.entries(NODE_STATUS).map(([k, v]) => (
-            <span key={k} className="inline-flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: v.stroke }} />
-              {v.label}
-            </span>
+              {/* Empty state preview */}
+              {wing.list.length === 0 ? (
+                <div className="py-5 text-center text-xs text-[#FFF6E5]/75 italic">
+                  Waiting for the first reply on {wing.title} — tap above to join!
+                </div>
+              ) : useClusterMode ? (
+                /* 50–1,000+ GUEST SCALABLE CLUSTER VIEW */
+                <div className="grid grid-cols-2 gap-2">
+                  {wing.clusters.map((cl) => {
+                    const Icon = cl.meta.icon;
+                    return (
+                      <button
+                        key={cl.key}
+                        type="button"
+                        onClick={() => {
+                          haptic(8);
+                          onSelectCluster?.(wing.key, cl.key);
+                        }}
+                        className="rounded-xl p-2.5 border text-left transition hover:bg-white/15 active:scale-[0.98]"
+                        style={{
+                          backgroundColor: 'rgba(0,0,0,0.22)',
+                          borderColor: cl.count > 0 ? `${cl.meta.stroke}88` : 'rgba(255,255,255,0.12)',
+                        }}
+                      >
+                        <div className="flex items-center justify-between gap-1.5">
+                          <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider truncate" style={{ color: cl.meta.stroke }}>
+                            <Icon className="w-3 h-3 shrink-0" />
+                            <span className="truncate">{cl.meta.short}</span>
+                          </span>
+                          <span className="font-serif text-[17px] font-bold text-white tabular-nums leading-none shrink-0">
+                            {cl.heads}
+                          </span>
+                        </div>
+                        <div className="mt-1.5 flex items-center justify-between">
+                          <div className="flex -space-x-2">
+                            {cl.samples.map((s, idx) => (
+                              <span
+                                key={s.rsvpId || idx}
+                                className="w-6 h-6 rounded-full overflow-hidden border border-[#FFF8EB]/80 bg-black/40 flex items-center justify-center text-[9px] font-bold text-white"
+                              >
+                                {s.selfieData || s.avatarUrl ? (
+                                  <img src={s.selfieData || s.avatarUrl} alt="" className="w-full h-full object-cover" />
+                                ) : (
+                                  (s.name || '?').trim().charAt(0).toUpperCase()
+                                )}
+                              </span>
+                            ))}
+                          </div>
+                          <span className="text-[9.5px] text-[#FFF6E5]/75 tabular-nums">
+                            {cl.count} fam{cl.count === 1 ? '' : 's'}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                /* INTIMATE VIEW (<= 18 guests): Clean crisp linked guest portraits */
+                <div className="grid grid-cols-3 gap-2">
+                  {wing.list.map((g, idx) => {
+                    const sk = getStatusKey(g);
+                    const meta = STATUS_META[sk] || STATUS_META.yes;
+                    const active = selectedNode && (selectedNode.rsvpId || selectedNode.name) === (g.rsvpId || g.name);
+                    return (
+                      <button
+                        key={g.rsvpId || idx}
+                        type="button"
+                        onClick={() => {
+                          haptic(8);
+                          setSelectedNode(active ? null : g);
+                        }}
+                        className={`rounded-xl p-2 flex flex-col items-center text-center transition border ${
+                          active ? 'bg-white/20 border-[#FFE8A3]' : 'bg-black/20 border-white/10 hover:bg-white/12'
+                        }`}
+                      >
+                        <div
+                          className="w-11 h-11 rounded-full overflow-hidden border-2 flex items-center justify-center shadow"
+                          style={{ borderColor: meta.stroke, backgroundColor: meta.ring }}
+                        >
+                          {g.selfieData || g.avatarUrl ? (
+                            <img src={g.selfieData || g.avatarUrl} alt={g.name} className="w-full h-full object-cover object-top" />
+                          ) : g.avatar ? (
+                            <AvatarRenderer config={g.avatar} size={40} />
+                          ) : (
+                            <span className="font-serif text-base font-bold text-[#FFF8EB]">
+                              {(g.name || '?').trim().charAt(0).toUpperCase()}
+                            </span>
+                          )}
+                        </div>
+                        <span className="mt-1 text-[10.5px] font-semibold text-[#FFF8EB] line-clamp-1 w-full">
+                          {g.name}
+                        </span>
+                        <span className="text-[9px] tabular-nums" style={{ color: meta.stroke }}>
+                          {g.guests || 1} · {meta.short}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           ))}
         </div>
+
+        {/* Helpful jump pill when many guests exist */}
+        {useClusterMode && (
+          <div className="relative z-10 mt-3.5 text-center">
+            <button
+              type="button"
+              onClick={() => onSelectCluster?.('all', 'all')}
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/22 border border-[#F0CA5E]/60 text-[11px] font-semibold text-[#FFE8A3] transition"
+            >
+              <ArrowDown className="w-3 h-3" />
+              Tap any cluster above or browse full searchable directory ({rsvps.length} guests)
+            </button>
+          </div>
+        )}
       </div>
 
-      {!selectedNode && (
-        isEmpty ? (
-          <div className="rounded-2xl bg-[#FFF9EE] border border-dashed border-[#D4AF37]/60 p-3 text-center text-xs text-[#6B4A3A]">
-            Confirm above to place your portrait right inside <strong className="text-[#3D0D1A]">{CONFIG.brideName} &amp; {CONFIG.groomName}&apos;s</strong> linked family network!
-          </div>
-        ) : (
-          <div className="rounded-2xl bg-[#FFF9EE] border border-[#D4AF37]/35 px-3 py-2 text-center text-[11px] text-[#6B4A3A]">
-            Tap any guest portrait or team hub above to highlight their connection path.
-          </div>
-        )
-      )}
+      {/* Selected Guest Docked Detail Card */}
+      <AnimatePresence>
+        {selectedNode && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 6 }}
+            className="rounded-2xl bg-white border-2 p-3.5 shadow-lg flex items-start gap-3"
+            style={{ borderColor: 'var(--theme-gold-muted, #C9921D)' }}
+          >
+            {(() => {
+              const sk = getStatusKey(selectedNode);
+              const meta = STATUS_META[sk] || STATUS_META.yes;
+              const Icon = meta.icon;
+              return (
+                <>
+                  <div
+                    className="w-12 h-12 rounded-full overflow-hidden border-2 shrink-0 flex items-center justify-center"
+                    style={{ borderColor: meta.stroke, backgroundColor: meta.ring }}
+                  >
+                    {selectedNode.selfieData || selectedNode.avatarUrl ? (
+                      <img src={selectedNode.selfieData || selectedNode.avatarUrl} alt="" className="w-full h-full object-cover object-top" />
+                    ) : (
+                      <span className="font-serif text-lg font-bold text-[#FFF8EB]">
+                        {(selectedNode.name || '?').trim().charAt(0).toUpperCase()}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-serif text-lg font-bold truncate" style={{ color: 'var(--theme-ink)' }}>
+                        {selectedNode.name}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedNode(null)}
+                        aria-label="Close details"
+                        className="p-1 rounded-full hover:bg-black/5"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold ${meta.badge}`}>
+                        <Icon className="w-3 h-3" /> {meta.label}
+                      </span>
+                      <span className="text-[11px]" style={{ color: 'var(--theme-subink)' }}>
+                        {selectedNode.team === 'groom' ? `Team ${CONFIG.groomName}` : `Team ${CONFIG.brideName}`} · {selectedNode.guests || 1} guest{(selectedNode.guests || 1) > 1 ? 's' : ''}
+                      </span>
+                    </div>
+                    {selectedNode.foodNote && (
+                      <p className="mt-1.5 text-xs italic" style={{ color: 'var(--theme-subink)' }}>
+                        “{selectedNode.foodNote}”
+                      </p>
+                    )}
+                  </div>
+                </>
+              );
+            })()}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

@@ -110,8 +110,9 @@ export function ThemeSettingsModal({
                       onSelectTheme?.(theme.id);
                     }}
                     className={`w-full rounded-2xl p-2.5 border-2 flex items-center gap-3 text-left transition active:scale-[0.98] ${
-                      active ? 'border-[#C9921D] bg-white shadow-md' : 'border-[#D4AF37]/30 bg-white/65 hover:bg-white'
+                      active ? 'bg-white shadow-md' : 'bg-white/65 hover:bg-white'
                     }`}
+                    style={{ borderColor: active ? 'var(--theme-primary)' : 'var(--theme-border)' }}
                   >
                     <div
                       className="w-12 h-12 rounded-xl overflow-hidden border border-[#D4AF37]/50 shrink-0 shadow-sm relative"
@@ -131,9 +132,12 @@ export function ThemeSettingsModal({
                       <div className="text-[11px] text-[#6B4A3A]">{theme.subtitle}</div>
                     </div>
                     <span
-                      className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition ${
-                        active ? 'bg-[#C9921D] text-white' : 'border border-[#D4AF37]/50 text-transparent'
-                      }`}
+                      className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition"
+                      style={
+                        active
+                          ? { backgroundColor: 'var(--theme-primary)', color: '#FFFFFF' }
+                          : { border: '1px solid var(--theme-border)', color: 'transparent' }
+                      }
                     >
                       <Check className="w-3.5 h-3.5 stroke-[3]" />
                     </span>

@@ -20,6 +20,7 @@ import { useI18n } from '../i18n/index.jsx';
 import { fetchWishes, submitWish, uploadMediaChunked, IS_LIVE_BACKEND } from '../utils/api.js';
 import { MandapamScene } from '../components/mandapam/MandapamScene.jsx';
 import { LampLightVignette, SaptapadiLoader } from '../components/rituals/RitualVignettes.jsx';
+import { InfoTip } from '../components/ui/InfoTip.jsx';
 import { sound } from '../utils/sound.js';
 import { haptic } from '../utils/haptics.js';
 
@@ -382,7 +383,7 @@ export function WishesPage({ guestName = '' }) {
               type="button"
               onClick={() => openComposer('video')}
               className="min-h-[46px] px-4 rounded-full font-semibold text-sm shadow-lg inline-flex items-center gap-1.5 border border-[#F2D273]/70 active:scale-95 transition"
-              style={{ backgroundColor: 'rgba(122, 24, 51, 0.95)', color: '#FFF8EB' }}
+              style={{ backgroundColor: 'var(--theme-primary)', color: '#FFF8EB' }}
             >
               <Video className="w-4 h-4 text-[#FCE29B]" /> Video Wish
             </button>
@@ -390,7 +391,7 @@ export function WishesPage({ guestName = '' }) {
         </div>
       </MandapamScene>
 
-      {/* Redesigned Luxury Keepsake Wish Board */}
+      {/* Redesigned Luxury Wish Board */}
       <div className="max-w-5xl mx-auto px-4 mt-6">
         {!IS_LIVE_BACKEND && ENV.isDev && (
           <div className="mb-4 rounded-2xl bg-amber-100 border border-amber-400 text-amber-900 p-3 text-xs flex items-start gap-2">
@@ -400,10 +401,10 @@ export function WishesPage({ guestName = '' }) {
         )}
 
         <div
-          className="rounded-[2rem] p-4 sm:p-6 md:p-7 border-2 shadow-[0_16px_44px_rgba(45,18,10,0.12)] relative overflow-hidden"
+          className="rounded-[2rem] p-4 sm:p-6 md:p-7 border-2 shadow-[0_16px_44px_var(--theme-shadow)] relative overflow-hidden"
           style={{
-            background: 'linear-gradient(180deg, #F6ECD8 0%, #EDE0C6 100%)',
-            borderColor: 'rgba(196, 152, 54, 0.55)',
+            background: 'linear-gradient(180deg, var(--theme-surface) 0%, var(--theme-surface-strong) 100%)',
+            borderColor: 'var(--theme-border)',
           }}
         >
           {/* Subtle woven kolam watermark in background */}
@@ -417,16 +418,23 @@ export function WishesPage({ guestName = '' }) {
             }}
           />
 
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-[#C5A462]/40">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b" style={{ borderColor: 'var(--theme-border)' }}>
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-full bg-[#7A1833] text-[#FCE69E] flex items-center justify-center shadow">
+              <div className="w-9 h-9 rounded-full text-[#FCE69E] flex items-center justify-center shadow" style={{ backgroundColor: 'var(--theme-primary)' }}>
                 <MessageSquareHeart className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#3D0D1A] leading-tight">
-                  Blessings Wall ({counts.all})
-                </h2>
-                <p className="text-[11px] text-[#6B4A3A]">Treasured notes, voices &amp; videos from loved ones</p>
+                <div className="flex items-center gap-1.5">
+                  <h2 className="font-serif text-xl sm:text-2xl font-bold leading-tight" style={{ color: 'var(--theme-ink)' }}>
+                    Blessings Wall ({counts.all})
+                  </h2>
+                  <InfoTip
+                    title="How to leave a blessing"
+                    text="Share a warm written note, voice recording, or short video wish for Padmini & Venkat using the buttons above. Filter notes by type right here!"
+                    size="xs"
+                  />
+                </div>
+                <p className="text-[11px]" style={{ color: 'var(--theme-subink)' }}>Treasured notes, voices &amp; videos from loved ones</p>
               </div>
             </div>
 
@@ -447,8 +455,8 @@ export function WishesPage({ guestName = '' }) {
                     className="px-3 py-1.5 rounded-full text-xs font-semibold border transition"
                     style={
                       active
-                        ? { backgroundColor: '#7A1833', color: '#FFF8EB', borderColor: '#7A1833' }
-                        : { backgroundColor: '#FFFDF8', color: '#4A2C22', borderColor: 'rgba(196,152,54,0.45)' }
+                        ? { backgroundColor: 'var(--theme-primary)', color: '#FFF8EB', borderColor: 'var(--theme-primary)' }
+                        : { backgroundColor: '#FFFDF8', color: 'var(--theme-ink)', borderColor: 'var(--theme-border)' }
                     }
                   >
                     {pill.label}
