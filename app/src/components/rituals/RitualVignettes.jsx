@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 /**
  * Ambient Tamil Wedding Ritual Vignettes
  * ---------------------------------------
- *  - OonjalSwayVignette   : Real Padhu & Venkat sitting together on the carved teakwood
+ *  - OonjalSwayVignette   : Real Padmini & Venkat sitting together on the carved teakwood
  *                           Oonjal swing with brass chains, jasmine, roses & marigolds!
  *  - LampLightVignette    : flickering kuthuvilakku when a wish is pinned
  *  - SaptapadiLoader      : seven gentle sacred footsteps as a loader
@@ -29,7 +29,7 @@ export function OonjalSwayVignette({ className = '', size = 'md' }) {
       <div className="relative w-full aspect-[3/4] rounded-[26px] overflow-hidden border-[2.5px] border-[#E6C76B]/85 shadow-[0_14px_34px_rgba(0,0,0,0.42)] bg-[#FAF4E8]">
         <img
           src="/couple/oonjal-couple.webp"
-          alt="Padhu and Venkat smiling together on their carved teakwood oonjal swing"
+          alt="Padmini and Venkat smiling together on their carved teakwood oonjal swing"
           className="w-full h-full object-cover object-top"
         />
       </div>

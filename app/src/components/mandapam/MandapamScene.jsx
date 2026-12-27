@@ -93,16 +93,19 @@ export function MandapamScene({
         className="pointer-events-none absolute inset-0 overflow-hidden"
         aria-hidden="true"
       >
-        <img
-          src="/mandapam/mandapam-dawn.jpg"
-          alt=""
-          className="w-full h-full object-cover transition-transform duration-300 ease-out will-change-transform"
-          style={{
-            objectPosition: cfg.objectPosition,
-            filter: cfg.filter,
-            transform: `scale(${cfg.scale}) translate3d(${tilt.x * -0.6}px, ${tilt.y * -0.6 - parY * 0.4}px, 0)`,
-          }}
-        />
+        <picture>
+          <source media="(min-width: 768px)" srcSet="/mandapam/mandapam-srirangam-wide.jpg" />
+          <img
+            src="/mandapam/mandapam-dawn.jpg"
+            alt=""
+            className="w-full h-full object-cover transition-transform duration-300 ease-out will-change-transform"
+            style={{
+              objectPosition: cfg.objectPosition,
+              filter: cfg.filter,
+              transform: `scale(${cfg.scale}) translate3d(${tilt.x * -0.6}px, ${tilt.y * -0.6 - parY * 0.4}px, 0)`,
+            }}
+          />
+        </picture>
 
         {/* Atmospheric Dawn-to-Gold Light Shafts + Floor Kolam on Home Mandapam */}
         {variant === 'home' && (

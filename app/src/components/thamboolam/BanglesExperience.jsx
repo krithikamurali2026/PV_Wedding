@@ -110,58 +110,26 @@ export function BanglesExperience({ guestName = 'Dear Guest', formattedDate = ''
           ))}
         </AnimatePresence>
 
-        {/* Velvet cushion base + stacked 3D-shaded glass bangles */}
-        <div className="relative z-10 flex flex-col items-center justify-center py-2">
-          <div className="relative flex flex-col items-center gap-[5px] w-full max-w-[230px]">
-            {BANGLE_COLORS.map((b, idx) => {
-              const isSelected = b.id === selected.id;
-              return (
-                <motion.button
-                  key={`${b.id}-${bounceTick > 0 ? Math.floor(bounceTick / 1) : 0}`}
-                  type="button"
-                  onClick={() => triggerChime(b, idx)}
-                  aria-label={`Chime ${b.name} bangle`}
-                  initial={false}
-                  animate={{
-                    x: bounceTick > 0 ? [0, idx % 2 === 0 ? 4 : -4, 0] : 0,
-                    scale: isSelected ? 1.045 : 0.985,
-                  }}
-                  transition={{ duration: 0.36, delay: idx * 0.03, ease: 'easeOut' }}
-                  whileTap={{ scale: 0.95 }}
-                  className="relative w-full h-[26px] rounded-full cursor-pointer transition-shadow focus:outline-none"
-                  style={{
-                    background: `linear-gradient(180deg, ${b.highlight} 0%, ${b.fill} 36%, ${b.rim} 100%)`,
-                    boxShadow: isSelected
-                      ? `0 0 0 2px #FCE29B, 0 8px 18px rgba(0,0,0,0.45), inset 0 2px 5px rgba(255,255,255,0.5)`
-                      : '0 4px 10px rgba(0,0,0,0.42), inset 0 1.5px 3px rgba(255,255,255,0.38)',
-                  }}
-                >
-                  {/* Specular glass reflection streak */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-[4px] left-[12%] right-[12%] h-[4px] rounded-full opacity-55"
-                    style={{
-                      background:
-                        'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.85) 35%, rgba(255,255,255,0.95) 50%, rgba(255,255,255,0.2) 85%, transparent 100%)',
-                    }}
-                  />
-                  {/* Delicate gold zari kundan dots */}
-                  <span className="pointer-events-none absolute inset-0 flex items-center justify-around px-6">
-                    {[0, 1, 2, 3, 4].map((d) => (
-                      <span
-                        key={d}
-                        className="w-1.5 h-1.5 rounded-full opacity-90"
-                        style={{
-                          backgroundColor: b.dot,
-                          boxShadow: '0 0 3px rgba(255,245,200,0.85)',
-                        }}
-                      />
-                    ))}
-                  </span>
-                </motion.button>
-              );
-            })}
-          </div>
+        {/* Photorealistic studio macro Glass Bangles hero image */}
+        <div className="relative z-10 flex flex-col items-center justify-center py-1">
+          <motion.button
+            type="button"
+            onClick={() => triggerChime(selected, BANGLE_COLORS.findIndex((b) => b.id === selected.id))}
+            animate={bounceTick > 0 ? { scale: [1, 1.035, 0.99, 1], rotate: [0, -1.5, 1.5, 0] } : {}}
+            transition={{ duration: 0.45 }}
+            whileTap={{ scale: 0.97 }}
+            className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full p-1.5 shadow-[0_18px_42px_rgba(0,0,0,0.5)] cursor-pointer focus:outline-none"
+            style={{
+              background: 'linear-gradient(135deg, #FCE7A2 0%, #C68E1E 50%, #FCE7A2 100%)',
+            }}
+            aria-label="Tap to chime the glass bangles"
+          >
+            <img
+              src="/thamboolam/glass-bangles.jpg"
+              alt="Stack of sunlit crimson, emerald, and gold Tamil wedding glass bangles on ivory Kanjeevaram silk"
+              className="w-full h-full object-cover rounded-full"
+            />
+          </motion.button>
 
           <button
             type="button"
@@ -231,7 +199,7 @@ export function BanglesExperience({ guestName = 'Dear Guest', formattedDate = ''
         {cardPreview && (
           <img
             src={cardPreview}
-            alt="Personalized glass bangles blessing keepsake card"
+            alt="Personalized glass bangles blessing thamboolam card"
             className="mx-auto mb-3 w-full max-w-[210px] rounded-xl shadow-lg border border-[#D4AF37]/50"
           />
         )}
@@ -242,7 +210,7 @@ export function BanglesExperience({ guestName = 'Dear Guest', formattedDate = ''
           className="min-h-[44px] px-6 rounded-full bg-[#7A1833] text-[#FFF8EB] text-xs font-bold inline-flex items-center gap-1.5 shadow disabled:opacity-50"
         >
           {saving ? <Sparkles className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
-          {saving ? 'Preparing keepsake…' : 'Save Bangle Blessing Card'}
+          {saving ? 'Preparing thamboolam…' : 'Save Bangle Blessing Card'}
         </button>
       </div>
     </div>

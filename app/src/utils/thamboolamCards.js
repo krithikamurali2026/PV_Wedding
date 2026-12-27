@@ -292,9 +292,9 @@ function drawRoyalZariFrame(ctx, fx, fy, fw, fh) {
 }
 
 /**
- * Mallipoo Jasmine OR Royal Gold Zari Photo Frame / Keepsake Polaroid.
- * Shows the guest's uploaded image inside the chosen border if available,
- * otherwise defaults cleanly to Padhu & Venkat's wedding portrait!
+ * Photorealistic Mallipoo Jasmine OR Royal Gold Zari Angavastram Photo Frame.
+ * Places the guest's uploaded photo inside the measured ivory window of our studio frame,
+ * otherwise defaults cleanly to Padmini & Venkat's wedding portrait!
  */
 export async function renderDigiPolaroid({
   guestName = 'Guest',
@@ -309,101 +309,141 @@ export async function renderDigiPolaroid({
   canvas.height = 1350;
   const ctx = canvas.getContext('2d');
 
-  // Cream silk keepsake card
-  ctx.fillStyle = '#FAF4E8';
+  // Measured exact inner ivory window coordinates (relative to 864x1152 frame image)
+  const isZari = frameStyle === 'zari';
+  const frameSrc = isZari ? '/thamboolam/frame-angavastram.jpg' : '/thamboolam/frame-mallipoo.jpg';
+  const winRel = isZari
+    ? { x: 0.2917, y: 0.2726, w: 0.4329, h: 0.4731 }
+    : { x: 0.2442, y: 0.2300, w: 0.5266, h: 0.5512 };
+
+  // Matching cotton rag warm ivory base
+  const paperBase = isZari ? '#E4DDD0' : '#E7E4DC';
+  ctx.fillStyle = paperBase;
   ctx.fillRect(0, 0, 1080, 1350);
 
-  // Subtle zari double outer line
-  ctx.strokeStyle = '#D4AF37';
-  ctx.lineWidth = 4;
-  ctx.strokeRect(26, 26, 1028, 1298);
-  ctx.strokeStyle = 'rgba(122, 24, 51, 0.25)';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(42, 42, 996, 1266);
+  const [frameImg, mainImg] = await Promise.all([
+    loadImage(frameSrc),
+    loadImage(selfieData || CONFIG.coupleAssets.finalPortrait || '/couple/couple-final.jpg'),
+  ]);
 
-  // Inner photo frame coordinates
-  const px = 110;
-  const py = 108;
-  const pw = 860;
-  const ph = 930;
+  // Draw photorealistic frame FULL-BLEED across the entire 1080px card width (zero side seams!)
+  const fw = 1080;
+  const fh = fw * (1152 / 864); // 1440px tall
+  const fx = 0;
+  // Center the real frame vertically inside the upper hero band (0..1128)
+  const winCenterRelY = winRel.y + winRel.h / 2;
+  const fy = Math.round(564 - winCenterRelY * fh);
+  const clipBottom = 1126;
 
-  // Warm gold background behind photo
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, 1080, clipBottom);
+  ctx.clip();
+
+  if (frameImg) {
+    // Draw the photorealistic studio frame full-bleed edge-to-edge
+    ctx.drawImage(frameImg, fx, fy, fw, fh);
+  } else {
+    ctx.strokeStyle = '#D4AF37';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(fx + 60, fy + 60, fw - 120, fh - 120);
+  }
+
+  // Exact inner window rectangle in canvas pixels (tiny +2px pad so zero seam!)
+  const px = fx + winRel.x * fw - 2;
+  const py = fy + winRel.y * fh - 2;
+  const pw = winRel.w * fw + 4;
+  const ph = winRel.h * fh + 4;
+
+  // Warm recessed shadow under real frame edge onto the photo
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(px, py, pw, ph);
+  ctx.clip();
+
   const bg = ctx.createLinearGradient(px, py, px, py + ph);
-  bg.addColorStop(0, '#FBF3E2');
-  bg.addColorStop(1, '#EAD7B5');
+  bg.addColorStop(0, '#FBF4E4');
+  bg.addColorStop(1, '#EADBC0');
   ctx.fillStyle = bg;
   ctx.fillRect(px, py, pw, ph);
 
-  // Pick guest's uploaded photo if provided; otherwise default to Padhu & Venkat!
-  const targetSrc = selfieData || CONFIG.coupleAssets.finalPortrait || '/couple/couple-final.jpg';
-  const mainImg = await loadImage(targetSrc);
   if (mainImg) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(px, py, pw, ph);
-    ctx.clip();
     const imgRatio = mainImg.width / mainImg.height;
     const boxRatio = pw / ph;
     let dw, dh, dx, dy;
-    if (selfieData) {
-      // Cover crop neatly centered on portrait face
-      if (imgRatio > boxRatio) {
-        dh = ph;
-        dw = dh * imgRatio;
-      } else {
-        dw = pw;
-        dh = dw / imgRatio;
-      }
+    if (imgRatio > boxRatio) {
+      dh = ph;
+      dw = dh * imgRatio;
       dx = px + (pw - dw) / 2;
-      dy = py + (ph - dh) * 0.22;
+      dy = py;
     } else {
-      // Contain full bride & groom illustration beautifully
-      if (imgRatio > boxRatio) {
-        dw = pw * 0.94;
-        dh = dw / imgRatio;
-      } else {
-        dh = ph * 0.96;
-        dw = dh * imgRatio;
-      }
-      dx = px + (pw - dw) / 2;
-      dy = py + ph - dh;
+      dw = pw;
+      dh = dw / imgRatio;
+      dx = px;
+      dy = py + (ph - dh) * (selfieData ? 0.22 : 0.14);
     }
     ctx.drawImage(mainImg, dx, dy, dw, dh);
-    ctx.restore();
   }
 
-  // Draw lush Mallipoo Jasmine garland OR Royal Gold Zari Angavastram border
-  if (frameStyle === 'zari') {
-    drawRoyalZariFrame(ctx, px, py, pw, ph);
-  } else if (hasJasmineSprig) {
-    drawJasmineGarlandFrame(ctx, px, py, pw, ph);
-  } else {
-    ctx.strokeStyle = '#D4AF37';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(px, py, pw, ph);
-  }
+  // Realistic soft inner shadow cast by the real jasmine garland / silk frame onto photo edges
+  const shTop = ctx.createLinearGradient(px, py, px, py + 24);
+  shTop.addColorStop(0, 'rgba(38, 22, 10, 0.24)');
+  shTop.addColorStop(1, 'rgba(38, 22, 10, 0)');
+  ctx.fillStyle = shTop;
+  ctx.fillRect(px, py, pw, 24);
+  const shLeft = ctx.createLinearGradient(px, py, px + 18, py);
+  shLeft.addColorStop(0, 'rgba(38, 22, 10, 0.18)');
+  shLeft.addColorStop(1, 'rgba(38, 22, 10, 0)');
+  ctx.fillStyle = shLeft;
+  ctx.fillRect(px, py, 18, ph);
+  ctx.restore();
 
-  // Clean royal caption below jasmine frame
+  // Seamless feather fade along bottom of frame into the warm ivory caption band
+  const captionBg = isZari ? '#F5F0E6' : '#F8F5EE';
+  const botFade = ctx.createLinearGradient(0, clipBottom - 90, 0, clipBottom);
+  botFade.addColorStop(0, 'rgba(245, 240, 230, 0)');
+  botFade.addColorStop(0.65, isZari ? 'rgba(245, 240, 230, 0.72)' : 'rgba(248, 245, 238, 0.72)');
+  botFade.addColorStop(1, captionBg);
+  ctx.fillStyle = botFade;
+  ctx.fillRect(0, clipBottom - 90, 1080, 90);
+  ctx.restore();
+
+  // Clean matching caption card band underneath with subtle gold hairline
+  ctx.fillStyle = captionBg;
+  ctx.fillRect(0, clipBottom - 4, 1080, 1354 - clipBottom);
+  ctx.strokeStyle = isZari ? 'rgba(180, 138, 42, 0.55)' : 'rgba(180, 138, 42, 0.48)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(140, clipBottom - 2);
+  ctx.lineTo(940, clipBottom - 2);
+  ctx.stroke();
+
+  // Subtle museum-grade outer gold border framing the full stationery print
+  ctx.strokeStyle = isZari ? 'rgba(14, 79, 86, 0.45)' : 'rgba(180, 138, 42, 0.48)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(22, 22, 1036, 1306);
+
+  // Clean editorial calligraphy caption underneath the realistic frame
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#3D0D1A';
-  ctx.font = `700 56px "Cormorant Garamond", serif`;
+  ctx.fillStyle = isZari ? '#0D4349' : '#3D0D1A';
+  ctx.font = `700 54px "Cormorant Garamond", serif`;
   ctx.fillText(
     selfieData ? `${guestName}` : `${CONFIG.brideName} & ${CONFIG.groomName}`,
     540,
-    1140
+    1186
   );
-  ctx.fillStyle = '#7A1833';
-  ctx.font = `500 40px "Caveat", cursive`;
+  ctx.fillStyle = isZari ? '#9E6B13' : '#7A1833';
+  ctx.font = `500 38px "Caveat", cursive`;
   ctx.fillText(
     selfieData
-      ? `Cherished at ${CONFIG.brideName} & ${CONFIG.groomName}'s Wedding`
-      : `With love for ${guestName}`,
+      ? `Beautiful memories at ${CONFIG.brideName} & ${CONFIG.groomName}'s Wedding`
+      : `With love & blessings for ${guestName}`,
     540,
-    1200
+    1242
   );
-  ctx.fillStyle = '#7A5B4B';
-  ctx.font = `500 24px "Inter", sans-serif`;
-  ctx.fillText(formattedDate || 'Wednesday, 20 January 2027', 540, 1254);
+  ctx.fillStyle = '#6B4A3A';
+  ctx.font = `600 20px "Inter", sans-serif`;
+  ctx.fillText((formattedDate || 'Wednesday, 20 January 2027').toUpperCase(), 540, 1288);
 
   return canvas.toDataURL('image/png');
 }
@@ -498,42 +538,26 @@ export async function renderBangleBlessingCard({
   ctx.font = '600 22px "Inter", sans-serif';
   ctx.fillText('GLASS BANGLES BLESSING', 540, 182);
 
-  // Draw graceful interlocking stack of translucent glass bangles
-  const bangles = [
-    { fill: '#0E7A56', hi: '#6CECB8', rim: '#06402C', y: 310 },
-    { fill: '#A81734', hi: '#FF859D', rim: '#5A0A1B', y: 374 },
-    { fill: '#C7921C', hi: '#FFE894', rim: '#745106', y: 438 },
-    { fill: '#136B78', hi: '#78E8F2', rim: '#08373E', y: 502 },
-    { fill: '#D97B18', hi: '#FFD17D', rim: '#7A3E05', y: 566 },
-  ];
-  bangles.forEach((b) => {
+  // Photorealistic studio macro Glass Bangles medallion centerpiece
+  const banglesImg = await loadImage('/thamboolam/glass-bangles.jpg');
+  if (banglesImg) {
     ctx.save();
-    const bg = ctx.createLinearGradient(250, b.y, 250, b.y + 46);
-    bg.addColorStop(0, b.hi);
-    bg.addColorStop(0.38, b.fill);
-    bg.addColorStop(1, b.rim);
-    ctx.shadowColor = 'rgba(0,0,0,0.45)';
-    ctx.shadowBlur = 16;
-    ctx.shadowOffsetY = 6;
-    ctx.fillStyle = bg;
+    ctx.shadowColor = 'rgba(0,0,0,0.55)';
+    ctx.shadowBlur = 36;
+    ctx.shadowOffsetY = 12;
     ctx.beginPath();
-    ctx.roundRect(230, b.y, 620, 48, 24);
+    ctx.arc(540, 448, 224, 0, Math.PI * 2);
+    ctx.fillStyle = '#E6C76B';
     ctx.fill();
     ctx.restore();
 
-    // Specular glass highlight
-    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.save();
     ctx.beginPath();
-    ctx.roundRect(290, b.y + 8, 500, 7, 4);
-    ctx.fill();
-    // Gold zari kundan dots
-    for (let dx = 330; dx <= 750; dx += 84) {
-      ctx.fillStyle = '#FCE8A0';
-      ctx.beginPath();
-      ctx.arc(dx, b.y + 27, 5, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  });
+    ctx.arc(540, 448, 214, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(banglesImg, 326, 234, 428, 428);
+    ctx.restore();
+  }
 
   // Main poetic subtitle requested by the bride & groom
   ctx.fillStyle = '#FFF9EC';
@@ -622,46 +646,28 @@ export async function renderVelliKasuCard({
   ctx.font = '600 22px "Inter", sans-serif';
   ctx.fillText('AUSPICIOUS SILVER COIN BLESSING', 540, 182);
 
-  // Silver coin centerpiece
+  // Photorealistic studio macro Velli Kasu (antique silver lotus coin) medallion centerpiece
   const cx = 540;
-  const cy = 470;
-  const outerG = ctx.createRadialGradient(cx - 50, cy - 60, 20, cx, cy, 200);
-  outerG.addColorStop(0, '#FFFFFF');
-  outerG.addColorStop(0.45, '#DCE3EC');
-  outerG.addColorStop(0.85, '#99A3B2');
-  outerG.addColorStop(1, '#F2F5F9');
-  ctx.save();
-  ctx.shadowColor = 'rgba(0,0,0,0.48)';
-  ctx.shadowBlur = 32;
-  ctx.shadowOffsetY = 12;
-  ctx.fillStyle = outerG;
-  ctx.beginPath();
-  ctx.arc(cx, cy, 195, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-
-  ctx.strokeStyle = '#6A7584';
-  ctx.lineWidth = 4;
-  ctx.setLineDash([8, 6]);
-  ctx.beginPath();
-  ctx.arc(cx, cy, 166, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  const roundKolam = await loadImage('/opening/parts/kolam-round-gold.webp');
-  if (roundKolam) {
+  const cy = 468;
+  const coinImg = await loadImage('/thamboolam/velli-kasu.jpg');
+  if (coinImg) {
     ctx.save();
-    ctx.globalAlpha = 0.35;
-    ctx.filter = 'grayscale(1) brightness(0.65)';
-    ctx.drawImage(roundKolam, cx - 105, cy - 115, 210, 210);
+    ctx.shadowColor = 'rgba(0,0,0,0.55)';
+    ctx.shadowBlur = 36;
+    ctx.shadowOffsetY = 12;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 224, 0, Math.PI * 2);
+    ctx.fillStyle = '#E6C76B';
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 214, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(coinImg, cx - 214, cy - 214, 428, 428);
     ctx.restore();
   }
-
-  ctx.fillStyle = '#24323F';
-  ctx.font = '700 54px "Noto Serif Tamil", serif';
-  ctx.fillText(motto.tamil, cx, cy + 12);
-  ctx.font = '700 24px "Inter", sans-serif';
-  ctx.fillText(motto.title.toUpperCase(), cx, cy + 56);
 
   ctx.fillStyle = '#FFF9EC';
   ctx.font = 'italic 40px "Cormorant Garamond", serif';

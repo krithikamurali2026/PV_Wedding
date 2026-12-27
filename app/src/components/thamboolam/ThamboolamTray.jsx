@@ -199,7 +199,7 @@ export function ThamboolamTray({
                 </h2>
                 <p className="mt-1 text-xs text-[#FBE9B2]/90 max-w-xs">
                   {isBoy
-                    ? 'Wrapped in royal emerald silk cloth with your auspicious keepsakes'
+                    ? 'Wrapped in royal emerald silk cloth with your auspicious thamboolam'
                     : 'Wrapped in traditional Kanjeevaram silk cloth for you'}
                 </p>
                 <div className="mt-5 px-6 py-3 rounded-full bg-gradient-to-r from-[#C89B2B] via-[#F0D175] to-[#C89B2B] text-[#1E0C10] font-bold text-sm shadow-xl flex items-center gap-2 border border-[#FFF3C4]">
@@ -303,7 +303,7 @@ export function ThamboolamTray({
         className="w-full min-h-[54px] rounded-full bg-gradient-to-r from-[#15595E] to-[#112A22] text-[#FAF3E3] font-semibold text-sm border border-[#E6C76B]/55 shadow-lg flex items-center justify-center gap-2 disabled:opacity-50"
       >
         <ImageDown className="w-4 h-4 text-[#E6C76B]" />
-        {downloadingAll ? 'Creating your keepsake card…' : 'Save Full Thamboolam Card (Image)'}
+        {downloadingAll ? 'Creating your thamboolam card…' : 'Save Full Thamboolam Card (Image)'}
       </button>
     </div>
   );

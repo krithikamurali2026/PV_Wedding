@@ -87,7 +87,7 @@ export function AlbumPage({ guestName = '' }) {
             className="mt-2 text-sm sm:text-base max-w-md mx-auto leading-relaxed"
             style={{ color: '#FCEFC8' }}
           >
-            Your candid clicks mean the world to {CONFIG.brideName} &amp; {CONFIG.groomName}! Upload any number of photos or videos — inside you can choose whether to share publicly or send privately.
+            Your candid clicks add to the beautiful memories made during {CONFIG.brideName} &amp; {CONFIG.groomName}&apos;s wedding! Upload any number of photos or videos — inside you can choose whether to share publicly or send privately.
           </p>
 
           {/* SINGLE Clear Primary Upload Button (Public / Private chosen inside modal!) */}

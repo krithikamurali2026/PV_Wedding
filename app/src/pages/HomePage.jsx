@@ -89,7 +89,7 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
     { id: 'rsvp', num: '1', icon: Users, title: 'Are You Coming?', desc: 'Confirm attendance & view our visual guest wall', bg: 'linear-gradient(135deg, #0F6A73 0%, #0A3E44 100%)' },
     { id: 'album', num: '2', icon: Images, title: 'Share Photos', desc: 'Upload candid photos & videos to our album', bg: 'linear-gradient(135deg, #981538 0%, #5D0B22 100%)' },
     { id: 'wishes', num: '3', icon: MessageSquareHeart, title: 'Wishes Board', desc: 'Share a text, voice, or video blessing', bg: 'linear-gradient(135deg, #B97D14 0%, #744B07 100%)' },
-    { id: 'takehome', num: '4', icon: Gift, title: 'Special Surprise', desc: 'Unwrap your keepsake gift waiting inside', bg: 'linear-gradient(135deg, #62266D 0%, #3A1342 100%)' },
+    { id: 'takehome', num: '4', icon: Gift, title: 'Special Surprise', desc: 'Unwrap your wedding surprise waiting inside', bg: 'linear-gradient(135deg, #62266D 0%, #3A1342 100%)' },
     { id: 'video', num: '5', icon: PlayCircle, title: 'Invitation', desc: 'View our wedding invitation video for reference', bg: 'linear-gradient(135deg, #7C1E38 0%, #440E1E 100%)' },
   ];
 
@@ -98,13 +98,13 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
   return (
     <div className="pb-24 bg-transparent silk-bg-pattern">
       {/* HERO: Full sunlit traditional Tamil temple Mandapam with silk canopy, mango leaves, brass bells, banana trees & kalasams */}
-      <MandapamScene variant="home" scrimOpacity={0.32} className="relative flex flex-col justify-between pt-3 sm:pt-3 pb-6 sm:pb-5 px-4 overflow-hidden min-h-[600px] sm:min-h-[640px]">
+      <MandapamScene variant="home" scrimOpacity={0.32} className="relative flex flex-col justify-between pt-2.5 sm:pt-2.5 pb-5 sm:pb-4 px-4 overflow-hidden min-h-[590px] sm:min-h-[600px]">
         <AmbientPetalShower count={26} />
 
         <div className="relative z-10 max-w-4xl mx-auto w-full flex flex-col items-center text-center pt-0.5">
           {/* Auspicious Tamil wedding blessing badge */}
           <span
-            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[10.5px] sm:text-[11px] font-semibold tracking-[0.14em] border mb-1.5 shadow-lg"
+            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[10.5px] sm:text-[11px] font-semibold tracking-[0.14em] border mb-1 shadow-lg"
             style={{
               backgroundColor: 'rgba(82, 12, 32, 0.78)',
               borderColor: 'rgba(245, 215, 127, 0.78)',
@@ -118,27 +118,34 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
           </span>
 
           <h1
-            className="font-serif text-[25px] sm:text-[36px] font-bold text-[#FFFDF5] leading-[1.1] max-w-2xl"
+            className="font-serif text-[25px] sm:text-[33px] md:text-[36px] font-bold text-[#FFFDF5] leading-[1.1] max-w-4xl"
             style={{ textShadow: '0 3px 18px rgba(48, 6, 18, 0.94), 0 1px 4px rgba(48, 6, 18, 0.92)' }}
           >
-            Welcome to {CONFIG.brideName} &amp; {CONFIG.groomName}&apos;s Wedding Portal
+            Welcome to {CONFIG.brideName} &amp; {CONFIG.groomName}&apos;s Wedding
           </h1>
 
+          {/* Prominent Kalyana Vaibhogam ornamental lockup */}
+          <div className="mt-1 flex items-center justify-center gap-2.5">
+            <span className="h-[1px] w-7 sm:w-12 bg-gradient-to-r from-transparent to-[#FFE596]/85" aria-hidden="true" />
+            <p
+              className="font-serif italic text-[20px] sm:text-[24px] font-bold tracking-[0.04em] text-[#FFE8A3] leading-none"
+              style={{ textShadow: '0 2px 14px rgba(48, 6, 18, 0.96), 0 0 22px rgba(255, 212, 102, 0.35)' }}
+            >
+              Kalyana Vaibhogam
+            </p>
+            <span className="h-[1px] w-7 sm:w-12 bg-gradient-to-l from-transparent to-[#FFE596]/85" aria-hidden="true" />
+          </div>
+
           <p
-            className="mt-1 font-serif italic text-[17px] sm:text-[20px] font-semibold text-[#FFE596] leading-snug"
-            style={{ textShadow: '0 2px 14px rgba(48, 6, 18, 0.95)' }}
+            className="mt-0.5 text-[11.5px] sm:text-[13px] font-sans font-semibold text-[#FFF8E8]/95 tracking-[0.12em] uppercase"
+            style={{ textShadow: '0 2px 12px rgba(48, 6, 18, 0.92)' }}
           >
-            Kalyana Vaibhogam
-            <span className="hidden sm:inline mx-2 text-[#F4D473]/70 font-normal not-italic">·</span>
-            <br className="sm:hidden" />
-            <span className="text-[12.5px] sm:text-[13.5px] font-sans font-semibold not-italic text-[#FFF8E8] tracking-wide">
-              {formattedDate}
-            </span>
+            {formattedDate}
           </p>
 
           {/* Center Mandapam Stage: Grand Sculpted Couple Portrait Arch flanked by glowing brass Kuthuvilakku lamps */}
           <div
-            className="relative mt-2.5 sm:mt-2.5 flex flex-col items-center w-full"
+            className="relative mt-2 sm:mt-2 flex flex-col items-center w-full"
             onMouseEnter={() => setHeroPaused(true)}
             onMouseLeave={() => setHeroPaused(false)}
           >
@@ -196,7 +203,7 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
                   }}
                 >
                   <div className="p-[2.5px] rounded-t-[158px] rounded-b-[25px] bg-[#6C0F29]">
-                    <div className="relative w-[262px] sm:w-[270px] md:w-[272px] aspect-[3/4] rounded-t-[154px] rounded-b-[22px] overflow-hidden bg-[#FFF9EE]">
+                    <div className="relative w-[256px] sm:w-[244px] md:w-[248px] aspect-[3/4] rounded-t-[154px] rounded-b-[22px] overflow-hidden bg-[#FFF9EE]">
                       <AnimatePresence mode="sync" initial={false}>
                         <motion.img
                           key={HERO_COUPLE_SLIDES[heroIdx].src}

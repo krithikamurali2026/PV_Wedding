@@ -200,7 +200,7 @@ export function TakeHomePage({
               A Special Surprise Awaits
             </h1>
             <p className="mt-1.5 text-sm text-[#5A392C] font-medium">
-              Sign in with your name to unwrap your personalized wedding keepsake prepared just for you.
+              Sign in with your name to unwrap your personalized wedding gift prepared just for you.
             </p>
           </div>
         </MandapamScene>
@@ -220,7 +220,7 @@ export function TakeHomePage({
               Silk-Wrapped · Sealed
             </p>
             <h2 className="mt-1 font-serif text-2xl font-bold text-[#FFF8EB]">
-              Unlock Your Keepsake
+              Unlock Your Surprise
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-[#FCEBB9]/90 max-w-xs mx-auto">
               Every guest receives a custom surprise tailored to them. Sign in to reveal what we&apos;ve lovingly packed inside.
@@ -312,7 +312,7 @@ export function TakeHomePage({
             <div className="mt-4">
               <img
                 src={polaroidUrl}
-                alt={isBoy ? 'Angavastram silk zari framed keepsake' : 'Mallipoo jasmine framed keepsake'}
+                alt={isBoy ? 'Angavastram silk zari thamboolam frame' : 'Mallipoo jasmine thamboolam frame'}
                 className="mx-auto w-full max-w-[300px] rounded-xl shadow-lg border border-[#D4AF37]/40"
               />
               <button
@@ -356,7 +356,7 @@ export function TakeHomePage({
                 <p className="mt-0.5 text-xs text-[#6B4A3A]">One image with all your blessings, frame &amp; note — ready to keep or share!</p>
                 <img
                   src={collageUrl}
-                  alt="Consolidated Thamboolam keepsake collage"
+                  alt="Consolidated Thamboolam collage card"
                   className="mx-auto mt-3 w-full max-w-[260px] rounded-2xl shadow-xl border border-[#D4AF37]/60"
                 />
                 <button

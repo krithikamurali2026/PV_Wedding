@@ -82,37 +82,20 @@ export function BoysKeepsakeExperience({ guestName = 'Dear Guest', formattedDate
           aria-label="Tap to ring the silver blessing coin"
           animate={{ rotateY: flipCount * 360 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          whileTap={{ scale: 0.94 }}
-          className="relative z-10 w-36 h-36 rounded-full flex items-center justify-center cursor-pointer shadow-[0_14px_34px_rgba(0,0,0,0.48)] focus:outline-none"
+          whileTap={{ scale: 0.95 }}
+          className="relative z-10 w-56 h-56 sm:w-64 sm:h-64 rounded-full p-1.5 cursor-pointer shadow-[0_18px_44px_rgba(0,0,0,0.52)] focus:outline-none"
           style={{
-            background:
-              'conic-gradient(from 130deg, #F9FAFC 0%, #C8CFD8 22%, #FFFFFF 42%, #8F99A8 62%, #ECEFF4 80%, #B8C0CC 100%)',
-            border: '4px solid #E8EDF3',
-            boxShadow:
-              '0 0 0 2px #9AA3B2, inset 0 0 18px rgba(70,80,96,0.35), 0 14px 32px rgba(0,0,0,0.45)',
+            background: 'linear-gradient(135deg, #FCE7A2 0%, #C68E1E 50%, #FCE7A2 100%)',
           }}
         >
-          <div
-            className="w-[116px] h-[116px] rounded-full flex flex-col items-center justify-center px-2"
-            style={{
-              background:
-                'radial-gradient(circle at 35% 30%, #FFFFFF 0%, #DCE2EA 48%, #AAB3C0 100%)',
-              border: '1.5px dashed rgba(90,100,114,0.65)',
-            }}
-          >
-            <img
-              src="/opening/parts/kolam-round-gold.webp"
-              alt=""
-              className="w-10 h-10 object-contain opacity-85"
-              style={{ filter: 'grayscale(1) brightness(0.75) contrast(1.2)' }}
-            />
-            <span className="mt-1 font-tamil text-sm font-bold text-[#2B3744] leading-tight">
-              {motto.tamil}
-            </span>
-            <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#4E5A68]">
-              {motto.title}
-            </span>
-          </div>
+          <img
+            src="/thamboolam/velli-kasu.jpg"
+            alt="Traditional embossed sterling silver lotus coin Velli Kasu resting on emerald silk with jasmine buds"
+            className="w-full h-full object-cover rounded-full"
+          />
+          <span className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#092C30]/85 border border-[#F4D473]/70 text-[10px] font-bold tracking-wider uppercase text-[#FCE7A2] whitespace-nowrap shadow">
+            {motto.tamil} · {motto.title}
+          </span>
         </motion.button>
 
         <button
@@ -174,7 +157,7 @@ export function BoysKeepsakeExperience({ guestName = 'Dear Guest', formattedDate
           className="min-h-[44px] px-6 rounded-full bg-[#15595E] text-[#FFF8EB] text-xs font-bold inline-flex items-center gap-1.5 shadow disabled:opacity-50"
         >
           <Download className="w-3.5 h-3.5" />
-          {saving ? 'Preparing keepsake…' : 'Save Velli Kasu Blessing Card'}
+          {saving ? 'Preparing thamboolam…' : 'Save Velli Kasu Blessing Card'}
         </button>
       </div>
     </div>

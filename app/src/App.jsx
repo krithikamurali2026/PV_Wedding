@@ -7,6 +7,7 @@ import { sound } from './utils/sound.js';
 import { TopBar } from './components/layout/TopBar.jsx';
 import { BottomNav } from './components/layout/BottomNav.jsx';
 import { LanguagePicker } from './components/layout/LanguagePicker.jsx';
+import { ThemeSettingsModal } from './components/ui/ThemeSettingsModal.jsx';
 import { VarmalaOpening } from './components/cinematic/VarmalaOpening.jsx';
 import { NameEntryModal } from './components/cinematic/NameEntryModal.jsx';
 import { HomePage } from './pages/HomePage.jsx';
@@ -32,6 +33,7 @@ function WeddingApp() {
   const guestName = guestProfile.name || '';
   const [activeTab, setActiveTab] = useState('home');
   const [langModalOpen, setLangModalOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [muted, setMuted] = useState(false);
   const [largeText, setLargeText] = useState(() => getStored('wedding_large_text', false));
   const [offline, setOffline] = useState(typeof navigator !== 'undefined' ? !navigator.onLine : false);
@@ -148,10 +150,9 @@ function WeddingApp() {
             signedIn={Boolean(guestProfile.signedIn)}
             onEditName={() => setShowNameModal(true)}
             onReplayOpening={handleReplayOpening}
+            onOpenSettings={() => setSettingsOpen(true)}
             muted={muted}
             onToggleMute={handleToggleMute}
-            largeText={largeText}
-            onToggleLargeText={() => setLargeText((v) => !v)}
           />
 
           {offline && (
@@ -179,6 +180,20 @@ function WeddingApp() {
 
       <AnimatePresence>
         {langModalOpen && <LanguagePicker onClose={() => setLangModalOpen(false)} />}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {settingsOpen && (
+          <ThemeSettingsModal
+            currentTheme={guestProfile.themeAccent || 'maroon'}
+            onSelectTheme={(themeAccent) => setGuestProfile(saveGuestProfile({ themeAccent }))}
+            largeText={largeText}
+            onToggleLargeText={() => setLargeText((v) => !v)}
+            muted={muted}
+            onToggleMute={handleToggleMute}
+            onClose={() => setSettingsOpen(false)}
+          />
+        )}
       </AnimatePresence>
     </div>
   );

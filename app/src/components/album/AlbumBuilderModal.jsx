@@ -1,18 +1,116 @@
 import React, { useState } from 'react';
-import { X, Check, Download, ArrowUp, ArrowDown, Trash2, Sparkles } from 'lucide-react';
+import { X, Check, Download, ArrowUp, ArrowDown, Trash2, Sparkles, Eye } from 'lucide-react';
+import { CONFIG } from '../../config.js';
 import { useI18n } from '../../i18n/index.jsx';
 import { ALBUM_TEMPLATES, buildWeddingAlbumFile } from '../../utils/albumPdf.js';
 import { haptic } from '../../utils/haptics.js';
 
+/** Live Visual Cover Preview card featuring the Bride & Groom portrait in each custom theme! */
+function AlbumCoverPreview({ tpl, formattedDate, compact = false }) {
+  const coupleSrc = CONFIG.coupleAssets.finalPortrait || '/couple/couple-final.jpg';
+  const isArch = tpl.id === 'gopuram';
+  const isPolaroid = tpl.id === 'polaroid';
+  const isMallipoo = tpl.id === 'mallipoo';
+  const isZari = tpl.id === 'heirloom';
+
+  return (
+    <div
+      className={`relative rounded-2xl overflow-hidden flex flex-col items-center justify-between text-center select-none shadow-lg ${
+        compact ? 'aspect-[4/5] p-2.5' : 'w-full max-w-[240px] mx-auto aspect-[4/5] p-4'
+      }`}
+      style={{
+        background: tpl.coverBg,
+        border: `2px solid ${tpl.accent}`,
+      }}
+    >
+      {/* Delicate inner frame border */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-1.5 rounded-xl"
+        style={{
+          border:
+            tpl.id === 'polaroid'
+              ? '1px dashed rgba(142,98,64,0.55)'
+              : `1px solid ${tpl.accent}88`,
+        }}
+      />
+
+      {/* Eyebrow */}
+      <span
+        className={`relative z-10 font-semibold uppercase tracking-[0.18em] ${compact ? 'text-[6px] mt-0.5' : 'text-[8px] mt-1'}`}
+        style={{ color: tpl.coverInk, opacity: 0.88 }}
+      >
+        Kalyana Vaibhogam
+      </span>
+
+      {/* Couple Portrait inside each theme's signature custom frame */}
+      <div className={`relative z-10 flex items-center justify-center my-auto ${compact ? 'w-[70%]' : 'w-[64%]'}`}>
+        {isMallipoo ? (
+          <div className="relative w-full aspect-[3/4] rounded-lg overflow-hidden shadow-md">
+            <img src="/thamboolam/frame-mallipoo.jpg" alt="" className="w-full h-full object-cover" />
+            <img
+              src={coupleSrc}
+              alt={`${CONFIG.brideName} & ${CONFIG.groomName}`}
+              className="absolute object-cover object-top"
+              style={{ left: '24.4%', top: '23%', width: '52.7%', height: '55.1%' }}
+            />
+          </div>
+        ) : isZari ? (
+          <div className="relative w-full aspect-[3/4] rounded-lg overflow-hidden shadow-lg">
+            <img src="/thamboolam/frame-angavastram.jpg" alt="" className="w-full h-full object-cover" />
+            <img
+              src={coupleSrc}
+              alt={`${CONFIG.brideName} & ${CONFIG.groomName}`}
+              className="absolute object-cover object-top"
+              style={{ left: '29.2%', top: '27.3%', width: '43.3%', height: '47.3%' }}
+            />
+          </div>
+        ) : isPolaroid ? (
+          <div className="relative bg-[#FFFDF8] p-1.5 pb-4 rounded shadow-xl -rotate-2 w-[88%]">
+            <div className="aspect-[3/4] overflow-hidden rounded-[2px]">
+              <img src={coupleSrc} alt={`${CONFIG.brideName} & ${CONFIG.groomName}`} className="w-full h-full object-cover object-top" />
+            </div>
+            <span className="block absolute -top-1.5 left-1/2 -translate-x-1/2 w-10 h-2.5 bg-[#EBD08A]/85 rotate-1 rounded-[1px]" />
+          </div>
+        ) : (
+          <div
+            className={`w-[86%] aspect-[3/4] overflow-hidden shadow-xl ${isArch ? 'rounded-t-full rounded-b-sm' : 'rounded-[3px]'}`}
+            style={{ border: `${compact ? 2 : 3}px solid ${tpl.accent}` }}
+          >
+            <img src={coupleSrc} alt={`${CONFIG.brideName} & ${CONFIG.groomName}`} className="w-full h-full object-cover object-top" />
+          </div>
+        )}
+      </div>
+
+      {/* Title Block */}
+      <div className="relative z-10 leading-tight mb-0.5 w-full px-1">
+        <div
+          className={`font-serif font-bold whitespace-nowrap ${compact ? 'text-[9.5px]' : 'text-[15.5px]'}`}
+          style={{ color: tpl.coverInk }}
+        >
+          {CONFIG.brideName} &amp; {CONFIG.groomName}
+        </div>
+        {!compact && (
+          <div className="text-[7.5px] uppercase tracking-[0.14em] mt-0.5 opacity-80 whitespace-nowrap" style={{ color: tpl.coverInk }}>
+            {formattedDate || 'Wednesday, 20 January 2027'}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
   const { t, lang, formattedDate } = useI18n();
-  const [step, setStep] = useState(1); // 1=Pick, 2=Style, 3=Preview/Reorder, 4=Download
+  const [step, setStep] = useState(1); // 1=Pick, 2=Style & Live Preview, 3=Order, 4=Download
   const [selected, setSelected] = useState(() => photos.slice(0, 12));
   const [templateId, setTemplateId] = useState('heirloom');
   const [format, setFormat] = useState('square');
   const [binding, setBinding] = useState(false);
   const [pct, setPct] = useState(0);
   const [result, setResult] = useState(null);
+
+  const activeTpl = ALBUM_TEMPLATES.find((x) => x.id === templateId) || ALBUM_TEMPLATES[0];
 
   const togglePhoto = (p) => {
     setSelected((prev) => {
@@ -74,7 +172,7 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
     <div className="fixed inset-0 z-[95] bg-black/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" onClick={onClose}>
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-xl max-h-[92vh] rounded-3xl bg-[#FAF4E8] border-2 border-[#D4AF37]/65 flex flex-col overflow-hidden shadow-2xl"
+        className="w-full max-w-2xl max-h-[92vh] rounded-3xl bg-[#FAF4E8] border-2 border-[#D4AF37]/65 flex flex-col overflow-hidden shadow-2xl"
       >
         <div className="px-5 py-4 bg-[#2A1018] text-[#FAF3E3] flex items-center justify-between">
           <div>
@@ -89,9 +187,15 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
         {/* 4-Step Progress Bar */}
         <div className="grid grid-cols-4 bg-[#F2E7D2] border-b border-[#D4AF37]/30 text-[11px] font-semibold">
           {['step1', 'step2', 'step3', 'step4'].map((k, i) => (
-            <div key={k} className={`py-2 text-center ${step === i + 1 ? 'bg-[#7A1833] text-[#FFF8EB]' : 'text-[#7A5B4B]'}`}>
+            <button
+              key={k}
+              type="button"
+              disabled={i === 3}
+              onClick={() => i < 3 && setStep(i + 1)}
+              className={`py-2.5 text-center transition ${step === i + 1 ? 'bg-[#7A1833] text-[#FFF8EB]' : 'text-[#7A5B4B]'}`}
+            >
               {i + 1}. {t(`album.builder.${k}`)}
-            </div>
+            </button>
           ))}
         </div>
 
@@ -137,25 +241,58 @@ export function AlbumBuilderModal({ photos = [], guestName = '', onClose }) {
           )}
 
           {step === 2 && (
-            <div className="space-y-3">
-              {ALBUM_TEMPLATES.map((tpl) => (
-                <button
-                  key={tpl.id}
-                  type="button"
-                  onClick={() => setTemplateId(tpl.id)}
-                  className={`w-full p-4 rounded-2xl border-2 text-left flex items-center gap-4 transition ${
-                    templateId === tpl.id ? 'border-[#7A1833] bg-white shadow' : 'border-[#D4AF37]/30 bg-white/70'
-                  }`}
-                >
-                  <span className="w-12 h-12 rounded-xl border-2 shrink-0" style={{ background: tpl.bg, borderColor: tpl.border }} />
-                  <div>
-                    <div className="font-serif text-lg font-bold text-[#3D0D1A]">{t(tpl.nameKey)}</div>
-                    <div className="text-xs text-[#6B4A3A]">{t(tpl.descKey)}</div>
-                  </div>
-                </button>
-              ))}
+            <div className="space-y-4">
+              {/* Featured Live Cover Preview */}
+              <div className="rounded-3xl bg-white border border-[#D4AF37]/45 p-4 shadow-sm flex flex-col sm:flex-row items-center gap-4">
+                <div className="shrink-0 w-[195px]">
+                  <AlbumCoverPreview tpl={activeTpl} formattedDate={formattedDate} />
+                </div>
+                <div className="text-center sm:text-left space-y-1.5">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#7A1833]/10 text-[#7A1833]">
+                    <Eye className="w-3 h-3" /> Live Cover Preview
+                  </span>
+                  <h3 className="font-serif text-2xl font-bold text-[#3D0D1A]">{activeTpl.label}</h3>
+                  <p className="text-xs text-[#5A392C] leading-relaxed">{activeTpl.desc}</p>
+                  <p className="text-[11px] text-[#8A6A55] pt-1">
+                    Includes custom Bride &amp; Groom cover, dedication note, alternating magazine spreads &amp; closing blessing page.
+                  </p>
+                </div>
+              </div>
 
-              <div className="pt-2 flex items-center justify-between">
+              {/* Horizontal visual theme preview selector grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                {ALBUM_TEMPLATES.map((tpl) => {
+                  const active = templateId === tpl.id;
+                  return (
+                    <button
+                      key={tpl.id}
+                      type="button"
+                      onClick={() => {
+                        haptic(8);
+                        setTemplateId(tpl.id);
+                      }}
+                      className={`p-2 rounded-2xl border-2 text-left transition flex flex-col ${
+                        active ? 'border-[#7A1833] bg-white shadow-md scale-[1.01]' : 'border-[#D4AF37]/30 bg-white/75 hover:bg-white'
+                      }`}
+                    >
+                      <AlbumCoverPreview tpl={tpl} formattedDate={formattedDate} compact />
+                      <div className="mt-2 px-0.5 flex items-center justify-between gap-1">
+                        <span className="font-serif text-[13px] font-bold text-[#3D0D1A] leading-tight truncate">
+                          {tpl.label.split(' ')[0]}
+                        </span>
+                        {active && (
+                          <span className="w-4 h-4 rounded-full bg-[#7A1833] text-white flex items-center justify-center shrink-0">
+                            <Check className="w-2.5 h-2.5 stroke-[3]" />
+                          </span>
+                        )}
+                      </div>
+                      <span className="px-0.5 text-[9.5px] text-[#7A5B4B] leading-snug">{tpl.badge}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="pt-2 flex items-center justify-between border-t border-[#D4AF37]/25">
                 <span className="text-xs font-semibold text-[#3D0D1A]">{t('album.builder.pageFormat')}</span>
                 <div className="flex gap-2">
                   {['square', 'a4'].map((fmt) => (

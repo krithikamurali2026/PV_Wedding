@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Volume2, VolumeX, Type, User, Globe, ChevronDown } from 'lucide-react';
+import { Palette, User, Globe, ChevronDown, Volume2, VolumeX } from 'lucide-react';
 import { useI18n } from '../../i18n/index.jsx';
 import { CONFIG } from '../../config.js';
 import { PVMonogramLogo } from '../art/RoyalSVGs.jsx';
@@ -16,10 +16,9 @@ export function TopBar({
   signedIn = false,
   onEditName,
   onReplayOpening,
+  onOpenSettings,
   muted,
   onToggleMute,
-  largeText,
-  onToggleLargeText,
 }) {
   const { lang, setLanguage, languages, t } = useI18n();
   const [audioAvailable, setAudioAvailable] = useState(true);
@@ -43,7 +42,7 @@ export function TopBar({
     <header
       className="sticky top-0 z-40 w-full border-b-2 safe-top shadow-[0_6px_26px_rgba(68,10,26,0.34)]"
       style={{
-        background: 'linear-gradient(90deg, #560C21 0%, #76132E 50%, #560C21 100%)',
+        background: 'linear-gradient(90deg, var(--theme-header-start, #560C21) 0%, var(--theme-header-mid, #76132E) 50%, var(--theme-header-start, #560C21) 100%)',
         borderColor: 'rgba(240, 202, 94, 0.65)',
         backdropFilter: 'blur(12px)',
         WebkitBackdropFilter: 'blur(12px)',
@@ -140,18 +139,14 @@ export function TopBar({
             type="button"
             onClick={() => {
               haptic(8);
-              onToggleLargeText?.();
+              onOpenSettings?.();
             }}
-            aria-label={largeText ? t('common.smallerText') : t('common.largerText')}
-            aria-pressed={largeText}
-            className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition"
-            style={
-              largeText
-                ? { backgroundColor: '#DFB645', color: '#1A080E' }
-                : { color: '#FBE9B2', backgroundColor: 'rgba(255,255,255,0.06)' }
-            }
+            aria-label="Theme & settings"
+            title="Colour theme & settings"
+            className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition hover:bg-white/15"
+            style={{ color: '#FBE9B2', backgroundColor: 'rgba(255,255,255,0.08)' }}
           >
-            <Type className="w-4 h-4" />
+            <Palette className="w-4 h-4" />
           </button>
 
           {audioAvailable && (

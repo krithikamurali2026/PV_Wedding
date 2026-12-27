@@ -270,6 +270,7 @@ export function ThreeVarmalaStage({
 
       const [
         sceneTex,
+        sceneWideTex,
         garlandTex,
         tasselTex,
         bHoldTex,
@@ -283,6 +284,7 @@ export function ThreeVarmalaStage({
         kolamImg,
       ] = await Promise.all([
         loadTex('/mandapam/mandapam-dawn.jpg'),
+        loadTex('/mandapam/mandapam-srirangam-wide.jpg'),
         loadTex('/opening/parts/garland-strip.webp'),
         loadTex('/opening/parts/garland-tassel.webp'),
         loadTex(`/opening/3q/${m3q.bride.files.hold}`),
@@ -298,41 +300,18 @@ export function ThreeVarmalaStage({
 
       if (destroyed) return;
 
-      // 1. Photorealistic sunlit Tamil temple Kalyana Mandapam backdrop
-      // (silk canopy, mango-leaf toranam, brass bells, banana trees, kalasams, Kaveri & Raja Gopuram)
+      // 1. Photorealistic sunlit Srirangam Kalyana Mandapam backdrops:
+      //    - Portrait mobile: vertical 9:16 mandapam-dawn.jpg
+      //    - Desktop / laptop: FULL-BLEED 16:9 mandapam-srirangam-wide.jpg (NO dark wings or seams!)
       const bgZ = -5.6;
       const imgAspect =
         sceneTex.image && sceneTex.image.width && sceneTex.image.height
           ? sceneTex.image.width / sceneTex.image.height
           : 756 / 1344;
-
-      // Soft darkened temple fill plane behind crisp mandapam (only shows as cinematic wings on wide desktop!)
-      const bgFillPlane = new THREE.Mesh(
-        new THREE.PlaneGeometry(1, 1),
-        new THREE.MeshBasicMaterial({
-          map: sceneTex,
-          color: 0x3b1815,
-          depthWrite: false,
-          fog: false,
-        })
-      );
-      bgFillPlane.position.set(0, 1.2, bgZ - 0.15);
-      bgFillPlane.renderOrder = -22;
-      scene.add(bgFillPlane);
-
-      // Soft horizontal alpha mask used only on wide desktop wings so the archway blends seamlessly
-      const wingAlphaCanvas = document.createElement('canvas');
-      wingAlphaCanvas.width = 256;
-      wingAlphaCanvas.height = 16;
-      const wCtx = wingAlphaCanvas.getContext('2d');
-      const wGrad = wCtx.createLinearGradient(0, 0, 256, 0);
-      wGrad.addColorStop(0, '#000000');
-      wGrad.addColorStop(0.12, '#FFFFFF');
-      wGrad.addColorStop(0.88, '#FFFFFF');
-      wGrad.addColorStop(1, '#000000');
-      wCtx.fillStyle = wGrad;
-      wCtx.fillRect(0, 0, 256, 16);
-      const wingAlphaTex = new THREE.CanvasTexture(wingAlphaCanvas);
+      const wideImgAspect =
+        sceneWideTex.image && sceneWideTex.image.width && sceneWideTex.image.height
+          ? sceneWideTex.image.width / sceneWideTex.image.height
+          : 16 / 9;
 
       const bgPlane = new THREE.Mesh(
         new THREE.PlaneGeometry(1, 1),
@@ -349,9 +328,7 @@ export function ThreeVarmalaStage({
       const bgPlaneWide = new THREE.Mesh(
         new THREE.PlaneGeometry(1, 1),
         new THREE.MeshBasicMaterial({
-          map: sceneTex,
-          alphaMap: wingAlphaTex,
-          transparent: true,
+          map: sceneWideTex,
           depthWrite: false,
           fog: false,
         })
@@ -361,16 +338,16 @@ export function ThreeVarmalaStage({
       bgPlaneWide.visible = false;
       scene.add(bgPlaneWide);
 
-      // 2. Very soft feathered shadow pool directly underneath the Sikku Kolam
-      // (NO hard horizontal band so the real terracotta red-oxide floor in mandapam-dawn.jpg shines through!)
+      // 2. Rely directly on the photorealistic Srirangam terracotta temple floor (hide flat quad so zero edges ever show)
       const floorTex = buildSandstoneFloorTexture();
       const floor = new THREE.Mesh(
-        new THREE.PlaneGeometry(4.4, 3.4),
-        new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, opacity: 0.16, depthWrite: false, fog: false })
+        new THREE.PlaneGeometry(3.2, 2.8),
+        new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, opacity: 0.0, depthWrite: false, fog: false })
       );
       floor.rotation.x = -Math.PI / 2;
       floor.position.set(0, 0.002, 0.14);
       floor.renderOrder = -15;
+      floor.visible = false;
       scene.add(floor);
 
       // 3. Authentic Tamil Sikku Kolam mapped in 3D perspective STRICTLY UNDERNEATH feet & saree hems
@@ -782,27 +759,27 @@ export function ThreeVarmalaStage({
         const lookAtBgY = camera.position.y + (ly - camera.position.y) * rayT;
 
         if (camera.aspect <= 0.78) {
-          // Portrait mobile: contain-height slightly oversized so ZERO canopy/pillars are cropped off!
+          // Portrait mobile: full-bleed vertical mandapam-dawn.jpg
           const bh = frustumH * 1.03;
           const bw = bh * imgAspect;
           bgPlane.visible = true;
           bgPlane.scale.set(Math.max(bw, frustumW * 1.02), bh, 1);
           bgPlane.position.set(lookAtBgX * 0.65, lookAtBgY + bh * 0.01, bgZ);
           bgPlaneWide.visible = false;
-          bgFillPlane.visible = false;
         } else {
-          // Desktop / landscape: keep full-height archway framed center with feathered edges over darkened temple fill wings
-          const bh = frustumH * 1.02;
-          const bw = bh * imgAspect;
+          // Desktop / laptop: FULL-BLEED 16:9 Srirangam temple Kalyana Mandapam edge-to-edge!
           bgPlane.visible = false;
           bgPlaneWide.visible = true;
+          let bw = frustumW * 1.12;
+          let bh = bw / wideImgAspect;
+          if (bh < frustumH * 1.12) {
+            bh = frustumH * 1.12;
+            bw = bh * wideImgAspect;
+          }
           bgPlaneWide.scale.set(bw, bh, 1);
-          bgPlaneWide.position.set(lookAtBgX * 0.4, lookAtBgY + bh * 0.01, bgZ);
-          const fillW = Math.max(frustumW * 1.15, frustumH * 1.15 * imgAspect);
-          const fillH = fillW / imgAspect;
-          bgFillPlane.visible = true;
-          bgFillPlane.scale.set(fillW, fillH, 1);
-          bgFillPlane.position.set(lookAtBgX * 0.25, lookAtBgY, bgZ - 0.15);
+          // Center cleanly with safe bleed top & bottom so zero dark background strip ever appears
+          const safeShiftY = Math.min(bh * 0.015, (bh - frustumH) * 0.35);
+          bgPlaneWide.position.set(lookAtBgX * 0.35, lookAtBgY + safeShiftY, bgZ);
         }
 
         // Soft drifting dust motes & volumetric glow pulse

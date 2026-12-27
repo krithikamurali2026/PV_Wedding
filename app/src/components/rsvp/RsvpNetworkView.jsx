@@ -30,7 +30,7 @@ function useIsMobile() {
  * Responsive linked wedding constellation layout:
  * - Mobile (<640px): vertical royal tree so ZERO nodes/labels ever overlap!
  *     Top center: P & V medallion
- *     Mid row: Team Padhu hub | Team Venkat hub
+ *     Mid row: Team Padmini hub | Team Venkat hub
  *     Lower staggered columns: bride guests (left) | groom guests (right)
  * - Desktop (>=640px): wide symmetrical horizontal constellation.
  */
@@ -198,7 +198,7 @@ export function RsvpNetworkView({ rsvps = [], stats }) {
             viewBox={`0 0 ${vw} ${vh}`}
             className="w-full h-full block"
             role="img"
-            aria-label="Interactive wedding guest RSVP network linking guests to Padhu and Venkat"
+            aria-label="Interactive wedding guest RSVP network linking guests to Padmini and Venkat"
           >
             <defs>
               <linearGradient id="linkBride" x1="0%" y1="0%" x2="100%" y2="0%">

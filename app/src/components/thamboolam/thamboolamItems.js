@@ -120,7 +120,7 @@ const SHARED_LETTER = {
   id: 'letter',
   title: 'Sealed Letter',
   tamilLabel: 'அன்பு மடல்',
-  sub: 'From Padhu & Venkat',
+  sub: 'From Padmini & Venkat',
   meaning: 'Gratitude & cherished friendship',
   significance:
     'A personal note sealed with love. Long after the flowers fade and music settles, a heartfelt word carries the warmth of everyone who gathered to bless a new beginning.',
@@ -154,7 +154,7 @@ export const GIRL_GIFTS = [
     id: 'bangles',
     title: 'Glass Bangles',
     tamilLabel: 'கண்ணாடி வளையல்',
-    sub: 'Interactive chime keepsake',
+    sub: 'Interactive chime thamboolam',
     meaning: 'Joy, music & protective fortune',
     significance:
       'With every chime of your bangles, may happiness find its way to you. Traditionally offered in auspicious emerald, kumkum red, and gold, glass bangles celebrate feminine radiance, cheerful rhythm, prosperity, and loving protection.',
@@ -190,7 +190,7 @@ export const BOY_GIFTS = [
     id: 'vellikaasu',
     title: 'Velli Kasu',
     tamilLabel: 'வெள்ளி காசு',
-    sub: 'Auspicious silver coin keepsake',
+    sub: 'Auspicious silver coin thamboolam',
     meaning: 'Steady prosperity & good fortune',
     significance:
       'An auspicious silver coin (Velli Kasu) is a timeless Tamil blessing symbolizing honest abundance, calm resilience, and enduring goodwill — wishing that fortune flows steadily through your life and generosity returns manifold.',

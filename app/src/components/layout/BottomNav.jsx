@@ -68,7 +68,7 @@ export function BottomNav({ active, onChange, showCoach = false }) {
         aria-label="Primary navigation"
         className="pointer-events-auto w-full border-t-2 px-1.5 pt-1.5 pb-2 shadow-[0_-8px_28px_rgba(68,10,26,0.38)]"
         style={{
-          background: 'linear-gradient(180deg, #681028 0%, #48091A 100%)',
+          background: 'linear-gradient(180deg, var(--theme-nav-top, #681028) 0%, var(--theme-nav-bottom, #48091A) 100%)',
           borderColor: 'rgba(240, 202, 94, 0.65)',
           backdropFilter: 'blur(12px)',
           WebkitBackdropFilter: 'blur(12px)',
