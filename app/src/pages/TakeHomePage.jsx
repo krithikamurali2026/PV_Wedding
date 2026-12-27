@@ -1,19 +1,36 @@
-import React, { useState } from 'react';
-import { X, Download, Camera, Sparkles, RefreshCw } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, Download, Camera, Sparkles, RefreshCw, BookOpen } from 'lucide-react';
 import { CONFIG, getIstDateParts } from '../config.js';
 import { useI18n } from '../i18n/index.jsx';
 import { getStored, setStored, getGuestProfile, saveGuestProfile } from '../utils/storage.js';
 import { MandapamScene } from '../components/mandapam/MandapamScene.jsx';
 import { ThamboolamTray } from '../components/thamboolam/ThamboolamTray.jsx';
+import { getThamboolamGifts } from '../components/thamboolam/thamboolamItems.js';
+import { BanglesExperience } from '../components/thamboolam/BanglesExperience.jsx';
+import { BoysKeepsakeExperience } from '../components/thamboolam/BoysKeepsakeExperience.jsx';
 import { AvatarRenderer } from '../components/art/AvatarRenderer.jsx';
 import { renderBlessingCard, renderDigiPolaroid, renderThamboolamCollage } from '../utils/thamboolamCards.js';
 import { compressImageFile } from '../utils/imageUtils.js';
 import { haptic } from '../utils/haptics.js';
 
-export function TakeHomePage({ guestName = '' }) {
+export function TakeHomePage({ guestName = '', guestGender = '', onChangeGender }) {
   const { t, lang, fontForCanvas, formattedDate } = useI18n();
   const profile = getGuestProfile();
   const displayName = guestName || profile.name || 'Dear Guest';
+
+  const [gender, setGender] = useState(() => {
+    const g = guestGender || profile.gender;
+    return g === 'boy' ? 'boy' : 'girl';
+  });
+
+  useEffect(() => {
+    if (guestGender === 'boy' || guestGender === 'girl') {
+      setGender(guestGender);
+    }
+  }, [guestGender]);
+
+  const isBoy = gender === 'boy';
+  const activeGifts = getThamboolamGifts(gender);
 
   // Daily key so guests automatically receive a FRESH Thamboolam once per event date!
   const todayKey = getIstDateParts();
@@ -33,6 +50,16 @@ export function TakeHomePage({ guestName = '' }) {
   const [collageUrl, setCollageUrl] = useState('');
   const [tilakApplied, setTilakApplied] = useState(false);
   const [downloadingAll, setDownloadingAll] = useState(false);
+
+  const handleGenderSwitch = (nextGender) => {
+    const resolved = nextGender === 'boy' ? 'boy' : 'girl';
+    setGender(resolved);
+    setPolaroidUrl('');
+    setCollageUrl('');
+    setActiveGift(null);
+    saveGuestProfile({ gender: resolved });
+    onChangeGender?.(resolved);
+  };
 
   const markOpened = (id) => {
     setOpenedIds((prev) => {
@@ -64,6 +91,17 @@ export function TakeHomePage({ guestName = '' }) {
     setBlessingUrl(url);
   };
 
+  const buildFramePreview = async (customSelfie = selfieData, frameMode = isBoy ? 'zari' : 'jasmine') => {
+    const url = await renderDigiPolaroid({
+      guestName: displayName,
+      selfieData: customSelfie,
+      hasJasmineSprig: frameMode === 'jasmine',
+      frameStyle: frameMode,
+      formattedDate,
+    });
+    setPolaroidUrl(url);
+  };
+
   const handleOpenGift = async (id) => {
     markOpened(id);
     setActiveGift(id);
@@ -71,13 +109,10 @@ export function TakeHomePage({ guestName = '' }) {
       await buildBlessing(blessingIdx);
     }
     if (id === 'jasmine') {
-      const url = await renderDigiPolaroid({
-        guestName: displayName,
-        selfieData,
-        hasJasmineSprig: true,
-        formattedDate,
-      });
-      setPolaroidUrl(url);
+      await buildFramePreview(selfieData, 'jasmine');
+    }
+    if (id === 'angavastram') {
+      await buildFramePreview(selfieData, 'zari');
     }
     if (id === 'kumkum') {
       setTilakApplied(false);
@@ -98,13 +133,7 @@ export function TakeHomePage({ guestName = '' }) {
       const { dataUrl } = await compressImageFile(file, 600, 0.85);
       setSelfieData(dataUrl);
       saveGuestProfile({ selfieData: dataUrl });
-      const url = await renderDigiPolaroid({
-        guestName: displayName,
-        selfieData: dataUrl,
-        hasJasmineSprig: true,
-        formattedDate,
-      });
-      setPolaroidUrl(url);
+      await buildFramePreview(dataUrl, isBoy ? 'zari' : 'jasmine');
       haptic(10);
     } catch {
       // ignore invalid file
@@ -113,13 +142,7 @@ export function TakeHomePage({ guestName = '' }) {
 
   const generatePolaroid = async () => {
     haptic(12);
-    const url = await renderDigiPolaroid({
-      guestName: displayName,
-      selfieData,
-      hasJasmineSprig: true,
-      formattedDate,
-    });
-    setPolaroidUrl(url);
+    await buildFramePreview(selfieData, isBoy ? 'zari' : 'jasmine');
   };
 
   const downloadDataUrl = (url, fileName) => {
@@ -140,6 +163,7 @@ export function TakeHomePage({ guestName = '' }) {
         'May your home always be blessed with happiness, good health, and lasting peace.';
       const url = await renderThamboolamCollage({
         guestName: displayName,
+        gender,
         blessing,
         fortune,
         selfieData,
@@ -149,12 +173,14 @@ export function TakeHomePage({ guestName = '' }) {
       });
       setCollageUrl(url);
       setActiveGift('collage');
-      downloadDataUrl(url, `Thamboolam-${displayName.replace(/\s+/g, '-')}-${todayKey}.png`);
+      downloadDataUrl(url, `Thamboolam-${gender}-${displayName.replace(/\s+/g, '-')}-${todayKey}.png`);
       haptic(25);
     } finally {
       setDownloadingAll(false);
     }
   };
+
+  const activeGiftMeta = activeGifts.find((g) => g.id === activeGift) || null;
 
   return (
     <div className="min-h-screen bg-[#FAF4E8] pb-28">
@@ -167,7 +193,7 @@ export function TakeHomePage({ guestName = '' }) {
             {t('takeHome.title')}
           </h1>
           <p className="mt-1 text-sm text-[#5A392C] font-medium">
-            Our thamboolam tradition presented digitally to you.
+            Our thamboolam tradition, presented digitally with its auspicious meaning.
           </p>
           <p className="mt-1.5 text-[11px] text-[#7A5B4B]">
             Receive a fresh silk-wrapped thamboolam on each celebration day.
@@ -178,6 +204,8 @@ export function TakeHomePage({ guestName = '' }) {
       <div className="max-w-lg mx-auto px-4 mt-2 space-y-6">
         <ThamboolamTray
           guestName={displayName}
+          gender={gender}
+          onChangeGender={handleGenderSwitch}
           dateLabel={`Today · ${todayReadable}`}
           openedIds={openedIds}
           onOpenGift={handleOpenGift}
@@ -186,11 +214,18 @@ export function TakeHomePage({ guestName = '' }) {
           downloadingAll={downloadingAll}
         />
 
-        {/* Mallipoo Jasmine Keepsake Frame Studio */}
+        {/* Personalized Photo Frame Studio (Jasmine Garland for Girl, Royal Zari for Boy) */}
         <section className="rounded-3xl bg-white border-2 border-[#D4AF37]/50 p-5 shadow-xl text-center">
-          <h2 className="font-serif text-2xl font-bold text-[#3D0D1A]">Mallipoo Photo Frame</h2>
+          <p className="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#9E6B13]">
+            {isBoy ? 'அங்கவஸ்திரம் · Royal Zari Border' : 'மல்லிகைப்பூ · Fresh Garland Border'}
+          </p>
+          <h2 className="mt-0.5 font-serif text-2xl font-bold text-[#3D0D1A]">
+            {isBoy ? 'Angavastram Silk Photo Frame' : 'Mallipoo Photo Frame'}
+          </h2>
           <p className="mt-1 text-xs text-[#6B4A3A]">
-            Upload your photo to frame it in fresh jasmine blossoms — otherwise it defaults gracefully to {CONFIG.brideName} &amp; {CONFIG.groomName}.
+            {isBoy
+              ? `Upload your photo to frame it in royal emerald & gold zari — otherwise it defaults gracefully to ${CONFIG.brideName} & ${CONFIG.groomName}.`
+              : `Upload your photo to frame it in fresh jasmine blossoms — otherwise it defaults gracefully to ${CONFIG.brideName} & ${CONFIG.groomName}.`}
           </p>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
@@ -202,19 +237,29 @@ export function TakeHomePage({ guestName = '' }) {
             <button
               type="button"
               onClick={generatePolaroid}
-              className="min-h-[44px] px-5 rounded-full bg-[#7A1833] text-[#FFF8EB] text-xs font-semibold inline-flex items-center gap-1.5 shadow"
+              className="min-h-[44px] px-5 rounded-full text-[#FFF8EB] text-xs font-semibold inline-flex items-center gap-1.5 shadow"
+              style={{ backgroundColor: isBoy ? '#15595E' : '#7A1833' }}
             >
               <Sparkles className="w-4 h-4 text-[#F2CF6B]" />
-              Preview Jasmine Frame
+              {isBoy ? 'Preview Zari Frame' : 'Preview Jasmine Frame'}
             </button>
           </div>
 
           {polaroidUrl && (
             <div className="mt-4">
-              <img src={polaroidUrl} alt="Mallipoo jasmine framed keepsake" className="mx-auto w-full max-w-[300px] rounded-xl shadow-lg border border-[#D4AF37]/40" />
+              <img
+                src={polaroidUrl}
+                alt={isBoy ? 'Angavastram silk zari framed keepsake' : 'Mallipoo jasmine framed keepsake'}
+                className="mx-auto w-full max-w-[300px] rounded-xl shadow-lg border border-[#D4AF37]/40"
+              />
               <button
                 type="button"
-                onClick={() => downloadDataUrl(polaroidUrl, `Mallipoo-Frame-${displayName.replace(/\s+/g, '-')}.png`)}
+                onClick={() =>
+                  downloadDataUrl(
+                    polaroidUrl,
+                    `${isBoy ? 'Angavastram-Frame' : 'Mallipoo-Frame'}-${displayName.replace(/\s+/g, '-')}.png`
+                  )
+                }
                 className="mt-3 min-h-[46px] px-6 rounded-full bg-[#D4AF37] text-[#1A0D10] text-sm font-bold inline-flex items-center gap-1.5 shadow"
               >
                 <Download className="w-4 h-4" />
@@ -253,7 +298,7 @@ export function TakeHomePage({ guestName = '' }) {
                 />
                 <button
                   type="button"
-                  onClick={() => downloadDataUrl(collageUrl, `Thamboolam-${displayName.replace(/\s+/g, '-')}-${todayKey}.png`)}
+                  onClick={() => downloadDataUrl(collageUrl, `Thamboolam-${gender}-${displayName.replace(/\s+/g, '-')}-${todayKey}.png`)}
                   className="mt-4 min-h-[46px] px-6 rounded-full bg-[#7A1833] text-[#FFF8EB] text-sm font-semibold inline-flex items-center gap-1.5 shadow"
                 >
                   <Download className="w-4 h-4" /> Save Image Again
@@ -295,31 +340,43 @@ export function TakeHomePage({ guestName = '' }) {
             )}
 
             {activeGift === 'betel' && (
-              <div className="py-3">
+              <div className="py-2">
                 <span className="text-4xl block mb-2">🍃</span>
-                <h3 className="font-serif text-2xl font-bold text-[#3D0D1A]">{t('takeHome.gift2Title')}</h3>
+                <h3 className="font-serif text-2xl font-bold text-[#3D0D1A]">Betel Leaves &amp; Nuts</h3>
                 <div className="mt-4 rounded-2xl bg-white border border-[#D4AF37]/45 p-5 shadow-inner">
-                  <p className="font-serif italic text-xl text-[#15595E] leading-relaxed">“{fortune}”</p>
+                  <p className="font-serif italic text-xl text-[#15595E] leading-relaxed">&ldquo;{fortune}&rdquo;</p>
                 </div>
               </div>
             )}
 
             {activeGift === 'kumkum' && (
               <div className="py-2">
-                <h3 className="font-serif text-2xl font-bold text-[#3D0D1A]">Manjal &amp; Kumkum</h3>
+                <h3 className="font-serif text-2xl font-bold text-[#3D0D1A]">
+                  {isBoy ? 'Chandanam & Kumkum' : 'Manjal & Kumkum'}
+                </h3>
                 <p className="mt-1 text-xs text-[#6B4A3A]">
-                  Auspicious turmeric (Manjal) &amp; vermilion (Kumkum) blessing for good health, harmony, and prosperity.
+                  {isBoy
+                    ? 'Cool sandalwood paste (Chandanam) & auspicious Kumkum blessing for calm clarity and strength.'
+                    : 'Auspicious turmeric (Manjal) & vermilion (Kumkum) blessing for good health, harmony, and prosperity.'}
                 </p>
 
                 <div className="mt-4 flex items-center justify-center gap-6">
                   <div className="flex flex-col items-center">
                     <div
                       className="w-20 h-20 rounded-full border-4 border-[#C89B2B] shadow-[0_8px_20px_rgba(0,0,0,0.22),inset_0_4px_12px_rgba(255,255,255,0.45)] flex items-center justify-center"
-                      style={{ background: 'radial-gradient(circle at 38% 35%, #FFE05C 0%, #E0A219 72%, #A66E08 100%)' }}
+                      style={{
+                        background: isBoy
+                          ? 'radial-gradient(circle at 38% 35%, #FBF0CE 0%, #DEC087 68%, #9B743A 100%)'
+                          : 'radial-gradient(circle at 38% 35%, #FFE05C 0%, #E0A219 72%, #A66E08 100%)',
+                      }}
                     >
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#5A3200]">Manjal</span>
+                      <span className="text-[9.5px] font-bold uppercase tracking-wider text-[#5A3200]">
+                        {isBoy ? 'Chandanam' : 'Manjal'}
+                      </span>
                     </div>
-                    <span className="mt-1.5 text-[11px] font-semibold text-[#6B4A3A]">Turmeric</span>
+                    <span className="mt-1.5 text-[11px] font-semibold text-[#6B4A3A]">
+                      {isBoy ? 'Sandalwood' : 'Turmeric'}
+                    </span>
                   </div>
 
                   <div className="flex flex-col items-center">
@@ -356,28 +413,39 @@ export function TakeHomePage({ guestName = '' }) {
                       haptic(18);
                       setTilakApplied(true);
                     }}
-                    className="mt-4 min-h-[44px] px-6 rounded-full bg-gradient-to-r from-[#A80E2A] to-[#C82843] text-[#FFF8EB] text-xs font-bold shadow-md inline-flex items-center gap-1.5"
+                    className="mt-4 min-h-[44px] px-6 rounded-full text-[#FFF8EB] text-xs font-bold shadow-md inline-flex items-center gap-1.5"
+                    style={{
+                      background: isBoy
+                        ? 'linear-gradient(90deg, #15595E 0%, #1E747B 100%)'
+                        : 'linear-gradient(90deg, #A80E2A 0%, #C82843 100%)',
+                    }}
                   >
                     <Sparkles className="w-4 h-4 text-[#FFE082]" />
-                    {tilakApplied ? 'Blessed with Manjal & Kumkum!' : 'Receive Manjal & Kumkum blessing'}
+                    {tilakApplied
+                      ? `Blessed with ${isBoy ? 'Chandanam' : 'Manjal'} & Kumkum!`
+                      : `Receive ${isBoy ? 'Chandanam' : 'Manjal'} & Kumkum blessing`}
                   </button>
                 </div>
               </div>
             )}
 
-            {activeGift === 'jasmine' && (
+            {(activeGift === 'jasmine' || activeGift === 'angavastram') && (
               <>
-                <h3 className="font-serif text-2xl font-bold text-[#3D0D1A]">Mallipoo Jasmine</h3>
+                <h3 className="font-serif text-2xl font-bold text-[#3D0D1A]">
+                  {activeGift === 'angavastram' ? 'Angavastram Silk Frame' : 'Mallipoo Jasmine'}
+                </h3>
                 <p className="mt-1 text-xs text-[#6B4A3A]">
                   {selfieData
-                    ? 'Your photo framed in fresh Mallipoo jasmine blossoms'
+                    ? activeGift === 'angavastram'
+                      ? 'Your photo framed in royal emerald & gold zari'
+                      : 'Your photo framed in fresh Mallipoo jasmine blossoms'
                     : `Upload a photo below to frame yourself — showing ${CONFIG.brideName} & ${CONFIG.groomName} by default`}
                 </p>
                 {polaroidUrl && (
                   <>
                     <img
                       src={polaroidUrl}
-                      alt="Mallipoo jasmine garland photo frame"
+                      alt={activeGift === 'angavastram' ? 'Angavastram silk zari photo frame' : 'Mallipoo jasmine garland photo frame'}
                       className="mt-3 mx-auto w-full max-w-[260px] rounded-xl shadow-lg border border-[#D4AF37]/40"
                     />
                     <div className="mt-4 flex flex-wrap justify-center gap-2">
@@ -388,8 +456,14 @@ export function TakeHomePage({ guestName = '' }) {
                       </label>
                       <button
                         type="button"
-                        onClick={() => downloadDataUrl(polaroidUrl, `Mallipoo-Frame-${displayName.replace(/\s+/g, '-')}.png`)}
-                        className="min-h-[42px] px-5 rounded-full bg-[#7A1833] text-[#FFF8EB] text-xs font-semibold inline-flex items-center gap-1.5"
+                        onClick={() =>
+                          downloadDataUrl(
+                            polaroidUrl,
+                            `${activeGift === 'angavastram' ? 'Angavastram-Frame' : 'Mallipoo-Frame'}-${displayName.replace(/\s+/g, '-')}.png`
+                          )
+                        }
+                        className="min-h-[42px] px-5 rounded-full text-[#FFF8EB] text-xs font-semibold inline-flex items-center gap-1.5"
+                        style={{ backgroundColor: activeGift === 'angavastram' ? '#15595E' : '#7A1833' }}
                       >
                         <Download className="w-3.5 h-3.5" /> Download
                       </button>
@@ -400,32 +474,49 @@ export function TakeHomePage({ guestName = '' }) {
             )}
 
             {activeGift === 'bangles' && (
-              <>
-                <h3 className="font-serif text-2xl font-bold text-[#3D0D1A] mb-3">{t('takeHome.gift5Title')}</h3>
-                <div className="grid grid-cols-2 gap-3">
-                  {[
-                    { src: CONFIG.coupleAssets.wallpaper1 || '/couple/wallpaper-emerald.jpg', label: 'Emerald', file: 'PadhuVenkat-Emerald.jpg' },
-                    { src: CONFIG.coupleAssets.wallpaper2 || '/couple/wallpaper-maroon.jpg', label: 'Maroon', file: 'PadhuVenkat-Maroon.jpg' },
-                  ].map((wp) => (
-                    <div key={wp.label}>
-                      <img src={wp.src} alt={`${wp.label} wallpaper`} className="w-full rounded-xl border border-[#D4AF37]/40 shadow" />
-                      <a href={wp.src} download={wp.file} className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#7A1833] underline">
-                        <Download className="w-3.5 h-3.5" /> {wp.label}
-                      </a>
-                    </div>
-                  ))}
-                </div>
-              </>
+              <BanglesExperience guestName={displayName} formattedDate={formattedDate} />
+            )}
+
+            {activeGift === 'vellikaasu' && (
+              <BoysKeepsakeExperience guestName={displayName} formattedDate={formattedDate} />
             )}
 
             {activeGift === 'letter' && (
               <div className="py-2">
-                <h3 className="font-serif text-2xl font-bold text-[#3D0D1A]">{t('takeHome.gift6Title')}</h3>
+                <span className="text-4xl block mb-1">✉️</span>
+                <h3 className="font-serif text-2xl font-bold text-[#3D0D1A]">Sealed Letter</h3>
                 <p className="mt-3 font-handwriting text-xl text-[#3D2620] leading-relaxed">
                   {CONFIG.thankYouNote}
                 </p>
                 <p className="mt-4 font-serif text-base font-bold text-[#7A1833] whitespace-pre-line">
                   {t('takeHome.letterSignoff')}
+                </p>
+              </div>
+            )}
+
+            {/* Traditional Significance & Auspicious Meaning Box (shown for every gift!) */}
+            {activeGiftMeta && (
+              <div
+                className="mt-5 rounded-2xl p-4 text-left border shadow-sm"
+                style={{
+                  backgroundColor: '#FFFDF7',
+                  borderColor: 'rgba(212, 175, 55, 0.55)',
+                }}
+              >
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#9E6B13]">
+                    <BookOpen className="w-3.5 h-3.5" />
+                    Auspicious Significance
+                  </span>
+                  <span className="text-[11px] font-tamil font-semibold text-[#7A1833]">
+                    {activeGiftMeta.tamilLabel}
+                  </span>
+                </div>
+                <p className="text-xs font-semibold text-[#15595E] mb-1">
+                  {activeGiftMeta.meaning}
+                </p>
+                <p className="text-xs text-[#4A3025] leading-relaxed">
+                  {activeGiftMeta.significance}
                 </p>
               </div>
             )}

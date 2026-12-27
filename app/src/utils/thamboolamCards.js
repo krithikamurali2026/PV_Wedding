@@ -234,15 +234,73 @@ function drawJasmineGarlandFrame(ctx, fx, fy, fw, fh) {
   ctx.restore();
 }
 
+/** Draw an ornate Royal Gold Zari & Angavastram Silk border around a rectangular photo frame (Boy's Thamboolam) */
+function drawRoyalZariFrame(ctx, fx, fy, fw, fh) {
+  ctx.save();
+  // Deep peacock emerald silk outer border
+  ctx.strokeStyle = '#15595E';
+  ctx.lineWidth = 24;
+  ctx.strokeRect(fx, fy, fw, fh);
+
+  // Woven golden zari band
+  ctx.strokeStyle = '#D4AF37';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(fx, fy, fw, fh);
+
+  // Inner bright highlight thread
+  ctx.strokeStyle = '#FCE69E';
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(fx + 6, fy + 6, fw - 12, fh - 12);
+
+  // Temple-border repeating gold triangles along top & bottom edges
+  ctx.fillStyle = '#E6C76B';
+  for (let x = fx + 24; x < fx + fw - 18; x += 28) {
+    ctx.beginPath();
+    ctx.moveTo(x, fy - 12);
+    ctx.lineTo(x + 9, fy - 24);
+    ctx.lineTo(x + 18, fy - 12);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(x, fy + fh + 12);
+    ctx.lineTo(x + 9, fy + fh + 24);
+    ctx.lineTo(x + 18, fy + fh + 12);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Ornate emerald & gold corner medallions
+  const corners = [
+    [fx, fy],
+    [fx + fw, fy],
+    [fx, fy + fh],
+    [fx + fw, fy + fh],
+  ];
+  corners.forEach(([cx, cy]) => {
+    ctx.fillStyle = '#15595E';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#F4D473';
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+    drawCornerDiamond(ctx, cx, cy, 10);
+  });
+
+  ctx.restore();
+}
+
 /**
- * Mallipoo Jasmine Photo Frame / Keepsake Polaroid.
- * Shows the guest's uploaded image inside the full lush jasmine garland frame if available,
+ * Mallipoo Jasmine OR Royal Gold Zari Photo Frame / Keepsake Polaroid.
+ * Shows the guest's uploaded image inside the chosen border if available,
  * otherwise defaults cleanly to Padhu & Venkat's wedding portrait!
  */
 export async function renderDigiPolaroid({
   guestName = 'Guest',
   selfieData = '',
   hasJasmineSprig = true,
+  frameStyle = 'jasmine', // 'jasmine' | 'zari'
   formattedDate = '',
 }) {
   await ensureLanguageFontLoaded('en');
@@ -314,8 +372,10 @@ export async function renderDigiPolaroid({
     ctx.restore();
   }
 
-  // Always draw lush Mallipoo Jasmine garland border when unlocked!
-  if (hasJasmineSprig) {
+  // Draw lush Mallipoo Jasmine garland OR Royal Gold Zari Angavastram border
+  if (frameStyle === 'zari') {
+    drawRoyalZariFrame(ctx, px, py, pw, ph);
+  } else if (hasJasmineSprig) {
     drawJasmineGarlandFrame(ctx, px, py, pw, ph);
   } else {
     ctx.strokeStyle = '#D4AF37';
@@ -392,12 +452,262 @@ export async function renderSealedLetterCard({ guestName = 'Guest', formattedDat
 }
 
 /**
+ * Elegant Glass Bangles (Valayal) Blessing Keepsake Card (1080×1350 PNG).
+ * Replaces couple wallpaper posters with a poetic, meaningful bangle tribute!
+ */
+export async function renderBangleBlessingCard({
+  guestName = 'Dear Guest',
+  colorInfo = { name: 'Emerald Green', tamil: 'பச்சை', meaning: 'Prosperity, renewal & quiet growth', blessing: 'May your days flourish with abundance and warmth.', fill: '#0E7A56', highlight: '#5FE0AE', rim: '#074B34', dot: '#F4D473' },
+  formattedDate = '',
+}) {
+  await ensureLanguageFontLoaded('en');
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1350;
+  const ctx = canvas.getContext('2d');
+
+  // Deep Kanjeevaram silk backdrop
+  const grad = ctx.createRadialGradient(540, 420, 60, 540, 675, 920);
+  grad.addColorStop(0, '#6E1630');
+  grad.addColorStop(0.55, '#3E0B1B');
+  grad.addColorStop(1, '#1C050C');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1080, 1350);
+
+  const diamondBg = await loadImage('/opening/parts/kolam-diamond-gold.webp');
+  if (diamondBg) {
+    ctx.save();
+    ctx.globalAlpha = 0.08;
+    ctx.drawImage(diamondBg, 140, 260, 800, 800);
+    ctx.restore();
+  }
+
+  ctx.strokeStyle = '#E6C76B';
+  ctx.lineWidth = 5;
+  ctx.strokeRect(42, 42, 996, 1266);
+  drawCornerDiamond(ctx, 42, 42, 12);
+  drawCornerDiamond(ctx, 1038, 42, 12);
+  drawCornerDiamond(ctx, 42, 1308, 12);
+  drawCornerDiamond(ctx, 1038, 1308, 12);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#F6DA84';
+  ctx.font = '600 34px "Noto Serif Tamil", serif';
+  ctx.fillText('கண்ணாடி வளையல்', 540, 138);
+  ctx.fillStyle = 'rgba(255,244,214,0.85)';
+  ctx.font = '600 22px "Inter", sans-serif';
+  ctx.fillText('GLASS BANGLES BLESSING', 540, 182);
+
+  // Draw graceful interlocking stack of translucent glass bangles
+  const bangles = [
+    { fill: '#0E7A56', hi: '#6CECB8', rim: '#06402C', y: 310 },
+    { fill: '#A81734', hi: '#FF859D', rim: '#5A0A1B', y: 374 },
+    { fill: '#C7921C', hi: '#FFE894', rim: '#745106', y: 438 },
+    { fill: '#136B78', hi: '#78E8F2', rim: '#08373E', y: 502 },
+    { fill: '#D97B18', hi: '#FFD17D', rim: '#7A3E05', y: 566 },
+  ];
+  bangles.forEach((b) => {
+    ctx.save();
+    const bg = ctx.createLinearGradient(250, b.y, 250, b.y + 46);
+    bg.addColorStop(0, b.hi);
+    bg.addColorStop(0.38, b.fill);
+    bg.addColorStop(1, b.rim);
+    ctx.shadowColor = 'rgba(0,0,0,0.45)';
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetY = 6;
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.roundRect(230, b.y, 620, 48, 24);
+    ctx.fill();
+    ctx.restore();
+
+    // Specular glass highlight
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.beginPath();
+    ctx.roundRect(290, b.y + 8, 500, 7, 4);
+    ctx.fill();
+    // Gold zari kundan dots
+    for (let dx = 330; dx <= 750; dx += 84) {
+      ctx.fillStyle = '#FCE8A0';
+      ctx.beginPath();
+      ctx.arc(dx, b.y + 27, 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+
+  // Main poetic subtitle requested by the bride & groom
+  ctx.fillStyle = '#FFF9EC';
+  ctx.font = 'italic 42px "Cormorant Garamond", serif';
+  let qy = 708;
+  wrapText(ctx, '“With every chime of your bangles, may happiness find its way to you.”', 840).forEach((ln) => {
+    ctx.fillText(ln, 540, qy);
+    qy += 56;
+  });
+
+  // Selected bangle color box
+  ctx.fillStyle = 'rgba(255,248,234,0.95)';
+  ctx.beginPath();
+  ctx.roundRect(130, 845, 820, 230, 24);
+  ctx.fill();
+  ctx.strokeStyle = '#E6C76B';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.fillStyle = colorInfo.fill || '#0E7A56';
+  ctx.font = '700 34px "Cormorant Garamond", serif';
+  ctx.fillText(`${colorInfo.name} · ${colorInfo.tamil}`, 540, 908);
+  ctx.fillStyle = '#3D0D1A';
+  ctx.font = '600 24px "Inter", sans-serif';
+  ctx.fillText(colorInfo.meaning, 540, 954);
+  ctx.fillStyle = '#5A392C';
+  ctx.font = '500 28px "Cormorant Garamond", serif';
+  let by = 1004;
+  wrapText(ctx, colorInfo.blessing, 720).slice(0, 2).forEach((ln) => {
+    ctx.fillText(ln, 540, by);
+    by += 36;
+  });
+
+  ctx.fillStyle = '#FCE69E';
+  ctx.font = '700 44px "Cormorant Garamond", serif';
+  ctx.fillText(`For ${guestName}`, 540, 1154);
+  ctx.fillStyle = 'rgba(255,244,218,0.82)';
+  ctx.font = '500 24px "Inter", sans-serif';
+  ctx.fillText(`${CONFIG.brideName} & ${CONFIG.groomName} · ${formattedDate || 'Wednesday, 20 January 2027'}`, 540, 1218);
+
+  return canvas.toDataURL('image/png');
+}
+
+/**
+ * Boy's Thamboolam Velli Kasu (Auspicious Silver Coin) Blessing Card (1080×1350 PNG).
+ */
+export async function renderVelliKasuCard({
+  guestName = 'Dear Guest',
+  motto = { title: 'Prosperity', tamil: 'வளம்', line: 'May steady abundance, generous hands, and grateful hearts fill your home.' },
+  formattedDate = '',
+}) {
+  await ensureLanguageFontLoaded('en');
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1350;
+  const ctx = canvas.getContext('2d');
+
+  const grad = ctx.createRadialGradient(540, 420, 60, 540, 675, 920);
+  grad.addColorStop(0, '#1B666C');
+  grad.addColorStop(0.55, '#0F3F43');
+  grad.addColorStop(1, '#072124');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1080, 1350);
+
+  const diamondBg = await loadImage('/opening/parts/kolam-diamond-gold.webp');
+  if (diamondBg) {
+    ctx.save();
+    ctx.globalAlpha = 0.08;
+    ctx.drawImage(diamondBg, 140, 260, 800, 800);
+    ctx.restore();
+  }
+
+  ctx.strokeStyle = '#E6C76B';
+  ctx.lineWidth = 5;
+  ctx.strokeRect(42, 42, 996, 1266);
+  drawCornerDiamond(ctx, 42, 42, 12);
+  drawCornerDiamond(ctx, 1038, 42, 12);
+  drawCornerDiamond(ctx, 42, 1308, 12);
+  drawCornerDiamond(ctx, 1038, 1308, 12);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#F6DA84';
+  ctx.font = '600 34px "Noto Serif Tamil", serif';
+  ctx.fillText('வெள்ளி காசு', 540, 138);
+  ctx.fillStyle = 'rgba(255,244,214,0.85)';
+  ctx.font = '600 22px "Inter", sans-serif';
+  ctx.fillText('AUSPICIOUS SILVER COIN BLESSING', 540, 182);
+
+  // Silver coin centerpiece
+  const cx = 540;
+  const cy = 470;
+  const outerG = ctx.createRadialGradient(cx - 50, cy - 60, 20, cx, cy, 200);
+  outerG.addColorStop(0, '#FFFFFF');
+  outerG.addColorStop(0.45, '#DCE3EC');
+  outerG.addColorStop(0.85, '#99A3B2');
+  outerG.addColorStop(1, '#F2F5F9');
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.48)';
+  ctx.shadowBlur = 32;
+  ctx.shadowOffsetY = 12;
+  ctx.fillStyle = outerG;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 195, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.strokeStyle = '#6A7584';
+  ctx.lineWidth = 4;
+  ctx.setLineDash([8, 6]);
+  ctx.beginPath();
+  ctx.arc(cx, cy, 166, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  const roundKolam = await loadImage('/opening/parts/kolam-round-gold.webp');
+  if (roundKolam) {
+    ctx.save();
+    ctx.globalAlpha = 0.35;
+    ctx.filter = 'grayscale(1) brightness(0.65)';
+    ctx.drawImage(roundKolam, cx - 105, cy - 115, 210, 210);
+    ctx.restore();
+  }
+
+  ctx.fillStyle = '#24323F';
+  ctx.font = '700 54px "Noto Serif Tamil", serif';
+  ctx.fillText(motto.tamil, cx, cy + 12);
+  ctx.font = '700 24px "Inter", sans-serif';
+  ctx.fillText(motto.title.toUpperCase(), cx, cy + 56);
+
+  ctx.fillStyle = '#FFF9EC';
+  ctx.font = 'italic 40px "Cormorant Garamond", serif';
+  let qy = 758;
+  wrapText(ctx, '“May steady fortune, quiet strength, and honored goodwill stay with you always.”', 840).forEach((ln) => {
+    ctx.fillText(ln, 540, qy);
+    qy += 52;
+  });
+
+  ctx.fillStyle = 'rgba(255,248,234,0.95)';
+  ctx.beginPath();
+  ctx.roundRect(130, 882, 820, 180, 24);
+  ctx.fill();
+  ctx.strokeStyle = '#E6C76B';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.fillStyle = '#15595E';
+  ctx.font = '700 32px "Cormorant Garamond", serif';
+  ctx.fillText(`${motto.title} · ${motto.tamil}`, 540, 944);
+  ctx.fillStyle = '#3D2620';
+  ctx.font = '500 29px "Cormorant Garamond", serif';
+  let ly = 996;
+  wrapText(ctx, motto.line, 720).slice(0, 2).forEach((ln) => {
+    ctx.fillText(ln, 540, ly);
+    ly += 38;
+  });
+
+  ctx.fillStyle = '#FCE69E';
+  ctx.font = '700 44px "Cormorant Garamond", serif';
+  ctx.fillText(`For ${guestName}`, 540, 1148);
+  ctx.fillStyle = 'rgba(255,244,218,0.82)';
+  ctx.font = '500 24px "Inter", sans-serif';
+  ctx.fillText(`${CONFIG.brideName} & ${CONFIG.groomName} · ${formattedDate || 'Wednesday, 20 January 2027'}`, 540, 1212);
+
+  return canvas.toDataURL('image/png');
+}
+
+/**
  * Consolidated Single-Image Thamboolam Keepsake Collage (1080×1920 PNG — NO .zip!).
- * Combines header, Mallipoo Jasmine Photo Frame, Blessing Card, Betel Wish, Sealed Letter,
- * Brass Thattu thumbnail, and Manjal-Kumkum auspicious seal in one WhatsApp-ready card.
+ * Adapts dynamically for Girl (Mallipoo + Manjal-Kumkum + Bangles quote) vs
+ * Boy (Angavastram Gold Zari Frame + Chandanam-Kumkum + Velli Kasu blessing).
  */
 export async function renderThamboolamCollage({
   guestName = 'Dear Guest',
+  gender = 'girl',
   blessing = '',
   fortune = '',
   selfieData = '',
@@ -405,17 +715,24 @@ export async function renderThamboolamCollage({
   lang = 'en',
   fontForCanvas,
 }) {
+  const isBoy = gender === 'boy';
   await ensureLanguageFontLoaded(lang);
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
   canvas.height = 1920;
   const ctx = canvas.getContext('2d');
 
-  // Rich Kanjeevaram silk backdrop
+  // Rich Kanjeevaram silk backdrop (Royal Emerald for Boy, Deep Burgundy for Girl)
   const bg = ctx.createLinearGradient(0, 0, 0, 1920);
-  bg.addColorStop(0, '#2B0713');
-  bg.addColorStop(0.5, '#4A0D20');
-  bg.addColorStop(1, '#22050E');
+  if (isBoy) {
+    bg.addColorStop(0, '#092B2E');
+    bg.addColorStop(0.5, '#124B50');
+    bg.addColorStop(1, '#072225');
+  } else {
+    bg.addColorStop(0, '#2B0713');
+    bg.addColorStop(0.5, '#4A0D20');
+    bg.addColorStop(1, '#22050E');
+  }
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 1080, 1920);
 
@@ -484,7 +801,11 @@ export async function renderThamboolamCollage({
     ctx.drawImage(mainImg, dx, dy, dw, dh);
     ctx.restore();
   }
-  drawJasmineGarlandFrame(ctx, fx, fy, fw, fh);
+  if (isBoy) {
+    drawRoyalZariFrame(ctx, fx, fy, fw, fh);
+  } else {
+    drawJasmineGarlandFrame(ctx, fx, fy, fw, fh);
+  }
 
   // Middle Row: Blessing Card (left) + Betel Wish & Note (right)
   const cardY = 1085;
@@ -559,7 +880,7 @@ export async function renderThamboolamCollage({
     ctx.stroke();
   }
 
-  // Two tiny glowing Manjal & Kumkum bowls
+  // Two auspicious bowls matching Boy vs Girl Thamboolam
   const drawBowl = (cx, cy, c1, c2, lbl) => {
     const g = ctx.createRadialGradient(cx - 10, cy - 10, 4, cx, cy, 42);
     g.addColorStop(0, c1);
@@ -572,11 +893,16 @@ export async function renderThamboolamCollage({
     ctx.lineWidth = 4;
     ctx.stroke();
     ctx.fillStyle = '#FCEBB9';
-    ctx.font = '600 18px "Inter", sans-serif';
+    ctx.font = '600 17px "Inter", sans-serif';
     ctx.fillText(lbl, cx, cy + 68);
   };
-  drawBowl(440, 1632, '#FFE05C', '#B8780C', 'Manjal');
-  drawBowl(555, 1632, '#E3304F', '#7E091E', 'Kumkum');
+  if (isBoy) {
+    drawBowl(440, 1632, '#F4DFB4', '#A8824B', 'Chandanam');
+    drawBowl(555, 1632, '#E8ECF2', '#8F99A8', 'Velli Kasu');
+  } else {
+    drawBowl(440, 1632, '#FFE05C', '#B8780C', 'Manjal');
+    drawBowl(555, 1632, '#E3304F', '#7E091E', 'Kumkum');
+  }
 
   ctx.textAlign = 'center';
   ctx.fillStyle = '#F6DA84';
@@ -586,9 +912,15 @@ export async function renderThamboolamCollage({
   ctx.font = '700 38px "Cormorant Garamond", serif';
   ctx.fillText(`${CONFIG.brideName} & ${CONFIG.groomName}`, 800, 1678);
 
-  ctx.fillStyle = 'rgba(255,244,218,0.72)';
-  ctx.font = '500 20px "Inter", sans-serif';
-  ctx.fillText('Saved from our digital thamboolam keepsake', 540, 1826);
+  ctx.fillStyle = 'rgba(255,244,218,0.82)';
+  ctx.font = 'italic 22px "Cormorant Garamond", serif';
+  ctx.fillText(
+    isBoy
+      ? '“May steady fortune, quiet strength, and honored goodwill stay with you always.”'
+      : '“With every chime of your bangles, may happiness find its way to you.”',
+    540,
+    1826
+  );
 
   return canvas.toDataURL('image/png');
 }

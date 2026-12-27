@@ -15,6 +15,7 @@ export function GuestPassModal({ open, onClose, onChange }) {
   const saved = getGuestProfile();
   const [name, setName] = useState(saved.name || '');
   const [phone, setPhone] = useState(saved.phone || '');
+  const [gender, setGender] = useState(saved.gender || 'girl');
 
   const handleSave = (e) => {
     e.preventDefault();
@@ -22,6 +23,7 @@ export function GuestPassModal({ open, onClose, onChange }) {
     const next = saveGuestProfile({
       name: name.trim(),
       phone: phone.trim(),
+      gender,
       signedIn: true,
     });
     haptic(12);
@@ -87,6 +89,42 @@ export function GuestPassModal({ open, onClose, onChange }) {
               placeholder="Mobile number (optional — keeps your pass unique)"
               className="w-full rounded-2xl bg-ivory border border-gold-antique/50 px-4 py-3 text-sm text-sandal outline-none focus:border-kumkum"
             />
+
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                { id: 'girl', label: 'Girl', sub: 'Bangles & Mallipoo' },
+                { id: 'boy', label: 'Boy', sub: 'Velli Kasu & Silk' },
+              ].map((opt) => {
+                const active = gender === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => {
+                      setGender(opt.id);
+                      haptic(8);
+                    }}
+                    className="py-2 px-3 rounded-2xl border-2 text-center transition"
+                    style={
+                      active
+                        ? {
+                            backgroundColor: opt.id === 'boy' ? '#15595E' : '#7A1833',
+                            borderColor: '#E6C76B',
+                            color: '#FFF8EB',
+                          }
+                        : {
+                            backgroundColor: '#FAF4E8',
+                            borderColor: 'rgba(212,175,55,0.45)',
+                            color: '#3D0D1A',
+                          }
+                    }
+                  >
+                    <span className="block text-xs font-bold">{opt.label}</span>
+                    <span className="block text-[9.5px] opacity-85">{opt.sub}</span>
+                  </button>
+                );
+              })}
+            </div>
 
             <button
               type="submit"

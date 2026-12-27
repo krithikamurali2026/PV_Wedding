@@ -1,19 +1,19 @@
-import React, { useMemo, useId } from 'react';
+import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { generateSikkuKolam } from '../../utils/sikkuEngine.js';
 
 /**
- * Reusable Procedural Mirror-Curve Sikku Kolam Component
+ * Authentic Tamil Sikku Kolam Component
  * ---------------------------------------------------------
+ * Uses high-resolution pre-rendered symmetrical Sikku/Pulli Kolam art assets
+ * from `/opening/parts/` (eliminating blobby procedural dot-row artifacts).
+ *
  * Props:
- *   seed       : string  (deterministic — guest name yields a unique kolam!)
- *   size       : number  (px width/height for square variants, height for border)
+ *   seed       : string  (deterministically picks round vs diamond motif)
+ *   size       : number  (px width/height for square variants, medallion height for border)
  *   variant    : "mandala" | "border" | "corner" | "mini"
  *   mode       : "zari" | "powder"
- *   animate    : boolean (draws the continuous closed loop with stroke-dashoffset!)
- *   latticeType: optional override ('diamond5' | 'diamond7' | 'square5' | 'square7' | 'star')
- *   dotColor   : optional pulli color
- *   underColor : background color used for weave-gap at X crossings
+ *   animate    : boolean (graceful fade + gentle scale-in reveal)
+ *   stroke     : optional color hint (deepens gold slightly when dark stroke is passed on ivory)
  */
 export function SikkuKolam({
   seed = 'PadhuVenkat',
@@ -21,162 +21,122 @@ export function SikkuKolam({
   variant = 'mandala',
   mode = 'zari',
   animate = false,
-  latticeType,
   stroke,
-  dotColor,
-  underColor,
   className = '',
-  strokeWidth,
   glow = true,
-  drawDuration = 2.6,
+  drawDuration = 1.4,
 }) {
-  const uid = useId().replace(/:/g, '');
-  const filterId = `kolam-fx-${uid}`;
-
-  const isBorder = variant === 'border';
-  const vbW = isBorder ? 560 : 240;
-  const vbH = isBorder ? 120 : 240;
-
-  const kolam = useMemo(() => {
-    const resolvedType = isBorder
-      ? latticeType || 'border:9'
-      : variant === 'mini'
-      ? latticeType || 'diamond5'
-      : latticeType;
-    return generateSikkuKolam({
-      seed,
-      latticeType: resolvedType,
-      width: vbW,
-      height: vbH,
-      pad: isBorder ? 0.12 : variant === 'mini' ? 0.16 : 0.12,
-    });
-  }, [seed, isBorder, variant, latticeType, vbW, vbH]);
-
   const isPowder = mode === 'powder';
-  const mainStroke = stroke || (isPowder ? '#FAF4E8' : '#D4AF37');
-  const innerStroke = isPowder ? '#FFFFFF' : '#F8E39A';
-  const resolvedDot = dotColor || (isPowder ? '#FFF8EB' : '#FAF3E3');
-  const weaveBg = underColor || (isPowder ? '#5E2E22' : 'transparent');
+  const isBorder = variant === 'border';
 
-  const sw = strokeWidth ?? (variant === 'mini' ? 5.2 : isBorder ? 3.8 : isPowder ? 4.4 : 3.8);
-  const dotR = variant === 'mini' ? 3.8 : isBorder ? 3.0 : isPowder ? 3.4 : 3.2;
+  const pickDiamond = useMemo(() => {
+    const s = String(seed || '');
+    let h = 0;
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return variant === 'mini' || variant === 'corner' ? true : h % 2 === 0;
+  }, [seed, variant]);
 
-  const renderWidth = isBorder ? '100%' : size;
-  const renderHeight = isBorder ? size : size;
+  const assetSrc = isPowder
+    ? pickDiamond
+      ? '/opening/parts/kolam-diamond-white.webp'
+      : '/opening/parts/kolam-round-white.webp'
+    : pickDiamond
+    ? '/opening/parts/kolam-diamond-gold.webp'
+    : '/opening/parts/kolam-round-gold.webp';
+
+  // Detect dark stroke hints (used on light ivory cards) to give gold richer contrast
+  const needsRichGold = useMemo(() => {
+    if (isPowder || !stroke) return false;
+    const hex = stroke.replace('#', '').trim();
+    if (hex.length !== 6) return false;
+    const r = parseInt(hex.slice(0, 2), 16);
+    const g = parseInt(hex.slice(2, 4), 16);
+    const b = parseInt(hex.slice(4, 6), 16);
+    return (0.299 * r + 0.587 * g + 0.114 * b) < 150;
+  }, [isPowder, stroke]);
+
+  const imgFilter = isPowder
+    ? glow
+      ? 'drop-shadow(0 1px 6px rgba(255,248,235,0.45))'
+      : 'none'
+    : needsRichGold
+    ? 'brightness(0.72) saturate(1.38) contrast(1.08)'
+    : glow
+    ? 'drop-shadow(0 2px 10px rgba(212,175,55,0.34))'
+    : 'none';
+
+  if (isBorder) {
+    const lineColor = isPowder ? 'rgba(250,244,232,0.68)' : 'rgba(197,152,46,0.72)';
+    const accentDot = isPowder ? '#FFF8EB' : '#7A1833';
+    const emblemSize = Math.max(36, Math.min(82, size));
+    return (
+      <div
+        className={`w-full flex items-center justify-center gap-2.5 sm:gap-3.5 select-none ${className}`}
+        aria-hidden="true"
+      >
+        <div className="flex-1 flex items-center">
+          <div
+            className="h-[1px] flex-1"
+            style={{ background: `linear-gradient(90deg, transparent 0%, ${lineColor} 100%)` }}
+          />
+          <span
+            className="w-1.5 h-1.5 rotate-45 ml-1.5 shrink-0"
+            style={{ backgroundColor: lineColor }}
+          />
+        </div>
+
+        <span
+          className="w-1.5 h-1.5 rounded-full shrink-0 opacity-80"
+          style={{ backgroundColor: accentDot }}
+        />
+
+        <motion.img
+          src={isPowder ? '/opening/parts/kolam-diamond-white.webp' : '/opening/parts/kolam-diamond-gold.webp'}
+          alt=""
+          draggable={false}
+          initial={animate ? { opacity: 0, scale: 0.84, rotate: -8 } : false}
+          animate={animate ? { opacity: 1, scale: 1, rotate: 0 } : undefined}
+          transition={{ duration: drawDuration, ease: [0.22, 1, 0.36, 1] }}
+          className="shrink-0 object-contain"
+          style={{ width: emblemSize, height: emblemSize, filter: imgFilter }}
+        />
+
+        <span
+          className="w-1.5 h-1.5 rounded-full shrink-0 opacity-80"
+          style={{ backgroundColor: accentDot }}
+        />
+
+        <div className="flex-1 flex items-center">
+          <span
+            className="w-1.5 h-1.5 rotate-45 mr-1.5 shrink-0"
+            style={{ backgroundColor: lineColor }}
+          />
+          <div
+            className="h-[1px] flex-1"
+            style={{ background: `linear-gradient(90deg, ${lineColor} 0%, transparent 100%)` }}
+          />
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <svg
-      viewBox={`0 0 ${vbW} ${vbH}`}
-      width={renderWidth}
-      height={renderHeight}
-      className={className}
-      fill="none"
+    <motion.img
+      src={assetSrc}
+      alt=""
       aria-hidden="true"
-      preserveAspectRatio={isBorder ? 'xMidYMid meet' : 'xMidYMid meet'}
-    >
-      <defs>
-        {isPowder ? (
-          <filter id={filterId} x="-20%" y="-20%" width="140%" height="140%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="11" result="noise" />
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.65" xChannelSelector="R" yChannelSelector="G" result="rough" />
-            <feDropShadow dx="0" dy="1.4" stdDeviation="1.1" floodColor="#200D08" floodOpacity="0.48" />
-          </filter>
-        ) : glow ? (
-          <filter id={filterId} x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="2.0" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        ) : null}
-      </defs>
-
-      <g filter={isPowder || glow ? `url(#${filterId})` : undefined}>
-        {/* Soft flour/zari outer cushion */}
-        {!isPowder && (
-          <path
-            d={kolam.d}
-            stroke="rgba(212, 175, 55, 0.24)"
-            strokeWidth={sw + 3.2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        )}
-
-        {/* Single continuous closed loop path */}
-        {animate ? (
-          <motion.path
-            d={kolam.d}
-            stroke={mainStroke}
-            strokeWidth={sw}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            initial={{ pathLength: 0, opacity: 0.35 }}
-            animate={{ pathLength: 1, opacity: 0.98 }}
-            transition={{ duration: drawDuration, ease: [0.32, 0.08, 0.24, 1] }}
-          />
-        ) : (
-          <path
-            d={kolam.d}
-            stroke={mainStroke}
-            strokeWidth={sw}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        )}
-
-        {/* Weave gaps at X crossings when background color is provided */}
-        {weaveBg !== 'transparent' &&
-          kolam.crossings.map(([cx, cy], idx) => (
-            <circle
-              key={`w-${idx}`}
-              cx={cx}
-              cy={cy}
-              r={sw * 0.52}
-              fill={weaveBg}
-              opacity="0.28"
-            />
-          ))}
-
-        {/* Zari highlight core OR rice-flour speckle sheen */}
-        {!animate && (
-          <path
-            d={kolam.d}
-            stroke={innerStroke}
-            strokeWidth={Math.max(0.9, sw * 0.28)}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            opacity={isPowder ? 0.55 : 0.72}
-            strokeDasharray={isPowder ? '1.2 2.4' : undefined}
-          />
-        )}
-
-        {/* Rice-flour speckle dots near crossings (powder mode) */}
-        {isPowder &&
-          kolam.crossings.map(([cx, cy], idx) => (
-            <circle
-              key={`sp-${idx}`}
-              cx={cx + ((idx % 3) - 1) * 1.4}
-              cy={cy + ((idx % 2) ? 1.1 : -1.1)}
-              r={0.8}
-              fill="#FFF8EB"
-              opacity="0.6"
-            />
-          ))}
-
-        {/* Pulli dots safely nestled inside every loop */}
-        {kolam.dots.map(([x, y], i) => (
-          <circle
-            key={`d-${i}`}
-            cx={x}
-            cy={y}
-            r={dotR}
-            fill={resolvedDot}
-            opacity={animate ? 0.96 : 0.95}
-          />
-        ))}
-      </g>
-    </svg>
+      draggable={false}
+      width={size}
+      height={size}
+      initial={animate ? { opacity: 0, scale: 0.88, rotate: -6 } : false}
+      animate={animate ? { opacity: 1, scale: 1, rotate: 0 } : undefined}
+      transition={{ duration: drawDuration, ease: [0.22, 1, 0.36, 1] }}
+      className={`object-contain select-none ${className}`}
+      style={{
+        width: size,
+        height: size,
+        filter: imgFilter,
+      }}
+    />
   );
 }

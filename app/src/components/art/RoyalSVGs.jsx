@@ -396,35 +396,36 @@ export function KuthuvilakkuSVG({ lit = false, className = 'w-44 h-56' }) {
   );
 }
 
-/** Deterministic seeded Sikku Kolam (powered by tested sikkuEngine.js) */
-export function SikkuKolamSVG({ seed = 'Wedding', size = 280, color = '#C89828', className = '', strokeWidth = 1.6, draw = false, opacity = 0.85 }) {
-  const { d, dots } = React.useMemo(() => generateSikkuKolam({ seed, latticeType: 'diamond5', width: size, height: size, pad: 0.12 }), [seed, size]);
+/** Authentic high-resolution Tamil Sikku Kolam (replaces procedural lumpy SVG loops) */
+export function SikkuKolamSVG({ size = 280, className = '', opacity = 0.88 }) {
   return (
-    <svg viewBox={`0 0 ${size} ${size}`} className={className} fill="none" opacity={opacity} aria-hidden="true">
-      <path d={d} stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" pathLength={draw ? 1 : undefined} className={draw ? 'kolam-draw-path' : ''} />
-      {dots.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r={Math.max(1.8, size * 0.014)} fill={color} opacity="0.9" />
-      ))}
-    </svg>
+    <img
+      src="/opening/parts/kolam-diamond-gold.webp"
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      width={size}
+      height={size}
+      className={`object-contain select-none ${className}`}
+      style={{ opacity, width: size, height: size }}
+    />
   );
 }
 
-/** Graceful floating classic Sikku Kolams (pure traditional pattern background!) */
+/** Graceful floating classic Sikku Kolams (authentic high-res kolam art) */
 export function FloatingSikkuKolams({ liteMode = false, dark = false }) {
-  const stroke = dark ? '#F3E3B3' : '#C89828';
-  const dot = dark ? '#E69F1F' : '#841B38';
-  const accent = dark ? '#8FD1C2' : '#15636E';
+  const src = dark ? '/opening/parts/kolam-diamond-white.webp' : '/opening/parts/kolam-diamond-gold.webp';
   const spots = [
-    { cls: 'top-[13%] left-[3%] w-16 h-16 sm:w-22 sm:h-22', opacity: dark ? 0.22 : 0.24 },
-    { cls: 'top-[20%] right-[3%] w-16 h-16 sm:w-22 sm:h-22', opacity: dark ? 0.22 : 0.22 },
-    { cls: 'bottom-[22%] left-[4%] w-16 h-16 sm:w-20 sm:h-20', opacity: dark ? 0.16 : 0.2 },
-    { cls: 'bottom-[16%] right-[4%] w-16 h-16 sm:w-20 sm:h-20', opacity: dark ? 0.18 : 0.2 },
+    { cls: 'top-[13%] left-[3%] w-16 h-16 sm:w-22 sm:h-22', opacity: dark ? 0.2 : 0.22 },
+    { cls: 'top-[20%] right-[3%] w-16 h-16 sm:w-22 sm:h-22', opacity: dark ? 0.2 : 0.22 },
+    { cls: 'bottom-[22%] left-[4%] w-16 h-16 sm:w-20 sm:h-20', opacity: dark ? 0.14 : 0.18 },
+    { cls: 'bottom-[16%] right-[4%] w-16 h-16 sm:w-20 sm:h-20', opacity: dark ? 0.16 : 0.18 },
   ];
   return (
     <div className="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
       {spots.map((s, i) => (
         <div key={i} className={`absolute ${s.cls} ${liteMode ? '' : 'animate-float'}`} style={{ opacity: s.opacity, animationDelay: `${i * -1.4}s` }}>
-          <TraditionalSikkuKolamSVG className="w-full h-full" stroke={stroke} dotColor={dot} accentColor={accent} strokeWidth={2.0} />
+          <img src={src} alt="" className="w-full h-full object-contain" draggable={false} />
         </div>
       ))}
     </div>

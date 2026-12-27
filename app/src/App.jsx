@@ -113,7 +113,13 @@ function WeddingApp() {
       return <WishesPage guestName={guestName} />;
     }
     if (activeTab === 'takehome') {
-      return <TakeHomePage guestName={guestName} />;
+      return (
+        <TakeHomePage
+          guestName={guestName}
+          guestGender={guestProfile.gender}
+          onChangeGender={(gender) => setGuestProfile(saveGuestProfile({ gender }))}
+        />
+      );
     }
     if (activeTab === 'video') {
       return <InviteVideoPage />;

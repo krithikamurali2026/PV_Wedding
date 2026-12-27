@@ -213,6 +213,57 @@ class WeddingSoundEngine {
     });
   }
 
+  // Delicate layered glass bangles (Valayal) chime
+  playBangleChime(pitch = 1) {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const hits = [
+      { delay: 0.0, freqs: [2640, 3960, 5280], gain: 0.045, decay: 0.34 },
+      { delay: 0.055, freqs: [2980, 4470], gain: 0.036, decay: 0.28 },
+      { delay: 0.12, freqs: [3320, 4980], gain: 0.028, decay: 0.26 },
+    ];
+    hits.forEach((h) => {
+      h.freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f * pitch, now + h.delay);
+        const peak = h.gain / (idx + 1);
+        g.gain.setValueAtTime(0.0001, now + h.delay);
+        g.gain.linearRampToValueAtTime(peak, now + h.delay + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + h.delay + h.decay);
+        osc.connect(g).connect(ctx.destination);
+        osc.start(now + h.delay);
+        osc.stop(now + h.delay + h.decay + 0.03);
+      });
+    });
+  }
+
+  // Soft auspicious silver coin (Velli Kasu) ring
+  playCoinChime() {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const partials = [
+      { freq: 1480, gain: 0.055, decay: 0.9 },
+      { freq: 2217.5, gain: 0.032, decay: 0.65 },
+      { freq: 3136, gain: 0.02, decay: 0.48 },
+    ];
+    partials.forEach((p) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(p.freq, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(p.gain, now + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
+      osc.connect(g).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + p.decay + 0.04);
+    });
+  }
+
   // Soft silk-pallu page wipe whoosh
   playSilk() {
     const ctx = this.ensureContext();

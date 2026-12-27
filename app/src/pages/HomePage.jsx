@@ -21,7 +21,6 @@ const HERO_COUPLE_SLIDES = [
   { src: '/couple/story-4.webp', alt: `${CONFIG.brideName} and ${CONFIG.groomName} playful elevator moment`, pos: 'object-top', fit: 'object-cover' },
   { src: '/couple/story-3.webp', alt: `${CONFIG.brideName} and ${CONFIG.groomName} cute cafe selfie`, pos: 'object-top', fit: 'object-cover' },
   { src: '/couple/story-7.webp', alt: `${CONFIG.brideName} and ${CONFIG.groomName} sunny cafe date`, pos: 'object-top', fit: 'object-cover' },
-  { src: '/couple/story-5.webp', alt: `${CONFIG.brideName} and ${CONFIG.groomName} cafe mirror selfie`, pos: 'object-top', fit: 'object-cover' },
 ];
 
 export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
@@ -157,12 +156,17 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
                     e.currentTarget.src = '/couple/couple-final.jpg';
                   }}
                   alt={HERO_COUPLE_SLIDES[heroIdx].alt}
-                  initial={{ opacity: 0, scale: 1.0 }}
-                  animate={{ opacity: 1, scale: HERO_COUPLE_SLIDES[heroIdx].fit.includes('contain') ? 1.0 : 1.025 }}
+                  initial={{ opacity: 0, scale: HERO_COUPLE_SLIDES[heroIdx].fit.includes('contain') ? 0.96 : 1.0, y: 0 }}
+                  animate={{
+                    opacity: 1,
+                    scale: HERO_COUPLE_SLIDES[heroIdx].fit.includes('contain') ? 1.02 : 1.035,
+                    y: HERO_COUPLE_SLIDES[heroIdx].fit.includes('contain') ? -3 : 0,
+                  }}
                   exit={{ opacity: 0 }}
                   transition={{
                     opacity: { duration: 0.7, ease: 'easeInOut' },
                     scale: { duration: 4.0, ease: 'easeOut' },
+                    y: { duration: 4.0, ease: 'easeInOut' },
                   }}
                   className={`absolute inset-0 w-full h-full ${HERO_COUPLE_SLIDES[heroIdx].fit} ${HERO_COUPLE_SLIDES[heroIdx].pos}`}
                 />
@@ -221,10 +225,10 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
         </div>
       </MandapamScene>
 
-      {/* Delicate Single-Loop Border Divider */}
-      <div className="bg-[#FAF4E8] pt-4 px-4">
-        <div className="max-w-md mx-auto opacity-80">
-          <SikkuKolam seed="HomeDivider" variant="border" mode="zari" size={44} stroke="#C5982E" dotColor="#7A1833" glow={false} />
+      {/* Graceful Symmetrical Gold Kolam Divider */}
+      <div className="bg-[#FAF4E8] pt-5 pb-1 px-4">
+        <div className="max-w-md mx-auto">
+          <SikkuKolam seed="HomeDivider" variant="border" mode="zari" size={56} stroke="#8A1E36" glow={false} />
         </div>
       </div>
 

@@ -34,6 +34,7 @@ const DEFAULT_PROFILE = {
   phone: '',
   pin: '', // optional 4-digit passcode for returning guests
   team: 'bride',
+  gender: '', // 'girl' | 'boy' | ''
   themeAccent: 'maroon', // 'maroon' | 'emerald' | 'gold'
   signedIn: false,
   guests: 1,
@@ -89,7 +90,7 @@ export function saveGuestProfile(patch) {
  * Works offline/locally in localStorage so returning guests keep their history,
  * RSVPs, uploaded photos, wishes, and custom theme even before Sheets is connected.
  */
-export function signInOrRegisterAccount({ name, contact = '', pin = '', team = 'bride', themeAccent = 'maroon' }) {
+export function signInOrRegisterAccount({ name, contact = '', pin = '', team = 'bride', gender = '', themeAccent = 'maroon' }) {
   const cleanedName = String(name || '').trim();
   const cleanedContact = String(contact || '').trim();
   const cleanedPin = String(pin || '').replace(/\D/g, '').slice(0, 4);
@@ -125,6 +126,7 @@ export function signInOrRegisterAccount({ name, contact = '', pin = '', team = '
     phone: cleanedContact || existing?.phone || '',
     pin: cleanedPin || existing?.pin || '',
     team: team || existing?.team || 'bride',
+    gender: gender || existing?.gender || '',
     themeAccent: themeAccent || existing?.themeAccent || 'maroon',
     signedIn: true,
     createdAt: existing?.createdAt || now,

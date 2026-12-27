@@ -52,6 +52,7 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
   const [contact, setContact] = useState(existingProfile.contact || '');
   const [pin, setPin] = useState('');
   const [team, setTeam] = useState(existingProfile.team || 'bride');
+  const [gender, setGender] = useState(existingProfile.gender || '');
   const [themeAccent, setThemeAccent] = useState(existingProfile.themeAccent || 'maroon');
   const [selfieData, setSelfieData] = useState(existingProfile.selfieData || '');
   const [selectedAvatarUrl, setSelectedAvatarUrl] = useState(existingProfile.avatarUrl || AVATAR_PRESETS[0].url);
@@ -72,16 +73,32 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
     }
   };
 
+  const handleSelectGender = (nextGender) => {
+    setGender(nextGender);
+    if (!selfieData) {
+      const girlUrls = ['/avatars/avatar-1.webp', '/avatars/avatar-3.webp', '/avatars/avatar-5.webp'];
+      const boyUrls = ['/avatars/avatar-2.webp', '/avatars/avatar-4.webp', '/avatars/avatar-6.webp'];
+      if (nextGender === 'girl' && !girlUrls.includes(selectedAvatarUrl)) {
+        setSelectedAvatarUrl(girlUrls[0]);
+      } else if (nextGender === 'boy' && !boyUrls.includes(selectedAvatarUrl)) {
+        setSelectedAvatarUrl(boyUrls[0]);
+      }
+    }
+    haptic(8);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setErrorMsg('');
     setStatusMsg('');
-    const res = signInOrRegisterAccount({ name, contact, pin, team, themeAccent });
+    const resolvedGender = gender || 'girl';
+    const res = signInOrRegisterAccount({ name, contact, pin, team, gender: resolvedGender, themeAccent });
     if (!res.ok) {
       setErrorMsg(res.error);
       return;
     }
     const updated = saveGuestProfile({
+      gender: resolvedGender,
       selfieData: selfieData || '',
       avatarUrl: selfieData ? '' : selectedAvatarUrl,
     });
@@ -94,6 +111,7 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
     setName(acct.name || '');
     setContact(acct.contact || '');
     setTeam(acct.team || 'bride');
+    setGender(acct.gender || '');
     setThemeAccent(acct.themeAccent || 'maroon');
     setSelfieData(acct.selfieData || '');
     setPin('');
@@ -104,6 +122,7 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
         name: acct.name,
         contact: acct.contact,
         team: acct.team,
+        gender: acct.gender,
         themeAccent: acct.themeAccent,
       });
       if (res.ok) onSave?.(res.profile.name, res.profile);
@@ -124,6 +143,7 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
       setName(found.name || name);
       setContact(found.contact || contact);
       setTeam(found.team || team);
+      setGender(found.gender || gender);
       setThemeAccent(found.themeAccent || themeAccent);
       setStatusMsg(found.pin ? 'Account found! Enter your 4-digit passcode.' : 'Account found! Tap Save & Continue.');
     } else {
@@ -203,6 +223,40 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
             </div>
 
             <div className="rounded-2xl bg-white p-3.5 border border-[#D4AF37]/35">
+              <div className="text-[10px] uppercase tracking-wider text-[#9E6B13] font-semibold mb-2">
+                My Thamboolam Gift Set
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { id: 'girl', label: 'Girl · Bangles & Mallipoo' },
+                  { id: 'boy', label: 'Boy · Velli Kasu & Silk' },
+                ].map((opt) => {
+                  const active = (gender || existingProfile.gender || 'girl') === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => {
+                        setGender(opt.id);
+                        const updated = saveGuestProfile({ gender: opt.id });
+                        onSave?.(updated.name, updated);
+                        haptic(8);
+                      }}
+                      className="min-h-[38px] px-2 rounded-xl text-[11px] font-semibold border transition"
+                      style={
+                        active
+                          ? { backgroundColor: opt.id === 'boy' ? '#15595E' : '#7A1833', color: '#FFF8EB', borderColor: 'transparent' }
+                          : { backgroundColor: '#FAF4E8', color: '#3D0D1A', borderColor: 'rgba(212,175,55,0.4)' }
+                      }
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-white p-3.5 border border-[#D4AF37]/35">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-[#3D0D1A] mb-2">
                 <Palette className="w-3.5 h-3.5 text-[#9E6B13]" /> Portal accent theme
               </div>
@@ -263,6 +317,55 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+            {/* Boy / Girl selection for personalized Thamboolam */}
+            <div className="rounded-2xl bg-white p-3 border border-[#D4AF37]/40">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5A392C]">
+                  I am a
+                </span>
+                <span className="text-[10px] font-medium text-[#9E6B13]">
+                  Personalizes your Thamboolam
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { id: 'girl', label: 'Girl', hint: 'Bangles & Mallipoo' },
+                  { id: 'boy', label: 'Boy', hint: 'Velli Kasu & Silk Frame' },
+                ].map((opt) => {
+                  const active = gender === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => handleSelectGender(opt.id)}
+                      className="min-h-[50px] px-3 py-2 rounded-xl border-2 text-center transition active:scale-[0.98]"
+                      style={
+                        active
+                          ? {
+                              backgroundColor: opt.id === 'boy' ? '#15595E' : '#7A1833',
+                              borderColor: '#E6C76B',
+                              color: '#FFF8EB',
+                            }
+                          : {
+                              backgroundColor: '#FAF4E8',
+                              borderColor: 'rgba(212,175,55,0.38)',
+                              color: '#3D0D1A',
+                            }
+                      }
+                    >
+                      <span className="block text-sm font-bold leading-tight">{opt.label}</span>
+                      <span
+                        className="block text-[10px] mt-0.5 leading-tight"
+                        style={{ color: active ? '#FCEBB9' : '#6B4A3A' }}
+                      >
+                        {opt.hint}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             {/* Photo Upload OR Traditional South Indian Avatar Selector */}
             <div className="rounded-2xl bg-white p-3 border border-[#D4AF37]/40">
               <div className="flex items-center justify-between mb-2">
