@@ -117,23 +117,23 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
             <span aria-hidden="true">✦</span>
           </span>
 
-          <h1
-            className="font-serif text-[25px] sm:text-[33px] md:text-[36px] font-bold text-[#FFFDF5] leading-[1.1] max-w-4xl"
-            style={{ textShadow: '0 3px 18px rgba(48, 6, 18, 0.94), 0 1px 4px rgba(48, 6, 18, 0.92)' }}
+          <p
+            className="font-serif text-[16px] sm:text-[20px] font-medium text-[#FFF8E8]/95 tracking-[0.06em] leading-tight"
+            style={{ textShadow: '0 2px 14px rgba(48, 6, 18, 0.94), 0 1px 4px rgba(48, 6, 18, 0.92)' }}
           >
-            Welcome to {CONFIG.brideName} &amp; {CONFIG.groomName}&apos;s Wedding
-          </h1>
+            Welcome to the Wedding Portal
+          </p>
 
-          {/* Prominent Kalyana Vaibhogam ornamental lockup */}
-          <div className="mt-1 flex items-center justify-center gap-2.5">
-            <span className="h-[1px] w-7 sm:w-12 bg-gradient-to-r from-transparent to-[#FFE596]/85" aria-hidden="true" />
-            <p
-              className="font-serif italic text-[20px] sm:text-[24px] font-bold tracking-[0.04em] text-[#FFE8A3] leading-none"
-              style={{ textShadow: '0 2px 14px rgba(48, 6, 18, 0.96), 0 0 22px rgba(255, 212, 102, 0.35)' }}
+          {/* Prominent Padmini & Venkat Kalyana Vaibhogam ornamental lockup */}
+          <div className="mt-1 flex items-center justify-center gap-2.5 sm:gap-3.5 max-w-4xl">
+            <span className="hidden sm:block h-[1px] w-8 md:w-14 bg-gradient-to-r from-transparent to-[#FFE596]/85" aria-hidden="true" />
+            <h1
+              className="font-serif text-[23px] sm:text-[31px] md:text-[35px] font-bold tracking-[0.02em] text-[#FFE8A3] leading-[1.08]"
+              style={{ textShadow: '0 3px 18px rgba(48, 6, 18, 0.96), 0 0 24px rgba(255, 212, 102, 0.35)' }}
             >
-              Kalyana Vaibhogam
-            </p>
-            <span className="h-[1px] w-7 sm:w-12 bg-gradient-to-l from-transparent to-[#FFE596]/85" aria-hidden="true" />
+              {CONFIG.brideName} &amp; {CONFIG.groomName} Kalyana Vaibhogam
+            </h1>
+            <span className="hidden sm:block h-[1px] w-8 md:w-14 bg-gradient-to-l from-transparent to-[#FFE596]/85" aria-hidden="true" />
           </div>
 
           <p

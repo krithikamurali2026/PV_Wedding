@@ -175,18 +175,27 @@ export function VarmalaOpening({ onComplete, thankYouMode = false, debugTime = n
             />
 
             {/* Welcome copy (NO "elders", NO language chips!) */}
-            <div className="relative z-10 max-w-xl">
-              <p className="font-tamil text-3xl sm:text-4xl font-bold text-[#FBE9B2] tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+            <div className="relative z-10 max-w-4xl px-2">
+              <p
+                className="font-tamil text-2xl sm:text-3xl font-bold tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
+                style={{ color: '#FBE9B2' }}
+              >
                 வணக்கம்
               </p>
-              <h1 className="mt-2 font-serif text-3xl sm:text-5xl font-bold text-[#FFF8E8] leading-[1.12] drop-shadow-[0_4px_18px_rgba(0,0,0,0.6)]">
-                Welcome to {CONFIG.brideName} &amp; {CONFIG.groomName}&apos;s Wedding Portal
-              </h1>
-              <p className="mt-2 text-xs sm:text-sm uppercase tracking-[0.26em] text-[#F2D37E] font-semibold">
-                {CONFIG.brideName} &amp; {CONFIG.groomName} Kalyana Vaibhogam
+              <p
+                className="mt-2 font-serif text-lg sm:text-2xl font-medium tracking-[0.06em] drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]"
+                style={{ color: '#FFF8E8' }}
+              >
+                Welcome to the Wedding Portal
               </p>
+              <h1
+                className="mt-1.5 font-serif text-3xl sm:text-[44px] font-bold leading-[1.12] drop-shadow-[0_4px_20px_rgba(0,0,0,0.72)]"
+                style={{ color: '#FFE8A3' }}
+              >
+                {CONFIG.brideName} &amp; {CONFIG.groomName} Kalyana Vaibhogam
+              </h1>
               {thankYouMode && (
-                <p className="mt-2 text-sm italic text-[#FCEBB9]">
+                <p className="mt-2 text-sm italic" style={{ color: '#FCEBB9' }}>
                   Thank you for being part of our story
                 </p>
               )}
@@ -364,11 +373,20 @@ export function VarmalaOpening({ onComplete, thankYouMode = false, debugTime = n
                 backdropFilter: 'blur(6px)',
               }}
             >
-              <h2 className="font-serif text-base sm:text-xl font-bold leading-snug" style={{ color: '#FFE7A3' }}>
-                Welcome to {CONFIG.brideName} &amp; {CONFIG.groomName}&apos;s Wedding Portal
+              <p
+                className="text-[10px] sm:text-xs tracking-[0.1em] font-medium"
+                style={{ color: '#FFF6E5' }}
+              >
+                Welcome to the Wedding Portal
+              </p>
+              <h2 className="font-serif text-lg sm:text-2xl font-bold leading-snug" style={{ color: '#FFE7A3' }}>
+                {CONFIG.brideName} &amp; {CONFIG.groomName} Kalyana Vaibhogam
               </h2>
-              <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-[#FFF6E5]/90 font-semibold">
-                {CONFIG.brideName} &amp; {CONFIG.groomName} Kalyana Vaibhogam · Wednesday, 20 January 2027
+              <p
+                className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] font-semibold"
+                style={{ color: 'rgba(255, 246, 229, 0.88)' }}
+              >
+                Wednesday, 20 January 2027
               </p>
             </div>
           </motion.div>
