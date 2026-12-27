@@ -13,54 +13,17 @@ function computeTimeLeft() {
   return { days, hours, mins, secs, arrived: diff <= 0 };
 }
 
-function RingDigit({ value, max, label, accent = '#E8C868' }) {
-  const r = 29;
-  const c = 2 * Math.PI * r;
-  const ratio = max > 0 ? Math.max(0.03, Math.min(1, value / max)) : 0;
-  const offset = c * (1 - ratio);
+function CompactUnit({ value, label, accent = '#FFE596' }) {
   const padded = String(value).padStart(label === 'DAYS' ? 1 : 2, '0');
-
   return (
-    <div className="flex flex-col items-center justify-center">
-      <div className="relative w-[56px] h-[56px] sm:w-[64px] sm:h-[64px] shrink-0">
-        <svg viewBox="0 0 68 68" className="block w-full h-full -rotate-90">
-          <circle
-            cx="34"
-            cy="34"
-            r={r}
-            fill="rgba(58, 10, 24, 0.72)"
-            stroke="rgba(240, 202, 94, 0.3)"
-            strokeWidth="3.5"
-          />
-          <circle
-            cx="34"
-            cy="34"
-            r={r}
-            fill="none"
-            stroke={accent}
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            strokeDasharray={c}
-            strokeDashoffset={offset}
-            style={{ transition: 'stroke-dashoffset 550ms cubic-bezier(0.22, 1, 0.36, 1)' }}
-          />
-        </svg>
-        <span
-          className="font-serif font-bold text-[#FFF7E2] tabular-nums"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '1.22rem',
-            lineHeight: 1,
-          }}
-        >
-          {padded}
-        </span>
-      </div>
-      <span className="mt-1 text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#FCEBB9]">
+    <div className="flex flex-col items-center justify-center px-2.5 sm:px-3.5 min-w-[52px] sm:min-w-[60px]">
+      <span
+        className="font-serif font-bold text-[19px] sm:text-[22px] leading-none tabular-nums"
+        style={{ color: accent, textShadow: '0 1px 6px rgba(32,4,12,0.7)' }}
+      >
+        {padded}
+      </span>
+      <span className="mt-1 text-[8.5px] sm:text-[9px] font-semibold uppercase tracking-[0.2em] text-[#FCEBB9]/90 leading-none">
         {label}
       </span>
     </div>
@@ -68,8 +31,8 @@ function RingDigit({ value, max, label, accent = '#E8C868' }) {
 }
 
 /**
- * Perfectly aligned 4-column grid live countdown with SVG zari rings.
- * Explicitly dark translucent background so digits ALWAYS have razor-sharp contrast.
+ * Slim, jewel-like Kanjeevaram zari countdown strip designed to sit gracefully
+ * beneath the Mandapam couple arch without crowding the garlands or portraits.
  */
 export function LiveCountdown({ className = '' }) {
   const { t } = useI18n();
@@ -84,27 +47,27 @@ export function LiveCountdown({ className = '' }) {
   if (weddingDay || left.arrived) {
     return (
       <div
-        className={`inline-flex items-center gap-2 px-6 py-3 rounded-full border shadow-xl ${className}`}
+        className={`inline-flex items-center gap-2 px-5 py-2 rounded-full border shadow-xl ${className}`}
         style={{
-          backgroundColor: 'rgba(110, 22, 46, 0.94)',
+          backgroundColor: 'rgba(110, 22, 46, 0.92)',
           borderColor: '#F3D77D',
         }}
       >
-        <Sparkles className="w-4 h-4 text-[#FFE393]" />
-        <span className="font-serif text-lg font-bold text-[#FFF6DA] tracking-wide">
+        <Sparkles className="w-3.5 h-3.5 text-[#FFE393]" />
+        <span className="font-serif text-base font-bold text-[#FFF6DA] tracking-wide">
           {t('hero.weddingDayBadge')}
         </span>
-        <Sparkles className="w-4 h-4 text-[#FFE393]" />
+        <Sparkles className="w-3.5 h-3.5 text-[#FFE393]" />
       </div>
     );
   }
 
   return (
     <div
-      className={`rounded-3xl border-[1.5px] px-4 sm:px-5 py-2.5 shadow-[0_14px_40px_rgba(68,10,26,0.38)] ${className}`}
+      className={`inline-flex flex-col items-center rounded-2xl border px-3 sm:px-4 py-2 shadow-[0_10px_28px_rgba(40,6,16,0.48)] ${className}`}
       style={{
-        background: 'linear-gradient(135deg, rgba(82, 14, 34, 0.82) 0%, rgba(56, 9, 23, 0.86) 100%)',
-        borderColor: 'rgba(240, 202, 94, 0.72)',
+        background: 'linear-gradient(135deg, rgba(78, 12, 32, 0.84) 0%, rgba(50, 8, 21, 0.88) 100%)',
+        borderColor: 'rgba(244, 212, 115, 0.72)',
         backdropFilter: 'blur(10px)',
         WebkitBackdropFilter: 'blur(10px)',
       }}
@@ -112,14 +75,14 @@ export function LiveCountdown({ className = '' }) {
       aria-live="off"
       aria-label={`${left.days} days, ${left.hours} hours, ${left.mins} minutes, ${left.secs} seconds to the big day`}
     >
-      <div className="grid grid-cols-4 gap-2 sm:gap-4 items-center justify-items-center">
-        <RingDigit value={left.days} max={365} label="DAYS" accent="#F2D06B" />
-        <RingDigit value={left.hours} max={24} label="HRS" accent="#E8B94A" />
-        <RingDigit value={left.mins} max={60} label="MIN" accent="#F09CB2" />
-        <RingDigit value={left.secs} max={60} label="SEC" accent="#6CD1C4" />
+      <div className="flex items-center divide-x divide-[#F0CA5E]/30">
+        <CompactUnit value={left.days} label="DAYS" accent="#FFF6DB" />
+        <CompactUnit value={left.hours} label="HRS" accent="#FFE38A" />
+        <CompactUnit value={left.mins} label="MIN" accent="#F9B8C9" />
+        <CompactUnit value={left.secs} label="SEC" accent="#84E3D6" />
       </div>
-      <p className="mt-1.5 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-[#FBE9B2]">
-        Time left for the big day
+      <p className="mt-1.5 text-[8.5px] font-semibold uppercase tracking-[0.24em] text-[#F4D473]/90 leading-none">
+        ✦ Until Muhurtham ✦
       </p>
     </div>
   );
