@@ -546,16 +546,20 @@ export async function renderBangleBlessingCard({
     ctx.shadowBlur = 36;
     ctx.shadowOffsetY = 12;
     ctx.beginPath();
-    ctx.arc(540, 448, 224, 0, Math.PI * 2);
-    ctx.fillStyle = '#E6C76B';
+    ctx.arc(540, 448, 228, 0, Math.PI * 2);
+    ctx.fillStyle = colorInfo.highlight || '#E6C76B';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(540, 448, 220, 0, Math.PI * 2);
+    ctx.fillStyle = colorInfo.fill || '#E6C76B';
     ctx.fill();
     ctx.restore();
 
     ctx.save();
     ctx.beginPath();
-    ctx.arc(540, 448, 214, 0, Math.PI * 2);
+    ctx.arc(540, 448, 208, 0, Math.PI * 2);
     ctx.clip();
-    ctx.drawImage(banglesImg, 326, 234, 428, 428);
+    ctx.drawImage(banglesImg, 332, 240, 416, 416);
     ctx.restore();
   }
 

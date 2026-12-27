@@ -250,7 +250,7 @@ export function ThamboolamTray({
               onClick={() => {
                 if (!unwrapped) handleUnwrap();
                 haptic(12);
-                if (gift.id === 'bangles') sound.playBangleChime?.(1);
+                if (gift.id === 'bangles') sound.playBangleChime?.('emerald');
                 else if (gift.id === 'vellikaasu') sound.playCoinChime?.();
                 else sound.playChime?.(isOpen ? 1.0 : 1.15);
                 onOpenGift?.(gift.id);
