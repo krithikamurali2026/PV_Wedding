@@ -196,6 +196,61 @@ const SHARED_BETEL = {
   icon: '🍃',
 };
 
+export const SWEET_VARIETIES = [
+  {
+    id: 'mysorepak',
+    name: 'Ghee Mysore Pak',
+    short: 'Mysore Pak',
+    tamil: 'நெய் மைசூர் பாகு',
+    img: '/thamboolam/sweet-mysorepak.jpg',
+    pitch: 1.05,
+    noteTitle: 'Royal South Indian Classic',
+    blessing: 'May life always melt gently with warmth, richness, and golden memories shared together.',
+  },
+  {
+    id: 'laddu',
+    name: 'Boondi Laddu',
+    short: 'Boondi Laddu',
+    tamil: 'பூந்தி லட்டு',
+    img: '/thamboolam/sweet-laddu.jpg',
+    pitch: 1.16,
+    noteTitle: 'Round of Joy & Togetherness',
+    blessing: 'Like golden pearls bound gently into one laddu, may love and family always keep you close.',
+  },
+  {
+    id: 'kajukatli',
+    name: 'Silver Kaju Katli',
+    short: 'Kaju Katli',
+    tamil: 'முந்திரி கத்லி',
+    img: '/thamboolam/sweet-kajukatli.jpg',
+    pitch: 1.24,
+    noteTitle: 'Delicate Grace & Purity',
+    blessing: 'May every joyful occasion gleam softly with quiet elegance, kindness, and gratitude.',
+  },
+  {
+    id: 'mithai',
+    name: 'Festive Mithai Box',
+    short: 'Mithai Box',
+    tamil: 'மங்கள பலகாரம்',
+    img: '/thamboolam/sweet-mithai.jpg',
+    pitch: 0.98,
+    noteTitle: 'Abundance of Sweetness',
+    blessing: 'May every season offer you rich variety, laughter around the table, and sweet surprises.',
+  },
+];
+
+const SHARED_SWEETS = {
+  id: 'sweets',
+  title: 'Traditional Sweets',
+  tamilLabel: 'மங்கள பலகாரம்',
+  sub: 'Mysore Pak, Laddu & Kaju Katli',
+  meaning: 'Sweet beginnings, joy & warm hospitality',
+  significance:
+    'In South Indian weddings, sharing sweets like ghee Mysore Pak, golden Boondi Laddu, and silver-leafed Kaju Katli marks every new chapter with auspicious sweetness — wishing that happiness lingers long after the celebration.',
+  icon: '🍬',
+  featured: true,
+};
+
 const SHARED_LETTER = {
   id: 'letter',
   title: 'Sealed Letter',
@@ -241,6 +296,7 @@ export const GIRL_GIFTS = [
     icon: '✨',
   },
   SHARED_LETTER,
+  SHARED_SWEETS,
 ];
 
 export const BOY_GIFTS = [
@@ -277,6 +333,7 @@ export const BOY_GIFTS = [
     icon: '🪙',
   },
   SHARED_LETTER,
+  SHARED_SWEETS,
 ];
 
 export function getThamboolamGifts(gender = 'girl') {

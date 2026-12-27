@@ -875,7 +875,7 @@ export async function renderThamboolamCollage({
 
   // Bottom Keepsake Strip: Brass Thattu + Manjal & Kumkum + Signature
   drawPanel(78, 1525, 924, 240, 'rgba(24, 6, 12, 0.72)');
-  const thattu = await loadImage('/thamboolam/thattu.jpg');
+  const thattu = await loadImage(isBoy ? '/thamboolam/thattu-boy.jpg' : '/thamboolam/thattu-girl.jpg');
   if (thattu) {
     ctx.save();
     ctx.beginPath();
@@ -930,6 +930,106 @@ export async function renderThamboolamCollage({
       : '“With every chime of your bangles, may happiness find its way to you.”',
     540,
     1826
+  );
+
+  return canvas.toDataURL('image/png');
+}
+
+
+/**
+ * Personalized Traditional Wedding Sweet Blessing Card (1080×1350 PNG).
+ */
+export async function renderSweetBlessingCard({
+  guestName = 'Dear Guest',
+  sweet = {},
+  formattedDate = '',
+}) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1350;
+  const ctx = canvas.getContext('2d');
+
+  const bg = ctx.createRadialGradient(540, 420, 80, 540, 675, 920);
+  bg.addColorStop(0, '#7D1734');
+  bg.addColorStop(0.55, '#4B0C1F');
+  bg.addColorStop(1, '#260510');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 1080, 1350);
+
+  ctx.strokeStyle = '#E6C76B';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(42, 42, 996, 1266);
+  ctx.strokeStyle = 'rgba(230,199,107,0.45)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(62, 62, 956, 1226);
+  drawCornerDiamond(ctx, 62, 62, 11);
+  drawCornerDiamond(ctx, 1018, 62, 11);
+  drawCornerDiamond(ctx, 62, 1288, 11);
+  drawCornerDiamond(ctx, 1018, 1288, 11);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#F6DA84';
+  ctx.font = '600 32px "Noto Serif Tamil", serif';
+  ctx.fillText(sweet.tamil || 'மங்கள பலகாரம்', 540, 138);
+
+  ctx.fillStyle = '#FFF9EC';
+  ctx.font = '700 60px "Cormorant Garamond", serif';
+  ctx.fillText(sweet.name || 'Traditional Sweets', 540, 212);
+
+  const img = await loadImage(sweet.img || '/thamboolam/sweet-mysorepak.jpg');
+  const px = 150;
+  const py = 264;
+  const pw = 780;
+  const ph = 560;
+  ctx.fillStyle = '#E6C76B';
+  ctx.beginPath();
+  ctx.roundRect(px - 10, py - 10, pw + 20, ph + 20, 30);
+  ctx.fill();
+  if (img) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(px, py, pw, ph, 22);
+    ctx.clip();
+    const ir = img.width / img.height;
+    const br = pw / ph;
+    let dw, dh, dx, dy;
+    if (ir > br) { dh = ph; dw = dh * ir; dx = px + (pw - dw) / 2; dy = py; }
+    else { dw = pw; dh = dw / ir; dx = px; dy = py + (ph - dh) / 2; }
+    ctx.drawImage(img, dx, dy, dw, dh);
+    ctx.restore();
+  }
+
+  ctx.fillStyle = 'rgba(255,248,234,0.96)';
+  ctx.beginPath();
+  ctx.roundRect(120, 882, 840, 232, 24);
+  ctx.fill();
+  ctx.strokeStyle = '#E6C76B';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.fillStyle = '#7A1833';
+  ctx.font = '700 32px "Cormorant Garamond", serif';
+  ctx.fillText(sweet.noteTitle || 'Sweet Blessings for You', 540, 944);
+
+  ctx.fillStyle = '#3D2620';
+  ctx.font = 'italic 30px "Cormorant Garamond", serif';
+  let sy = 1002;
+  wrapText(ctx, `“${sweet.blessing || 'May sweetness and joy fill every day ahead.'}”`, 740)
+    .slice(0, 3)
+    .forEach((ln) => {
+      ctx.fillText(ln, 540, sy);
+      sy += 42;
+    });
+
+  ctx.fillStyle = '#FCE69E';
+  ctx.font = '700 44px "Cormorant Garamond", serif';
+  ctx.fillText(`For ${guestName}`, 540, 1192);
+  ctx.fillStyle = 'rgba(255,244,218,0.82)';
+  ctx.font = '500 24px "Inter", sans-serif';
+  ctx.fillText(
+    `${CONFIG.brideName} & ${CONFIG.groomName} · ${formattedDate || 'Wednesday, 20 January 2027'}`,
+    540,
+    1248
   );
 
   return canvas.toDataURL('image/png');

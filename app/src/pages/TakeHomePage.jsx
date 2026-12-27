@@ -9,6 +9,7 @@ import { InfoTip } from '../components/ui/InfoTip.jsx';
 import { getThamboolamGifts } from '../components/thamboolam/thamboolamItems.js';
 import { BanglesExperience } from '../components/thamboolam/BanglesExperience.jsx';
 import { BoysKeepsakeExperience } from '../components/thamboolam/BoysKeepsakeExperience.jsx';
+import { SweetsExperience } from '../components/thamboolam/SweetsExperience.jsx';
 import { AvatarRenderer } from '../components/art/AvatarRenderer.jsx';
 import { renderBlessingCard, renderDigiPolaroid, renderThamboolamCollage } from '../utils/thamboolamCards.js';
 import { compressImageFile } from '../utils/imageUtils.js';
@@ -549,6 +550,10 @@ export function TakeHomePage({
 
             {activeGift === 'vellikaasu' && (
               <BoysKeepsakeExperience guestName={displayName} formattedDate={formattedDate} />
+            )}
+
+            {activeGift === 'sweets' && (
+              <SweetsExperience guestName={displayName} formattedDate={formattedDate} />
             )}
 
             {activeGift === 'letter' && (
