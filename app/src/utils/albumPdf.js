@@ -6,171 +6,254 @@ export const COUPLE_FULL_TITLE = 'Padmini & Venkatramana';
 export const ALBUM_SUBTITLE = 'Kalyana Vaibhogam';
 
 export const ALBUM_PALETTES = [
+  { id: 'default', name: 'Theme Default', primary: '#C9982A', deep: '#6E4C08', gold: '#F0CA60', soft: '#FAF2DE', ink: '#3B2306', sub: '#7A5418', isDefault: true },
+  { id: 'gold', name: 'Antique Temple Gold', primary: '#A87310', deep: '#5A3B04', gold: '#F6D778', soft: '#FCF4DC', ink: '#3B2504', sub: '#75531C' },
   { id: 'maroon', name: 'Kanjeevaram Maroon', primary: '#7A1833', deep: '#4A0A1C', gold: '#DFB645', soft: '#FBF3E4', ink: '#3B0C19', sub: '#764A32' },
-  { id: 'emerald', name: 'Peacock Emerald', primary: '#0F6169', deep: '#08363B', gold: '#E5C158', soft: '#F2FAF8', ink: '#0A3338', sub: '#3E6265' },
-  { id: 'gold', name: 'Mysore Sandal Gold', primary: '#8C5C0C', deep: '#4E3206', gold: '#EBC864', soft: '#FCF7E8', ink: '#3B2506', sub: '#72552B' },
-  { id: 'rose', name: 'Madurai Rose Silk', primary: '#8E2D57', deep: '#4F162F', gold: '#E2B488', soft: '#FFF6F8', ink: '#461329', sub: '#744256' },
-  { id: 'indigo', name: 'Srirangam Twilight', primary: '#203A75', deep: '#101F42', gold: '#EED06E', soft: '#F4F7FC', ink: '#122147', sub: '#46567A' },
-  { id: 'ivory', name: 'Royal Ivory Pearl', primary: '#6E5835', deep: '#3E301B', gold: '#C99F3D', soft: '#FDFBF6', ink: '#2F2516', sub: '#756750' },
+  { id: 'emerald', name: 'Peacock Emerald', primary: '#0F6169', deep: '#08363B', gold: '#E5C158', soft: '#E8F4F2', ink: '#0A3338', sub: '#2F5C60' },
+  { id: 'rose', name: 'Rose Gold Lotus', primary: '#963A59', deep: '#521A2E', gold: '#E8BA92', soft: '#FAF0F3', ink: '#461329', sub: '#753E53' },
+  { id: 'indigo', name: 'Srirangam Indigo', primary: '#203A75', deep: '#0E1C3D', gold: '#F2D272', soft: '#EDF2FA', ink: '#102247', sub: '#42557A' },
+  { id: 'ivory', name: 'Pearl Champagne', primary: '#8A7046', deep: '#4A3A20', gold: '#F4E4BE', soft: '#F6EFE2', ink: '#2F2516', sub: '#6E5D45' },
+];
+
+/** Rich inner page background colour presets — always defaults to each theme's curated signature colour! */
+export const PAGE_COLOURS = [
+  { id: 'default', name: 'Theme Default', swatch: '#D8B665', bg: null, bgEnd: null, dark: false, isDefault: true },
+  { id: 'gold', name: 'Temple Gold', swatch: '#DFBA62', bg: '#E9C873', bgEnd: '#CE9F3B', dark: false, ink: '#3B1E03', subInk: '#623808', accent: '#7D4E06' },
+  { id: 'sandal', name: 'Sandalwood Silk', swatch: '#E2CCA2', bg: '#E9D8B4', bgEnd: '#D8C090', dark: false, ink: '#4E1424', subInk: '#6B492A', accent: '#A87414' },
+  { id: 'semman', name: 'Semman Red', swatch: '#74231A', bg: '#7A251B', bgEnd: '#57160F', dark: true, ink: '#FFF5E4', subInk: '#F6D9B2', accent: '#F6E8D0' },
+  { id: 'peacock', name: 'Peacock Teal', swatch: '#0B4A52', bg: '#0D525A', bgEnd: '#072D32', dark: true, ink: '#FCE9AC', subInk: '#CBECE6', accent: '#E5BF56' },
+  { id: 'crimson', name: 'Kanjeevaram Wine', swatch: '#530F23', bg: '#571126', bgEnd: '#350715', dark: true, ink: '#FFE9A8', subInk: '#F4D3AF', accent: '#E2B84A' },
+  { id: 'indigo', name: 'Midnight Indigo', swatch: '#10234E', bg: '#132859', bgEnd: '#08132E', dark: true, ink: '#F8DA7E', subInk: '#CDD8F0', accent: '#E8C563' },
+  { id: 'blush', name: 'Lotus Rose', swatch: '#D7AEB8', bg: '#E2BEC6', bgEnd: '#CC9EA9', dark: false, ink: '#4E1528', subInk: '#6E3548', accent: '#9B5A40' },
+  { id: 'sage', name: 'Sage Botanical', swatch: '#BFD3BF', bg: '#CEE0CD', bgEnd: '#B2C8B2', dark: false, ink: '#143E2D', subInk: '#355E4B', accent: '#8E6D20' },
+  { id: 'linen', name: 'Warm Linen', swatch: '#D2C0A6', bg: '#DBCCB5', bgEnd: '#C8B396', dark: false, ink: '#331C11', subInk: '#5F4130', accent: '#8F623E' },
+  { id: 'obsidian', name: 'Obsidian Gold', swatch: '#1B1715', bg: '#221C19', bgEnd: '#100D0B', dark: true, ink: '#F8DE8C', subInk: '#D5C39F', accent: '#DFB64C' },
+  { id: 'ivory', name: 'Warm Ivory', swatch: '#F3ECE0', bg: '#F6F0E4', bgEnd: '#EAE0CE', dark: false, ink: '#3B2314', subInk: '#6D523E', accent: '#B88928' },
+];
+
+export const FRAME_STYLES = [
+  { id: 'default', label: 'Theme Default' },
+  { id: 'gold', label: 'Thin Gold' },
+  { id: 'none', label: 'Frameless' },
+  { id: 'mat', label: 'Museum Mat' },
+  { id: 'rounded', label: 'Soft Rounded' },
 ];
 
 export const ALBUM_TEMPLATES = [
   {
     id: 'gopuram',
     label: 'Golden Gopuram',
-    desc: 'Full liquid-gold Srirangam Rajagopuram, carved gold banner & grounded temple plinth',
-    coverImg: '/mandapam/mandapam-dawn.jpg',
-    bg: '#FDF3D2',
-    coverColor: '#784806',
-    coverInk: '#FFF2B8',
-    ink: '#543006',
-    subInk: '#8C5C14',
-    accent: '#E8B93C',
-    border: '#B87D10',
-    badge: 'Full Gold',
+    desc: 'Sunlit temple archway, carved pillars, brass lamps & rich antique-gold silk pages',
+    coverImg: '/album/cover-gopuram.jpg',
+    bg: '#E9C873',
+    bgEnd: '#CE9F3B',
+    isDarkPage: false,
+    coverColor: '#7A4A08',
+    coverInk: '#FFF0B8',
+    ink: '#3B1E03',
+    subInk: '#623808',
+    accent: '#9E6B0C',
+    border: '#7A4A08',
+    defaultFrame: 'gold',
+    badge: 'Temple Gold',
     isDarkCover: true,
   },
   {
     id: 'peacock',
     label: 'Royal Peacock',
-    desc: 'Deep sapphire-teal silk with golden peacock feather fans & tall gilded arch',
+    desc: 'Deep jewel peacock-teal silk with gilded feather fans across every page',
     coverImg: '/album/cover-peacock.jpg',
-    bg: '#ECF5F4',
+    bg: '#0D525A',
+    bgEnd: '#072D32',
+    isDarkPage: true,
     coverColor: '#06383E',
     coverInk: '#FCE8A4',
-    ink: '#073B40',
-    subInk: '#2F6A6E',
-    accent: '#DFB64C',
-    border: '#0B5E63',
+    ink: '#FCE9AC',
+    subInk: '#CBECE6',
+    accent: '#E5BF56',
+    border: '#DFB64C',
+    defaultFrame: 'gold',
     badge: 'Peacock Zari',
     isDarkCover: true,
   },
   {
     id: 'kolam',
     label: 'Sikku Kolam',
-    desc: 'Traditional semman terracotta red & crisp rice-flour Sikku Kolams across every page',
+    desc: 'Full semman terracotta-red pages adorned with real rice-flour Sikku Kolams',
     coverImg: '',
-    bg: '#FAF0E8',
+    bg: '#7A251B',
+    bgEnd: '#57160F',
+    isDarkPage: true,
     coverColor: '#6F1F16',
     coverInk: '#FFF8EB',
-    ink: '#6B1F16',
-    subInk: '#8F463B',
-    accent: '#FFF6E8',
-    border: '#7A2319',
+    ink: '#FFF5E4',
+    subInk: '#F6D9B2',
+    accent: '#F6E8D0',
+    border: '#F6E8D0',
+    defaultFrame: 'gold',
     badge: 'Heritage Kolam',
     isDarkCover: true,
   },
   {
     id: 'mallipoo',
     label: 'Madurai Mallipoo',
-    desc: 'Fresh white jasmine garland & rosebuds on soft botanical sage cotton paper',
+    desc: 'Fresh jasmine garland cover with lush botanical sage-green cotton pages',
     coverImg: '/thamboolam/frame-mallipoo.jpg',
-    bg: '#F0F6EE',
-    coverColor: '#E5EFE3',
-    coverInk: '#174A36',
-    ink: '#174A36',
-    subInk: '#4B6F5C',
-    accent: '#C4A03E',
-    border: '#2B684E',
+    bg: '#CEE0CD',
+    bgEnd: '#B2C8B2',
+    isDarkPage: false,
+    coverColor: '#C9DBC8',
+    coverInk: '#143E2D',
+    ink: '#143E2D',
+    subInk: '#355E4B',
+    accent: '#9C7824',
+    border: '#255B43',
+    defaultFrame: 'gold',
     badge: 'Fresh Jasmine',
     isDarkCover: false,
   },
   {
     id: 'heirloom',
     label: 'Kanjeevaram Silk',
-    desc: 'Woven wine-crimson raw silk zari, double-gold octagon & rekku temple borders',
+    desc: 'Wine-crimson raw silk pages woven with antique gold zari & rekku temple borders',
     coverImg: '/album/cover-kanjeevaram.jpg',
-    bg: '#FAF3E4',
+    bg: '#571126',
+    bgEnd: '#350715',
+    isDarkPage: true,
     coverColor: '#4E0A1D',
     coverInk: '#FFE8A3',
-    ink: '#3D0D1A',
-    subInk: '#7A4F2B',
-    accent: '#D4AF37',
-    border: '#7A1833',
+    ink: '#FFE9A8',
+    subInk: '#F4D3AF',
+    accent: '#E2B84A',
+    border: '#E2B84A',
+    defaultFrame: 'gold',
     badge: 'Crimson Zari',
     isDarkCover: true,
   },
   {
     id: 'rose',
     label: 'Lotus Rose Silk',
-    desc: 'Soft blush-rose handmade book with rose-gold lotus vines & oval cameo medallion',
+    desc: 'Rich dusty blush-rose silk pages with rose-gold lotus vines & oval cameo cover',
     coverImg: '/album/cover-lotus-rose.jpg',
-    bg: '#FCF1F3',
-    coverColor: '#ECCFD1',
-    coverInk: '#5E1E32',
-    ink: '#5E1E32',
-    subInk: '#8E5868',
-    accent: '#C98E63',
-    border: '#9A3F5B',
+    bg: '#E2BEC6',
+    bgEnd: '#CC9EA9',
+    isDarkPage: false,
+    coverColor: '#E5C4CA',
+    coverInk: '#4E1528',
+    ink: '#4E1528',
+    subInk: '#6E3548',
+    accent: '#A86B4D',
+    border: '#8E3550',
+    defaultFrame: 'rounded',
     badge: 'Blush Cameo',
     isDarkCover: false,
   },
   {
     id: 'angavastram',
     label: 'Pattu Angavastram',
-    desc: 'Realistic ivory kora-silk weave draped with broad maroon & gold korvai border',
+    desc: 'Warm sandalwood kora-silk pages framed edge-to-edge in maroon & gold korvai border',
     coverImg: '',
-    bg: '#FBF5E8',
-    coverColor: '#F5ECDA',
-    coverInk: '#6E132C',
-    ink: '#6E132C',
-    subInk: '#7A5434',
-    accent: '#C8941F',
+    bg: '#E9D8B4',
+    bgEnd: '#D8C090',
+    isDarkPage: false,
+    coverColor: '#E9D8B4',
+    coverInk: '#5D0E24',
+    ink: '#5D0E24',
+    subInk: '#6B492A',
+    accent: '#B58016',
     border: '#7A1833',
+    defaultFrame: 'gold',
     badge: 'Silk Korvai',
     isDarkCover: false,
   },
   {
     id: 'indigo',
     label: 'Midnight Tanjore',
-    desc: 'Deep twilight indigo velvet, asymmetric editorial split & celestial gold stars',
+    desc: 'Deep royal navy-indigo pages with celestial gold stars & editorial split cover',
     coverImg: '',
-    bg: '#EDF2F9',
+    bg: '#132859',
+    bgEnd: '#08132E',
+    isDarkPage: true,
     coverColor: '#0B1A3D',
     coverInk: '#F5D67B',
-    ink: '#10244E',
-    subInk: '#4A5D85',
+    ink: '#F8DA7E',
+    subInk: '#CDD8F0',
     accent: '#E8C563',
-    border: '#1B356B',
+    border: '#E8C563',
+    defaultFrame: 'gold',
     badge: 'Twilight Gold',
     isDarkCover: true,
   },
   {
     id: 'polaroid',
     label: 'Sunlit Linen',
-    desc: 'Warm oatmeal linen, left-aligned typography, tilted Polaroid & gold washi tape',
+    desc: 'Warm tactile oatmeal-linen pages with stitched borders & taped Polaroid mounts',
     coverImg: '/album/cover-linen.jpg',
-    bg: '#F4ECE0',
-    coverColor: '#E5DAC8',
-    coverInk: '#3B2318',
-    ink: '#3B2318',
-    subInk: '#7A5640',
-    accent: '#C9953B',
-    border: '#8E6240',
+    bg: '#DBCCB5',
+    bgEnd: '#C8B396',
+    isDarkPage: false,
+    coverColor: '#DCD0BD',
+    coverInk: '#331C11',
+    ink: '#331C11',
+    subInk: '#5F4130',
+    accent: '#9C6D38',
+    border: '#784E2C',
+    defaultFrame: 'polaroid',
     badge: 'Linen & Washi',
     isDarkCover: false,
   },
 ];
 
-function resolvePalette(templateId, paletteId) {
-  const tpl = ALBUM_TEMPLATES.find((t) => t.id === templateId) || ALBUM_TEMPLATES[0];
+export function resolveAlbumConfig(templateId, paletteId = 'default', pageBgId = 'default', frameStyle = 'default') {
+  const base = ALBUM_TEMPLATES.find((t) => t.id === templateId) || ALBUM_TEMPLATES[0];
   const pal = ALBUM_PALETTES.find((p) => p.id === paletteId);
-  if (!pal || pal.id === 'default') return { ...tpl, paletteName: 'Theme Classic', tintHex: tpl.border, paletteId: 'classic' };
-  // Preserve each theme's distinct signature mood when default maroon is active
-  if (pal.id === 'maroon' && ['gopuram', 'peacock', 'kolam', 'mallipoo', 'rose', 'angavastram', 'indigo', 'polaroid'].includes(tpl.id)) {
-    return { ...tpl, paletteName: 'Theme Classic', tintHex: tpl.border, paletteId: 'maroon' };
-  }
-  return {
-    ...tpl,
-    paletteId: pal.id,
-    paletteName: pal.name,
-    accent: tpl.id === 'kolam' ? '#FFF6E8' : pal.gold,
-    border: pal.primary,
-    tintHex: pal.primary,
-    ink: tpl.id === 'gopuram' ? '#543006' : pal.ink,
-    subInk: tpl.id === 'gopuram' ? '#8C5C14' : pal.sub,
-    coverColor: tpl.isDarkCover ? pal.deep : tpl.coverColor,
+  const pg = PAGE_COLOURS.find((c) => c.id === pageBgId);
+
+  let out = {
+    ...base,
+    paletteId: pal?.id || 'default',
+    paletteName: pal?.name || 'Theme Default',
+    pageBgId: pg?.id || 'default',
+    pageBgName: pg?.name || 'Theme Default',
+    frameMode: frameStyle && frameStyle !== 'default' ? frameStyle : base.defaultFrame,
+    tintHex: base.border,
   };
+
+  // Apply custom accent/foil palette when user explicitly selects one
+  if (pal && pal.id !== 'default') {
+    out.accent = pal.gold;
+    out.border = out.isDarkPage ? pal.gold : pal.primary;
+    out.tintHex = pal.primary;
+    if (base.id === 'heirloom' || base.id === 'peacock') {
+      out.coverColor = pal.deep;
+    }
+  }
+
+  // Apply custom inner page colour when user explicitly selects one (always ensures high contrast!)
+  if (pg && pg.id !== 'default' && pg.bg) {
+    out.bg = pg.bg;
+    out.bgEnd = pg.bgEnd;
+    out.isDarkPage = pg.dark;
+    out.ink = pg.ink;
+    out.subInk = pg.subInk;
+    if (!pal || pal.id === 'default') out.accent = pg.accent;
+  }
+
+  return out;
+}
+
+/** Backwards-compatible helper */
+function resolvePalette(templateId, paletteId, pageBgId = 'default', frameStyle = 'default') {
+  return resolveAlbumConfig(templateId, paletteId, pageBgId, frameStyle);
+}
+
+/** Normalize optional user-supplied subtitle / date / curated-for strings (empty = cleanly omitted!) */
+export function resolveTextFields({ subtitle, dateText, curatedFor, guestName, formattedDate }) {
+  const sub = subtitle === undefined ? ALBUM_SUBTITLE : String(subtitle).trim();
+  const date = dateText === undefined ? (formattedDate || 'Wednesday, 20 January 2027') : String(dateText).trim();
+  const rawCurated = curatedFor === undefined ? (guestName || '') : String(curatedFor).trim();
+  const curated = rawCurated ? (rawCurated.toLowerCase().startsWith('curated for') ? rawCurated : `Curated for ${rawCurated}`) : '';
+  return { sub, date, curated };
 }
 
 async function loadImageSafe(src) {
@@ -184,22 +267,28 @@ async function loadImageSafe(src) {
   });
 }
 
-function drawPaperGrain(ctx, w, h, alpha = 0.026, linenWeave = false) {
+function fillRichPageBg(ctx, w, h, tpl) {
+  const g = ctx.createRadialGradient(w * 0.5, h * 0.42, Math.min(w, h) * 0.08, w * 0.5, h * 0.5, Math.max(w, h) * 0.78);
+  g.addColorStop(0, tpl.bg);
+  g.addColorStop(1, tpl.bgEnd || tpl.bg);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+}
+
+function drawPaperGrain(ctx, w, h, alpha = 0.032, weave = false, light = false) {
   ctx.save();
-  if (linenWeave) {
-    ctx.strokeStyle = 'rgba(116, 86, 56, 0.05)';
+  if (weave) {
+    ctx.strokeStyle = light ? 'rgba(255, 240, 210, 0.045)' : 'rgba(96, 66, 36, 0.06)';
     ctx.lineWidth = 1;
-    for (let x = 0; x < w; x += 14) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-    for (let y = 0; y < h; y += 14) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    for (let x = 0; x < w; x += 12) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += 12) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
   }
-  ctx.fillStyle = `rgba(92, 64, 38, ${alpha})`;
-  for (let i = 0; i < 950; i++) {
-    ctx.fillRect((i * 197.3) % w, (i * 353.7) % h, 1.7, 1.7);
-  }
+  ctx.fillStyle = light ? `rgba(255, 245, 225, ${alpha})` : `rgba(82, 54, 28, ${alpha})`;
+  for (let i = 0; i < 950; i++) ctx.fillRect((i * 197.3) % w, (i * 353.7) % h, 1.7, 1.7);
   ctx.restore();
 }
 
-function drawRekkuStrip(ctx, x, y, length, horizontal, color, step = 18, height = 8) {
+function drawRekkuStrip(ctx, x, y, length, horizontal, color, step = 20, height = 9) {
   ctx.save();
   ctx.fillStyle = color;
   const count = Math.floor(length / step);
@@ -207,92 +296,63 @@ function drawRekkuStrip(ctx, x, y, length, horizontal, color, step = 18, height 
     ctx.beginPath();
     if (horizontal) {
       const px = x + i * step;
-      ctx.moveTo(px, y);
-      ctx.lineTo(px + step / 2, y + height);
-      ctx.lineTo(px + step, y);
+      ctx.moveTo(px, y); ctx.lineTo(px + step / 2, y + height); ctx.lineTo(px + step, y);
     } else {
       const py = y + i * step;
-      ctx.moveTo(x, py);
-      ctx.lineTo(x + height, py + step / 2);
-      ctx.lineTo(x, py + step);
+      ctx.moveTo(x, py); ctx.lineTo(x + height, py + step / 2); ctx.lineTo(x, py + step);
     }
-    ctx.closePath();
-    ctx.fill();
+    ctx.closePath(); ctx.fill();
   }
   ctx.restore();
 }
 
 function drawOrnateCorner(ctx, x, y, sx, sy, color, size = 36) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(sx, sy);
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 2.2;
-  ctx.beginPath(); ctx.moveTo(0, size); ctx.quadraticCurveTo(0, 0, size, 0); ctx.stroke();
-  ctx.lineWidth = 1.2;
-  ctx.beginPath(); ctx.moveTo(8, size * 0.78); ctx.quadraticCurveTo(8, 8, size * 0.78, 8); ctx.stroke();
+  ctx.save(); ctx.translate(x, y); ctx.scale(sx, sy);
+  ctx.strokeStyle = color; ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.moveTo(0, size); ctx.lineTo(0, 0); ctx.lineTo(size, 0); ctx.stroke();
+  ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(6, size * 0.72); ctx.lineTo(6, 6); ctx.lineTo(size * 0.72, 6); ctx.stroke();
   ctx.fillStyle = color;
-  ctx.beginPath(); ctx.arc(0, 0, 4.2, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(12, 12, 3.2, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 }
 
-function drawPeacockFeather(ctx, x, y, rot = 0, scale = 1) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rot);
-  ctx.scale(scale, scale);
-  // Subtle gold stem + wispy outer plume
-  ctx.strokeStyle = 'rgba(223, 182, 76, 0.7)';
-  ctx.lineWidth = 1.6;
-  ctx.beginPath(); ctx.moveTo(0, 32); ctx.quadraticCurveTo(2, 8, 0, -28); ctx.stroke();
-  // Outer iridescent green oval
-  ctx.fillStyle = '#0F766E';
-  ctx.beginPath(); ctx.ellipse(0, -14, 15, 22, 0, 0, Math.PI * 2); ctx.fill();
-  // Antique gold ring
-  ctx.fillStyle = '#E8BE52';
-  ctx.beginPath(); ctx.ellipse(0, -16, 10.5, 14.5, 0, 0, Math.PI * 2); ctx.fill();
-  // Deep sapphire eye
-  ctx.fillStyle = '#123A78';
-  ctx.beginPath(); ctx.ellipse(0, -17, 6.5, 9, 0, 0, Math.PI * 2); ctx.fill();
-  // Tiny luminous highlight
-  ctx.fillStyle = '#FCEEA6';
-  ctx.beginPath(); ctx.arc(-2, -19, 2.2, 0, Math.PI * 2); ctx.fill();
+function drawPeacockFeather(ctx, cx, cy, angle = 0, scale = 1) {
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(angle); ctx.scale(scale, scale);
+  ctx.strokeStyle = '#E8C258'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, 34); ctx.quadraticCurveTo(4, 10, 0, -18); ctx.stroke();
+  ctx.fillStyle = '#0F766E'; ctx.beginPath(); ctx.ellipse(0, -10, 14, 19, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#E8BE52'; ctx.beginPath(); ctx.ellipse(0, -12, 9.5, 13, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#123A78'; ctx.beginPath(); ctx.ellipse(0, -13, 5.8, 8.2, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#FFF3B8'; ctx.beginPath(); ctx.arc(-2, -16, 2, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 }
 
 function drawJasmineRosette(ctx, cx, cy, scale = 1, petalColor = '#FFFDF8', centerColor = '#E89AB0') {
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.scale(scale, scale);
-  ctx.fillStyle = '#2F6A46';
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(scale, scale);
+  ctx.fillStyle = '#255B43';
   ctx.beginPath(); ctx.ellipse(-14, 5, 12, 4.8, -0.45, 0, Math.PI * 2); ctx.ellipse(14, -5, 12, 4.8, -0.45, 0, Math.PI * 2); ctx.fill();
   for (let p = 0; p < 5; p++) {
     const a = (p / 5) * Math.PI * 2 - Math.PI / 2;
     ctx.fillStyle = petalColor;
     ctx.beginPath(); ctx.ellipse(Math.cos(a) * 6.8, Math.sin(a) * 6.8, 6.4, 4, a, 0, Math.PI * 2); ctx.fill();
   }
-  ctx.fillStyle = centerColor;
-  ctx.beginPath(); ctx.arc(0, 0, 3.2, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = centerColor; ctx.beginPath(); ctx.arc(0, 0, 3.2, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 }
 
 function drawStar4(ctx, cx, cy, r, color) {
-  ctx.save();
-  ctx.fillStyle = color;
-  ctx.beginPath();
+  ctx.save(); ctx.fillStyle = color; ctx.beginPath();
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * Math.PI * 2;
     const rad = i % 2 === 0 ? r : r * 0.3;
     ctx[i === 0 ? 'moveTo' : 'lineTo'](cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
   }
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
+  ctx.closePath(); ctx.fill(); ctx.restore();
 }
 
 function traceOctagon(ctx, x, y, w, h, cutRatio = 0.13) {
-  const cx = w * cutRatio;
-  const cy = h * cutRatio;
+  const cx = w * cutRatio, cy = h * cutRatio;
   ctx.beginPath();
   ctx.moveTo(x + cx, y); ctx.lineTo(x + w - cx, y); ctx.lineTo(x + w, y + cy);
   ctx.lineTo(x + w, y + h - cy); ctx.lineTo(x + w - cx, y + h); ctx.lineTo(x + cx, y + h);
@@ -309,21 +369,20 @@ function traceArch(ctx, x, y, w, h) {
 
 function drawKorvaiBand(ctx, x, y, w, h, horizontal, maroon, gold) {
   ctx.save();
-  ctx.fillStyle = maroon;
-  ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = maroon; ctx.fillRect(x, y, w, h);
   ctx.fillStyle = gold;
   if (horizontal) {
-    ctx.fillRect(x, y + 6, w, 4);
-    ctx.fillRect(x, y + h - 10, w, 4);
-    ctx.fillRect(x, y + h * 0.5 - 1.5, w, 3);
-    drawRekkuStrip(ctx, x, y - 10, w, true, maroon, 22, 10);
+    ctx.fillRect(x, y + Math.round(h * 0.12), w, Math.max(3, Math.round(h * 0.05)));
+    ctx.fillRect(x, y + h - Math.round(h * 0.18), w, Math.max(3, Math.round(h * 0.05)));
+    ctx.fillRect(x, y + Math.round(h * 0.48), w, Math.max(2, Math.round(h * 0.04)));
+    drawRekkuStrip(ctx, x, y - 10, w, true, maroon, 24, 10);
     drawRekkuStrip(ctx, x, y, w, true, gold, 18, 6);
   } else {
-    ctx.fillRect(x + 6, y, 4, h);
-    ctx.fillRect(x + w - 10, y, 4, h);
-    ctx.fillRect(x + w * 0.5 - 1.5, y, 3, h);
+    ctx.fillRect(x + Math.round(w * 0.12), y, Math.max(3, Math.round(w * 0.05)), h);
+    ctx.fillRect(x + w - Math.round(w * 0.18), y, Math.max(3, Math.round(w * 0.05)), h);
+    ctx.fillRect(x + Math.round(w * 0.48), y, Math.max(2, Math.round(w * 0.04)), h);
     drawRekkuStrip(ctx, x + w, y, h, false, maroon, 24, 12);
-    drawRekkuStrip(ctx, x + w - 10, y, h, false, gold, 20, -6);
+    drawRekkuStrip(ctx, x + w - 10, y, h, false, gold, 18, -6);
   }
   ctx.restore();
 }
@@ -337,103 +396,120 @@ function drawKolamScreened(ctx, img, x, y, size, alpha = 0.25) {
   ctx.restore();
 }
 
-/** Unique interior page aesthetic for ALL 9 themes! */
-function drawInteriorThemeBorder(ctx, w, h, tpl, kolamRound = null, kolamDiamond = null, kolamWhiteRound = null, kolamWhiteDiamond = null) {
+function drawFeatheredCouple(ctx, img, x, y, w, h) {
+  if (!img) return;
+  const off = document.createElement('canvas');
+  off.width = Math.max(1, Math.round(w));
+  off.height = Math.max(1, Math.round(h));
+  const octx = off.getContext('2d');
+  octx.drawImage(img, 0, 0, off.width, off.height);
+  octx.globalCompositeOperation = 'destination-in';
+  const g = octx.createRadialGradient(
+    off.width * 0.5, off.height * 0.52, Math.min(off.width, off.height) * 0.28,
+    off.width * 0.5, off.height * 0.52, Math.max(off.width, off.height) * 0.5
+  );
+  g.addColorStop(0, 'rgba(0,0,0,1)');
+  g.addColorStop(0.72, 'rgba(0,0,0,1)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  octx.fillStyle = g;
+  octx.fillRect(0, 0, off.width, off.height);
+  ctx.save();
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.drawImage(off, x, y, w, h);
+  ctx.restore();
+}
+
+/** Rich FULL-PAGE interior aesthetic matching every theme — ZERO boring white-white pages! */
+function drawInteriorThemeBorder(ctx, w, h, tpl, kolamRound, kolamDiamond, kolamWhiteRound, kolamWhiteDiamond) {
   ctx.save();
   const m = Math.round(Math.min(w, h) * 0.028);
 
+  // Subtle woven grain across entire coloured page
+  drawPaperGrain(ctx, w, h, tpl.isDarkPage ? 0.032 : 0.026, tpl.id === 'angavastram' || tpl.id === 'polaroid', tpl.isDarkPage);
+
   if (tpl.id === 'gopuram') {
-    const g = ctx.createRadialGradient(w / 2, h * 0.42, 40, w / 2, h / 2, h * 0.72);
-    g.addColorStop(0, '#FFF8E2');
-    g.addColorStop(1, '#F1D48A');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
     if (kolamRound) {
-      ctx.save(); ctx.globalAlpha = 0.1;
-      const ks = Math.min(w, h) * 0.56;
+      ctx.save(); ctx.globalAlpha = 0.14;
+      const ks = Math.min(w, h) * 0.62;
       ctx.drawImage(kolamRound, (w - ks) / 2, (h - ks) / 2, ks, ks);
       ctx.restore();
     }
-    ctx.strokeStyle = '#B87D10'; ctx.lineWidth = 10; ctx.strokeRect(18, 18, w - 36, h - 36);
-    ctx.strokeStyle = '#FCE18A'; ctx.lineWidth = 3; ctx.strokeRect(30, 30, w - 60, h - 60);
-    drawOrnateCorner(ctx, 30, 30, 1, 1, '#9E680A', 40);
-    drawOrnateCorner(ctx, w - 30, 30, -1, 1, '#9E680A', 40);
-    drawOrnateCorner(ctx, 30, h - 30, 1, -1, '#9E680A', 40);
-    drawOrnateCorner(ctx, w - 30, h - 30, -1, -1, '#9E680A', 40);
+    ctx.strokeStyle = tpl.accent; ctx.lineWidth = 8; ctx.strokeRect(18, 18, w - 36, h - 36);
+    ctx.strokeStyle = tpl.isDarkPage ? 'rgba(255,240,184,0.65)' : '#6E3E04'; ctx.lineWidth = 2.2; ctx.strokeRect(30, 30, w - 60, h - 60);
+    drawOrnateCorner(ctx, 30, 30, 1, 1, tpl.accent, 44);
+    drawOrnateCorner(ctx, w - 30, 30, -1, 1, tpl.accent, 44);
+    drawOrnateCorner(ctx, 30, h - 30, 1, -1, tpl.accent, 44);
+    drawOrnateCorner(ctx, w - 30, h - 30, -1, -1, tpl.accent, 44);
   } else if (tpl.id === 'peacock') {
-    ctx.strokeStyle = '#0B5E63'; ctx.lineWidth = 7; ctx.strokeRect(m, m, w - m * 2, h - m * 2);
-    ctx.strokeStyle = '#DFB64C'; ctx.lineWidth = 2.4; ctx.strokeRect(m + 12, m + 12, w - (m + 12) * 2, h - (m + 12) * 2);
-    drawPeacockFeather(ctx, m + 34, m + 34, -0.78, 0.72);
-    drawPeacockFeather(ctx, w - m - 34, m + 34, 0.78, 0.72);
-    drawPeacockFeather(ctx, m + 34, h - m - 34, -2.35, 0.72);
-    drawPeacockFeather(ctx, w - m - 34, h - m - 34, 2.35, 0.72);
+    ctx.strokeStyle = tpl.accent; ctx.lineWidth = 6; ctx.strokeRect(m, m, w - m * 2, h - m * 2);
+    ctx.strokeStyle = tpl.isDarkPage ? 'rgba(229,191,86,0.45)' : 'rgba(11,94,99,0.5)'; ctx.lineWidth = 2; ctx.strokeRect(m + 12, m + 12, w - (m + 12) * 2, h - (m + 12) * 2);
+    drawPeacockFeather(ctx, m + 36, m + 36, -0.78, 0.78);
+    drawPeacockFeather(ctx, w - m - 36, m + 36, 0.78, 0.78);
+    drawPeacockFeather(ctx, m + 36, h - m - 36, -2.35, 0.78);
+    drawPeacockFeather(ctx, w - m - 36, h - m - 36, 2.35, 0.78);
   } else if (tpl.id === 'kolam') {
-    // Rich terracotta semman top & bottom bands with REAL white Sikku Kolams + central watermark!
-    const bandH = Math.round(h * 0.072);
-    ctx.fillStyle = '#6F1F16';
-    ctx.fillRect(0, 0, w, bandH);
-    ctx.fillRect(0, h - bandH, w, bandH);
-    // Crisp white dashed edges matching traditional porch borders
-    ctx.strokeStyle = 'rgba(255, 246, 232, 0.65)'; ctx.lineWidth = 2.5; ctx.setLineDash([5, 8]);
-    ctx.beginPath(); ctx.moveTo(0, bandH); ctx.lineTo(w, bandH); ctx.moveTo(0, h - bandH); ctx.lineTo(w, h - bandH); ctx.stroke();
-    ctx.setLineDash([]);
-    const ksBand = Math.round(bandH * 0.84);
-    const topYBand = Math.round((bandH - ksBand) / 2);
-    const botYBand = h - bandH + topYBand;
-    [w * 0.06, w * 0.28, w * 0.5 - ksBand / 2, w * 0.72 - ksBand, w * 0.94 - ksBand].forEach((bx, idx) => {
-      const img = idx === 2 ? kolamWhiteRound : kolamWhiteDiamond;
-      drawKolamScreened(ctx, img, bx, topYBand, ksBand, idx % 2 === 0 ? 0.95 : 0.75);
-      drawKolamScreened(ctx, img, bx, botYBand, ksBand, idx % 2 === 0 ? 0.95 : 0.75);
-    });
-    if (kolamRound) {
-      ctx.save(); ctx.globalAlpha = 0.09;
-      const ks = Math.min(w, h) * 0.58;
+    // FULL-PAGE semman terracotta porch aesthetic with real rice-flour white Sikku Kolams!
+    const useWhite = tpl.isDarkPage;
+    if (useWhite) {
+      drawKolamScreened(ctx, kolamWhiteRound, w * 0.14, (h - w * 0.72) / 2, w * 0.72, 0.22);
+      const cs = Math.round(Math.min(w, h) * 0.12);
+      drawKolamScreened(ctx, kolamWhiteDiamond, 28, 28, cs, 0.85);
+      drawKolamScreened(ctx, kolamWhiteDiamond, w - cs - 28, 28, cs, 0.85);
+      drawKolamScreened(ctx, kolamWhiteDiamond, 28, h - cs - 28, cs, 0.85);
+      drawKolamScreened(ctx, kolamWhiteDiamond, w - cs - 28, h - cs - 28, cs, 0.85);
+    } else if (kolamRound) {
+      ctx.save(); ctx.globalAlpha = 0.14;
+      const ks = Math.min(w, h) * 0.62;
       ctx.drawImage(kolamRound, (w - ks) / 2, (h - ks) / 2, ks, ks);
       ctx.restore();
     }
-    ctx.strokeStyle = 'rgba(111, 31, 22, 0.42)'; ctx.lineWidth = 2; ctx.setLineDash([4, 8]);
-    ctx.strokeRect(24, bandH + 14, w - 48, h - bandH * 2 - 28);
+    ctx.strokeStyle = useWhite ? 'rgba(255,245,228,0.68)' : 'rgba(116,35,26,0.5)';
+    ctx.lineWidth = 2.8; ctx.setLineDash([5, 9]);
+    ctx.strokeRect(22, 22, w - 44, h - 44);
     ctx.setLineDash([]);
   } else if (tpl.id === 'mallipoo') {
-    ctx.strokeStyle = '#2B684E66'; ctx.lineWidth = 2; ctx.strokeRect(m, m, w - m * 2, h - m * 2);
-    ctx.strokeStyle = '#C4A03E'; ctx.lineWidth = 1.6; ctx.strokeRect(m + 12, m + 12, w - (m + 12) * 2, h - (m + 12) * 2);
-    drawJasmineRosette(ctx, m + 20, m + 20, 1.2);
-    drawJasmineRosette(ctx, w - m - 20, m + 20, 1.2);
-    drawJasmineRosette(ctx, m + 20, h - m - 20, 1.2);
-    drawJasmineRosette(ctx, w - m - 20, h - m - 20, 1.2);
+    ctx.strokeStyle = tpl.isDarkPage ? tpl.accent : '#255B4399'; ctx.lineWidth = 2.6; ctx.strokeRect(m, m, w - m * 2, h - m * 2);
+    ctx.strokeStyle = tpl.accent; ctx.lineWidth = 1.8; ctx.strokeRect(m + 12, m + 12, w - (m + 12) * 2, h - (m + 12) * 2);
+    drawJasmineRosette(ctx, m + 22, m + 22, 1.35);
+    drawJasmineRosette(ctx, w - m - 22, m + 22, 1.35);
+    drawJasmineRosette(ctx, m + 22, h - m - 22, 1.35);
+    drawJasmineRosette(ctx, w - m - 22, h - m - 22, 1.35);
   } else if (tpl.id === 'heirloom') {
-    ctx.strokeStyle = tpl.border; ctx.lineWidth = 8; ctx.strokeRect(m, m, w - m * 2, h - m * 2);
-    ctx.strokeStyle = tpl.accent; ctx.lineWidth = 2.6; ctx.strokeRect(m + 14, m + 14, w - (m + 14) * 2, h - (m + 14) * 2);
-    ctx.globalAlpha = 0.34;
-    drawRekkuStrip(ctx, m + 20, m + 16, w - (m + 20) * 2, true, tpl.border, 22, 8);
-    drawRekkuStrip(ctx, m + 20, h - m - 16, w - (m + 20) * 2, true, tpl.border, 22, -8);
+    ctx.strokeStyle = tpl.accent; ctx.lineWidth = 7; ctx.strokeRect(m, m, w - m * 2, h - m * 2);
+    ctx.strokeStyle = tpl.isDarkPage ? 'rgba(255,232,163,0.48)' : 'rgba(122,24,51,0.5)'; ctx.lineWidth = 2; ctx.strokeRect(m + 14, m + 14, w - (m + 14) * 2, h - (m + 14) * 2);
+    ctx.globalAlpha = 0.55;
+    drawRekkuStrip(ctx, m + 20, m + 16, w - (m + 20) * 2, true, tpl.accent, 22, 8);
+    drawRekkuStrip(ctx, m + 20, h - m - 16, w - (m + 20) * 2, true, tpl.accent, 22, -8);
     ctx.globalAlpha = 1;
     drawOrnateCorner(ctx, m + 14, m + 14, 1, 1, tpl.accent, 42);
     drawOrnateCorner(ctx, w - m - 14, m + 14, -1, 1, tpl.accent, 42);
     drawOrnateCorner(ctx, m + 14, h - m - 14, 1, -1, tpl.accent, 42);
     drawOrnateCorner(ctx, w - m - 14, h - m - 14, -1, -1, tpl.accent, 42);
   } else if (tpl.id === 'rose') {
-    ctx.strokeStyle = '#C98E63'; ctx.lineWidth = 2.4; ctx.strokeRect(m + 4, m + 4, w - (m + 4) * 2, h - (m + 4) * 2);
-    ctx.strokeStyle = '#9A3F5B33'; ctx.lineWidth = 1.4; ctx.strokeRect(m + 16, m + 16, w - (m + 16) * 2, h - (m + 16) * 2);
-    drawJasmineRosette(ctx, m + 22, m + 22, 1.15, '#FBE2E8', '#9A3F5B');
-    drawJasmineRosette(ctx, w - m - 22, m + 22, 1.15, '#FBE2E8', '#9A3F5B');
-    drawJasmineRosette(ctx, m + 22, h - m - 22, 1.15, '#FBE2E8', '#9A3F5B');
-    drawJasmineRosette(ctx, w - m - 22, h - m - 22, 1.15, '#FBE2E8', '#9A3F5B');
+    ctx.strokeStyle = tpl.accent; ctx.lineWidth = 2.6; ctx.strokeRect(m + 4, m + 4, w - (m + 4) * 2, h - (m + 4) * 2);
+    ctx.strokeStyle = tpl.isDarkPage ? 'rgba(255,230,235,0.35)' : 'rgba(142,53,80,0.4)'; ctx.lineWidth = 1.6; ctx.strokeRect(m + 16, m + 16, w - (m + 16) * 2, h - (m + 16) * 2);
+    drawJasmineRosette(ctx, m + 24, m + 24, 1.25, '#FBE6EB', '#8E3550');
+    drawJasmineRosette(ctx, w - m - 24, m + 24, 1.25, '#FBE6EB', '#8E3550');
+    drawJasmineRosette(ctx, m + 24, h - m - 24, 1.25, '#FBE6EB', '#8E3550');
+    drawJasmineRosette(ctx, w - m - 24, h - m - 24, 1.25, '#FBE6EB', '#8E3550');
   } else if (tpl.id === 'angavastram') {
-    // Authentic handloom kora silk weave + maroon & gold korvai border running down left edge!
-    drawPaperGrain(ctx, w, h, 0.025, true);
-    drawKorvaiBand(ctx, 0, 0, Math.round(w * 0.048), h, false, '#7A1833', '#D4A12E');
-    ctx.strokeStyle = '#C8941F88'; ctx.lineWidth = 2;
-    ctx.strokeRect(Math.round(w * 0.068), 28, w - Math.round(w * 0.098), h - 56);
+    // REAL full-page folded angavastram: broad woven maroon & gold korvai border across LEFT & BOTTOM edges!
+    const bandW = Math.round(w * 0.088);
+    const bandH = Math.round(h * 0.082);
+    drawKorvaiBand(ctx, 0, 0, bandW, h, false, '#74142E', '#DCA730');
+    drawKorvaiBand(ctx, 0, h - bandH, w, bandH, true, '#74142E', '#DCA730');
+    ctx.strokeStyle = 'rgba(181,128,22,0.58)'; ctx.lineWidth = 2;
+    ctx.strokeRect(bandW + 22, 26, w - bandW - 48, h - bandH - 52);
   } else if (tpl.id === 'indigo') {
-    ctx.strokeStyle = '#1B356B'; ctx.lineWidth = 6; ctx.strokeRect(m, m, w - m * 2, h - m * 2);
-    ctx.strokeStyle = '#E8C563'; ctx.lineWidth = 2; ctx.strokeRect(m + 12, m + 12, w - (m + 12) * 2, h - (m + 12) * 2);
-    drawStar4(ctx, m + 30, m + 30, 12, '#C9A136');
-    drawStar4(ctx, w - m - 30, m + 30, 12, '#C9A136');
-    drawStar4(ctx, m + 30, h - m - 30, 12, '#C9A136');
-    drawStar4(ctx, w - m - 30, h - m - 30, 12, '#C9A136');
+    ctx.strokeStyle = tpl.accent; ctx.lineWidth = 5; ctx.strokeRect(m, m, w - m * 2, h - m * 2);
+    ctx.strokeStyle = tpl.isDarkPage ? 'rgba(248,218,126,0.4)' : 'rgba(27,53,107,0.45)'; ctx.lineWidth = 1.8; ctx.strokeRect(m + 12, m + 12, w - (m + 12) * 2, h - (m + 12) * 2);
+    drawStar4(ctx, m + 32, m + 32, 14, tpl.accent);
+    drawStar4(ctx, w - m - 32, m + 32, 14, tpl.accent);
+    drawStar4(ctx, m + 32, h - m - 32, 14, tpl.accent);
+    drawStar4(ctx, w - m - 32, h - m - 32, 14, tpl.accent);
   } else {
-    ctx.strokeStyle = '#8E624066'; ctx.lineWidth = 2.4; ctx.setLineDash([12, 9]);
+    ctx.strokeStyle = tpl.isDarkPage ? 'rgba(245,220,160,0.55)' : 'rgba(120,78,44,0.55)';
+    ctx.lineWidth = 2.6; ctx.setLineDash([12, 9]);
     ctx.strokeRect(m + 6, m + 6, w - (m + 6) * 2, h - (m + 6) * 2);
     ctx.setLineDash([]);
   }
@@ -446,11 +522,11 @@ function drawCoverImage(ctx, img, x, y, boxW, boxH, mode = 'rect', yAlign = 0.2)
   else if (mode === 'arch') traceArch(ctx, x, y, boxW, boxH);
   else if (mode === 'oval') { ctx.beginPath(); ctx.ellipse(x + boxW / 2, y + boxH / 2, boxW / 2, boxH / 2, 0, 0, Math.PI * 2); ctx.closePath(); }
   else if (mode === 'circle') { ctx.beginPath(); ctx.arc(x + boxW / 2, y + boxH / 2, Math.min(boxW, boxH) / 2, 0, Math.PI * 2); ctx.closePath(); }
+  else if (mode === 'rounded') { ctx.beginPath(); ctx.roundRect(x, y, boxW, boxH, Math.min(boxW, boxH) * 0.08); ctx.closePath(); }
   else { ctx.beginPath(); ctx.rect(x, y, boxW, boxH); }
   ctx.clip();
   if (img) {
-    const ir = img.width / img.height;
-    const br = boxW / boxH;
+    const ir = img.width / img.height, br = boxW / boxH;
     let dw = boxW, dh = boxH, dx = x, dy = y;
     if (ir > br) { dw = boxH * ir; dx = x - (dw - boxW) / 2; }
     else { dh = boxW / ir; dy = y - (dh - boxH) * yAlign; }
@@ -462,29 +538,29 @@ function drawCoverImage(ctx, img, x, y, boxW, boxH, mode = 'rect', yAlign = 0.2)
 }
 
 function drawWashiTape(ctx, x, y, w, h, rot = -0.14) {
-  ctx.save();
-  ctx.translate(x, y); ctx.rotate(rot);
-  ctx.fillStyle = 'rgba(235, 204, 122, 0.86)';
-  ctx.shadowColor = 'rgba(0,0,0,0.14)'; ctx.shadowBlur = 6;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.fillStyle = 'rgba(235, 204, 122, 0.88)';
+  ctx.shadowColor = 'rgba(0,0,0,0.16)'; ctx.shadowBlur = 6;
   ctx.fillRect(-w / 2, -h / 2, w, h);
   ctx.restore();
 }
 
-function drawPageHeader(ctx, w, h, tpl, isSquare) {
+function drawPageHeader(ctx, w, h, tpl, isSquare, sub) {
   ctx.save();
-  const y = Math.round(h * (tpl.id === 'kolam' ? (isSquare ? 0.118 : 0.105) : (isSquare ? 0.088 : 0.072)));
-  const cx = tpl.id === 'angavastram' ? w * 0.525 : w / 2;
+  const y = Math.round(h * (isSquare ? 0.082 : 0.068));
+  const cx = tpl.id === 'angavastram' ? w * 0.545 : w / 2;
   ctx.textAlign = 'center';
   ctx.fillStyle = tpl.subInk;
   ctx.font = `600 ${Math.round(w * 0.015)}px "Inter", sans-serif`;
-  ctx.fillText(`${COUPLE_FULL_TITLE.toUpperCase()}   ·   ${ALBUM_SUBTITLE.toUpperCase()}`, cx, y);
+  const txt = sub ? `${COUPLE_FULL_TITLE.toUpperCase()}   ·   ${sub.toUpperCase()}` : COUPLE_FULL_TITLE.toUpperCase();
+  ctx.fillText(txt, cx, y);
   ctx.restore();
 }
 
 function drawPageFooter(ctx, w, h, tpl, pageNum, isSquare) {
   ctx.save();
-  const y = h - Math.round(h * (tpl.id === 'kolam' ? (isSquare ? 0.095 : 0.082) : (isSquare ? 0.068 : 0.056)));
-  const cx = tpl.id === 'angavastram' ? w * 0.525 : w / 2;
+  const y = h - Math.round(h * (tpl.id === 'angavastram' ? (isSquare ? 0.115 : 0.105) : (isSquare ? 0.068 : 0.056)));
+  const cx = tpl.id === 'angavastram' ? w * 0.545 : w / 2;
   ctx.textAlign = 'center';
   ctx.fillStyle = tpl.subInk;
   ctx.font = `600 ${Math.round(w * 0.0145)}px "Inter", sans-serif`;
@@ -492,24 +568,45 @@ function drawPageFooter(ctx, w, h, tpl, pageNum, isSquare) {
   ctx.restore();
 }
 
+/** Respects user's chosen Photo Frame Style — defaults to sleek Thin Gold / Polaroid (no boring white boxes!) */
 function drawFramedPhotoSlot(ctx, img, bx, by, boxW, boxH, tpl, rot = 0) {
   ctx.save();
-  const isPolaroid = tpl.id === 'polaroid';
-  if (rot !== 0) { ctx.translate(bx + boxW / 2, by + boxH / 2); ctx.rotate(rot); bx = -boxW / 2; by = -boxH / 2; }
-  const mat = isPolaroid ? 16 : 12;
-  const botMat = isPolaroid ? 26 : mat;
-  ctx.shadowColor = isPolaroid ? 'rgba(42,24,12,0.22)' : 'rgba(42,20,10,0.14)';
-  ctx.shadowBlur = isPolaroid ? 24 : 18; ctx.shadowOffsetY = isPolaroid ? 10 : 6;
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fillRect(bx - mat, by - mat, boxW + mat * 2, boxH + mat + botMat);
-  ctx.shadowColor = 'transparent';
-  if (!isPolaroid) {
-    ctx.strokeStyle = tpl.id === 'kolam' ? '#8F463B' : tpl.accent;
-    ctx.lineWidth = 2.4;
-    ctx.strokeRect(bx - mat, by - mat, boxW + mat * 2, boxH + mat + botMat);
+  const mode = tpl.frameMode || 'gold';
+  if (rot !== 0 && mode === 'polaroid') { ctx.translate(bx + boxW / 2, by + boxH / 2); ctx.rotate(rot); bx = -boxW / 2; by = -boxH / 2; }
+
+  if (mode === 'none') {
+    ctx.shadowColor = 'rgba(0,0,0,0.28)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 8;
+    ctx.fillStyle = '#000'; ctx.fillRect(bx, by, boxW, boxH);
+    ctx.shadowColor = 'transparent';
+    drawCoverImage(ctx, img, bx, by, boxW, boxH, 'rect', 0.2);
+  } else if (mode === 'rounded') {
+    ctx.shadowColor = 'rgba(0,0,0,0.26)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 7;
+    drawCoverImage(ctx, img, bx, by, boxW, boxH, 'rounded', 0.2);
+    ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = tpl.accent; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(bx, by, boxW, boxH, Math.min(boxW, boxH) * 0.08); ctx.stroke();
+  } else if (mode === 'polaroid') {
+    const mat = 14, botMat = 26;
+    ctx.shadowColor = 'rgba(42,24,12,0.26)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
+    ctx.fillStyle = '#FFFDF7'; ctx.fillRect(bx - mat, by - mat, boxW + mat * 2, boxH + mat + botMat);
+    ctx.shadowColor = 'transparent';
+    drawCoverImage(ctx, img, bx, by, boxW, boxH, 'rect', 0.2);
+    drawWashiTape(ctx, bx + boxW / 2, by - mat, Math.min(116, boxW * 0.34), 24, rot >= 0 ? -0.09 : 0.09);
+  } else if (mode === 'mat') {
+    const mat = 12;
+    ctx.shadowColor = 'rgba(0,0,0,0.22)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+    ctx.fillStyle = '#FAF5EC'; ctx.fillRect(bx - mat, by - mat, boxW + mat * 2, boxH + mat * 2);
+    ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = tpl.accent; ctx.lineWidth = 2.2;
+    ctx.strokeRect(bx - mat, by - mat, boxW + mat * 2, boxH + mat * 2);
+    drawCoverImage(ctx, img, bx, by, boxW, boxH, 'rect', 0.2);
+  } else {
+    // Sleek Thin Gold hairline directly on the rich silk/terracotta page — ZERO clunky white box!
+    ctx.shadowColor = 'rgba(0,0,0,0.26)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 7;
+    ctx.fillStyle = tpl.accent; ctx.fillRect(bx - 3, by - 3, boxW + 6, boxH + 6);
+    ctx.shadowColor = 'transparent';
+    drawCoverImage(ctx, img, bx, by, boxW, boxH, 'rect', 0.2);
   }
-  drawCoverImage(ctx, img, bx, by, boxW, boxH, 'rect', 0.2);
-  if (isPolaroid) drawWashiTape(ctx, bx + boxW / 2, by - mat, Math.min(116, boxW * 0.34), 24, rot >= 0 ? -0.09 : 0.09);
   ctx.restore();
 }
 
@@ -530,291 +627,264 @@ export function planSmartSpreads(photos = []) {
   return spreads;
 }
 
-/** 9 completely distinct covers — ZERO sameness, ZERO floating circle on Gopuram! */
-function renderCoverToCanvas(ctx, pw, ph, tpl, assets, compiledBy, formattedDate, isSquare) {
+/** 9 museum-grade covers — Golden Gopuram uses full sunlit temple doorway + seamless couple portrait! */
+function renderCoverToCanvas(ctx, pw, ph, tpl, assets, fields, isSquare) {
   const { coupleImg, coverBg, kolamWhiteRound, kolamWhiteDiamond } = assets;
-  const displayDate = (formattedDate || 'Wednesday, 20 January 2027').toUpperCase();
-  const curatedText = `Curated for ${compiledBy || 'Guest'}`;
+  const { sub, date, curated } = fields;
 
   if (tpl.id === 'gopuram') {
-    // ── FULL LIQUID-GOLD RAJAGOPURAM — Banner + Clear Tower Vista + Grounded Gold Plinth! ──
-    const bgGold = ctx.createLinearGradient(0, 0, pw, ph);
-    bgGold.addColorStop(0, '#FBE18D'); bgGold.addColorStop(0.5, '#D49A21'); bgGold.addColorStop(1, '#9E680C');
-    ctx.fillStyle = bgGold; ctx.fillRect(0, 0, pw, ph);
-
-    const frameX = Math.round(pw * 0.045);
-    const frameY = Math.round(ph * 0.045);
-    const frameW = pw - frameX * 2;
-    const frameH = ph - frameY * 2;
-
-    // Upper glowing golden Rajagopuram vista (top 68%)
-    const vistaH = Math.round(frameH * 0.66);
-    ctx.save();
-    ctx.beginPath(); ctx.rect(frameX, frameY, frameW, vistaH); ctx.clip();
-    ctx.filter = 'brightness(1.08) saturate(1.3) sepia(0.18)';
-    if (coverBg) drawCoverImage(ctx, coverBg, frameX, frameY, frameW, vistaH, 'rect', 0.44);
+    // Full-bleed sunlit South Indian temple doorway with carved yali pillars & twin brass lamps!
+    ctx.save(); ctx.filter = 'sepia(0.16) saturate(1.22) brightness(1.03)';
+    if (coverBg) drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', 0.5);
     ctx.restore();
+    // Subtle golden sheen + double carved antique-gold inner frame
+    const topVign = ctx.createLinearGradient(0, 0, 0, ph * 0.34);
+    topVign.addColorStop(0, 'rgba(66,24,6,0.78)'); topVign.addColorStop(1, 'rgba(66,24,6,0)');
+    ctx.fillStyle = topVign; ctx.fillRect(0, 0, pw, ph * 0.34);
+    const botVign = ctx.createLinearGradient(0, ph * 0.72, 0, ph);
+    botVign.addColorStop(0, 'rgba(48,22,4,0)'); botVign.addColorStop(1, 'rgba(42,18,2,0.82)');
+    ctx.fillStyle = botVign; ctx.fillRect(0, ph * 0.72, pw, ph * 0.28);
 
-    // Soft golden banner gradient behind title
-    const topBand = ctx.createLinearGradient(0, frameY, 0, frameY + vistaH * 0.36);
-    topBand.addColorStop(0, 'rgba(92,48,6,0.72)'); topBand.addColorStop(1, 'rgba(222,166,46,0)');
-    ctx.fillStyle = topBand; ctx.fillRect(frameX, frameY, frameW, vistaH * 0.36);
+    ctx.strokeStyle = '#FCE392'; ctx.lineWidth = 5; ctx.strokeRect(20, 20, pw - 40, ph - 40);
+    ctx.strokeStyle = 'rgba(255,244,196,0.55)'; ctx.lineWidth = 2; ctx.strokeRect(32, 32, pw - 64, ph - 64);
+
+    // Couple seamlessly standing inside the glowing golden temple doorway via multiply blend + feathered edge!
+    if (coupleImg) {
+      const ch = ph * (isSquare ? 0.56 : 0.50);
+      const cw = ch * (coupleImg.width / coupleImg.height);
+      const cx = (pw - cw) / 2;
+      const cy = ph * (isSquare ? 0.25 : 0.28);
+      drawFeatheredCouple(ctx, coupleImg, cx, cy, cw, ch);
+    }
 
     ctx.textAlign = 'center';
-    ctx.shadowColor = 'rgba(42,18,2,0.88)'; ctx.shadowBlur = 16;
-    ctx.fillStyle = '#FFF2BE';
-    ctx.font = `700 ${Math.round(pw * 0.052)}px "Cormorant Garamond", serif`;
-    ctx.fillText(COUPLE_FULL_TITLE, pw / 2, frameY + vistaH * 0.14);
-    ctx.fillStyle = '#FFF9E2';
-    ctx.font = `italic 600 ${Math.round(pw * 0.034)}px "Cormorant Garamond", serif`;
-    ctx.fillText(ALBUM_SUBTITLE, pw / 2, frameY + vistaH * 0.215);
+    ctx.shadowColor = 'rgba(38,14,2,0.92)'; ctx.shadowBlur = 16;
+    ctx.fillStyle = '#FFEFA8';
+    ctx.font = `700 ${Math.round(pw * 0.056)}px "Cormorant Garamond", serif`;
+    ctx.fillText(COUPLE_FULL_TITLE, pw / 2, ph * (isSquare ? 0.14 : 0.125));
+    if (sub) {
+      ctx.fillStyle = '#FFF8E2';
+      ctx.font = `italic 600 ${Math.round(pw * 0.036)}px "Cormorant Garamond", serif`;
+      ctx.fillText(sub, pw / 2, ph * (isSquare ? 0.195 : 0.17));
+    }
+    if (date) {
+      ctx.fillStyle = '#FCE392';
+      ctx.font = `700 ${Math.round(pw * 0.0175)}px "Inter", sans-serif`;
+      ctx.fillText(date.toUpperCase(), pw / 2, ph * (curated ? 0.88 : 0.91));
+    }
+    if (curated) {
+      ctx.fillStyle = '#FFF8E2';
+      ctx.font = `italic 600 ${Math.round(pw * 0.028)}px "Cormorant Garamond", serif`;
+      ctx.fillText(curated, pw / 2, ph * 0.925);
+    }
     ctx.shadowBlur = 0;
-
-    // Lower solid brushed champagne-gold plinth panel (NO muddy floor, NO awkward circle!)
-    const plinthY = frameY + vistaH;
-    const plinthH = frameH - vistaH;
-    const pGrad = ctx.createLinearGradient(0, plinthY, pw, plinthY + plinthH);
-    pGrad.addColorStop(0, '#FFF2C6'); pGrad.addColorStop(0.5, '#F5D57C'); pGrad.addColorStop(1, '#E2B448');
-    ctx.fillStyle = pGrad; ctx.fillRect(frameX, plinthY, frameW, plinthH);
-    ctx.strokeStyle = '#9A630A'; ctx.lineWidth = 3; ctx.strokeRect(frameX, frameY, frameW, frameH);
-    ctx.beginPath(); ctx.moveTo(frameX, plinthY); ctx.lineTo(frameX + frameW, plinthY); ctx.stroke();
-
-    // Grounded arched gold portrait card cleanly anchored across left-center of plinth
-    const cardW = isSquare ? pw * 0.25 : pw * 0.31;
-    const cardH = cardW * 1.24;
-    const cardX = frameX + frameW * 0.09;
-    const cardY = plinthY + (plinthH - cardH) * 0.42;
-    ctx.save(); ctx.shadowColor = 'rgba(72,38,4,0.38)'; ctx.shadowBlur = 22;
-    ctx.fillStyle = '#9A630A';
-    traceArch(ctx, cardX - 6, cardY - 6, cardW + 12, cardH + 12); ctx.fill();
-    ctx.restore();
-    drawCoverImage(ctx, coupleImg, cardX, cardY, cardW, cardH, 'arch', 0.14);
-
-    // Date & Curated for balanced neatly on the right side of the golden plinth!
-    const textX = cardX + cardW + frameW * 0.06;
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#6E3E04';
-    ctx.font = `700 ${Math.round(pw * 0.019)}px "Inter", sans-serif`;
-    ctx.fillText(displayDate, textX, plinthY + plinthH * 0.42);
-    ctx.fillStyle = '#4A2504';
-    ctx.font = `italic 600 ${Math.round(pw * 0.032)}px "Cormorant Garamond", serif`;
-    ctx.fillText(curatedText, textX, plinthY + plinthH * 0.6);
-    ctx.fillStyle = '#9A630A';
-    ctx.fillRect(textX, plinthY + plinthH * 0.47, 74, 2.5);
     return;
   }
 
   if (tpl.id === 'kolam') {
-    // ── TRADITIONAL TAMIL SEMMAN TERRACOTTA RED + REAL WHITE SIKKU KOLAMS! ──
     const g = ctx.createRadialGradient(pw / 2, ph * 0.44, 40, pw / 2, ph / 2, ph * 0.78);
     g.addColorStop(0, '#8A281E'); g.addColorStop(1, '#58160F');
     ctx.fillStyle = g; ctx.fillRect(0, 0, pw, ph);
-
-    // Real rice-flour Sikku Kolams screened directly onto semman red porch!
-    drawKolamScreened(ctx, kolamWhiteRound, pw * 0.12, ph * 0.18, pw * 0.76, 0.32);
-    drawKolamScreened(ctx, kolamWhiteDiamond, 28, 28, pw * 0.17, 0.75);
-    drawKolamScreened(ctx, kolamWhiteDiamond, pw - pw * 0.17 - 28, 28, pw * 0.17, 0.75);
-    drawKolamScreened(ctx, kolamWhiteDiamond, 28, ph - pw * 0.17 - 28, pw * 0.17, 0.75);
-    drawKolamScreened(ctx, kolamWhiteDiamond, pw - pw * 0.17 - 28, ph - pw * 0.17 - 28, pw * 0.17, 0.75);
-
-    ctx.strokeStyle = 'rgba(255, 246, 232, 0.72)'; ctx.lineWidth = 3; ctx.setLineDash([5, 9]);
+    drawKolamScreened(ctx, kolamWhiteRound, pw * 0.12, ph * 0.18, pw * 0.76, 0.34);
+    const cs = pw * 0.17;
+    drawKolamScreened(ctx, kolamWhiteDiamond, 28, 28, cs, 0.82);
+    drawKolamScreened(ctx, kolamWhiteDiamond, pw - cs - 28, 28, cs, 0.82);
+    drawKolamScreened(ctx, kolamWhiteDiamond, 28, ph - cs - 28, cs, 0.82);
+    drawKolamScreened(ctx, kolamWhiteDiamond, pw - cs - 28, ph - cs - 28, cs, 0.82);
+    ctx.strokeStyle = 'rgba(255, 246, 232, 0.74)'; ctx.lineWidth = 3; ctx.setLineDash([5, 9]);
     ctx.strokeRect(24, 24, pw - 48, ph - 48); ctx.setLineDash([]);
-
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#FFF7E8';
-    ctx.font = `700 ${Math.round(pw * 0.052)}px "Cormorant Garamond", serif`;
+    ctx.fillStyle = '#FFF7E8'; ctx.font = `700 ${Math.round(pw * 0.052)}px "Cormorant Garamond", serif`;
     ctx.fillText(COUPLE_FULL_TITLE, pw / 2, ph * (isSquare ? 0.185 : 0.175));
-    ctx.fillStyle = '#FAD89D';
-    ctx.font = `italic 600 ${Math.round(pw * 0.034)}px "Cormorant Garamond", serif`;
-    ctx.fillText(ALBUM_SUBTITLE, pw / 2, ph * (isSquare ? 0.238 : 0.224));
-
-    const r = Math.round(isSquare ? pw * 0.21 : pw * 0.24);
-    ctx.fillStyle = '#FFF6E8';
-    ctx.beginPath(); ctx.arc(pw / 2, ph * 0.51, r + 9, 0, Math.PI * 2); ctx.fill();
-    drawCoverImage(ctx, coupleImg, pw / 2 - r, ph * 0.51 - r, r * 2, r * 2, 'circle', 0.15);
-
-    ctx.fillStyle = '#FCE6C2';
-    ctx.font = `600 ${Math.round(pw * 0.0175)}px "Inter", sans-serif`;
-    ctx.fillText(displayDate, pw / 2, ph * 0.825);
-    ctx.fillStyle = '#FFF8EB';
-    ctx.font = `italic 600 ${Math.round(pw * 0.028)}px "Cormorant Garamond", serif`;
-    ctx.fillText(curatedText, pw / 2, ph * 0.868);
+    if (sub) {
+      ctx.fillStyle = '#FAD89D'; ctx.font = `italic 600 ${Math.round(pw * 0.034)}px "Cormorant Garamond", serif`;
+      ctx.fillText(sub, pw / 2, ph * (isSquare ? 0.235 : 0.215));
+    }
+    const cr = isSquare ? pw * 0.195 : pw * 0.235;
+    ctx.save(); ctx.beginPath(); ctx.arc(pw / 2, ph * 0.515, cr + 10, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFF6E8'; ctx.fill(); ctx.restore();
+    drawCoverImage(ctx, coupleImg, pw / 2 - cr, ph * 0.515 - cr, cr * 2, cr * 2, 'circle', 0.16);
+    if (date) {
+      ctx.fillStyle = '#FBE5BE'; ctx.font = `600 ${Math.round(pw * 0.017)}px "Inter", sans-serif`;
+      ctx.fillText(date.toUpperCase(), pw / 2, ph * (curated ? 0.845 : 0.885));
+    }
+    if (curated) {
+      ctx.fillStyle = '#FFF8EB'; ctx.font = `italic 600 ${Math.round(pw * 0.028)}px "Cormorant Garamond", serif`;
+      ctx.fillText(curated, pw / 2, ph * 0.89);
+    }
     return;
   }
 
   if (tpl.id === 'angavastram') {
-    // ── REALISTIC HANDLOOM PATTU SILK ANGAVASTRAM + BROAD MAROON & GOLD KORVAI BORDER! ──
-    const sg = ctx.createLinearGradient(0, 0, pw, ph);
-    sg.addColorStop(0, '#FDF8EC'); sg.addColorStop(0.5, '#F5EBCE'); sg.addColorStop(1, '#EFE2C2');
-    ctx.fillStyle = sg; ctx.fillRect(0, 0, pw, ph);
-    drawPaperGrain(ctx, pw, ph, 0.032, true);
-
-    // Broad woven maroon-gold korvai temple borders (left vertical & bottom horizontal!)
-    drawKorvaiBand(ctx, 0, 0, Math.round(pw * 0.13), ph, false, '#7A1833', '#D9A732');
-    drawKorvaiBand(ctx, 0, Math.round(ph * 0.87), pw, Math.round(ph * 0.13), true, '#7A1833', '#D9A732');
-
-    // Fine gold zari tissue pinstripe across cream silk
-    ctx.strokeStyle = 'rgba(200, 148, 31, 0.45)'; ctx.lineWidth = 1.6;
-    ctx.strokeRect(pw * 0.17, ph * 0.055, pw * 0.77, ph * 0.77);
-
-    // Clean editorial text aligned in the open ivory silk field
-    const tx = pw * 0.555;
+    fillRichPageBg(ctx, pw, ph, tpl);
+    drawPaperGrain(ctx, pw, ph, 0.03, true, false);
+    const bandW = Math.round(pw * 0.13);
+    const bandH = Math.round(ph * 0.13);
+    drawKorvaiBand(ctx, 0, 0, bandW, ph, false, '#74142E', '#DCA730');
+    drawKorvaiBand(ctx, 0, ph - bandH, pw, bandH, true, '#74142E', '#DCA730');
+    const fx = bandW + Math.round(pw * 0.045), fy = Math.round(ph * 0.055);
+    const fw = pw - fx - Math.round(pw * 0.055), fh = ph - bandH - fy - Math.round(ph * 0.045);
+    ctx.strokeStyle = 'rgba(181,128,22,0.58)'; ctx.lineWidth = 2; ctx.strokeRect(fx, fy, fw, fh);
+    const fcx = fx + fw / 2;
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#6E132C';
-    ctx.font = `700 ${Math.round(pw * 0.048)}px "Cormorant Garamond", serif`;
-    ctx.fillText(COUPLE_FULL_TITLE, tx, ph * 0.165);
-    ctx.fillStyle = '#9C6B14';
-    ctx.font = `italic 600 ${Math.round(pw * 0.032)}px "Cormorant Garamond", serif`;
-    ctx.fillText(ALBUM_SUBTITLE, tx, ph * 0.215);
-
-    const bw = isSquare ? pw * 0.42 : pw * 0.48;
-    const bh = bw * 1.15;
-    const bx = tx - bw / 2;
-    const by = ph * 0.265;
-    ctx.save(); ctx.shadowColor = 'rgba(84,18,36,0.22)'; ctx.shadowBlur = 24;
-    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(bx - 12, by - 12, bw + 24, bh + 24);
-    ctx.restore();
-    ctx.strokeStyle = '#C8941F'; ctx.lineWidth = 2.5; ctx.strokeRect(bx - 12, by - 12, bw + 24, bh + 24);
-    drawCoverImage(ctx, coupleImg, bx, by, bw, bh, 'rect', 0.15);
-
-    ctx.fillStyle = '#FCEBC2';
-    ctx.font = `600 ${Math.round(pw * 0.017)}px "Inter", sans-serif`;
-    ctx.fillText(displayDate, pw * 0.54, ph * 0.925);
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = `italic 600 ${Math.round(pw * 0.026)}px "Cormorant Garamond", serif`;
-    ctx.fillText(curatedText, pw * 0.54, ph * 0.962);
+    ctx.fillStyle = '#5D0E24'; ctx.font = `700 ${Math.round(pw * 0.048)}px "Cormorant Garamond", serif`;
+    ctx.fillText(COUPLE_FULL_TITLE, fcx, fy + fh * 0.12);
+    if (sub) {
+      ctx.fillStyle = '#8F5B12'; ctx.font = `italic 600 ${Math.round(pw * 0.032)}px "Cormorant Garamond", serif`;
+      ctx.fillText(sub, fcx, fy + fh * 0.175);
+    }
+    if (coupleImg) {
+      const ch = fh * 0.58, cw = ch * (coupleImg.width / coupleImg.height);
+      drawFeatheredCouple(ctx, coupleImg, fcx - cw / 2, fy + fh * 0.21, cw, ch);
+    }
+    if (date) {
+      ctx.fillStyle = '#6E4B2B'; ctx.font = `600 ${Math.round(pw * 0.0165)}px "Inter", sans-serif`;
+      ctx.fillText(date.toUpperCase(), fcx, fy + fh * (curated ? 0.87 : 0.92));
+    }
+    if (curated) {
+      ctx.fillStyle = '#5D0E24'; ctx.font = `italic 600 ${Math.round(pw * 0.027)}px "Cormorant Garamond", serif`;
+      ctx.fillText(curated, fcx, fy + fh * 0.925);
+    }
     return;
   }
 
   if (tpl.id === 'indigo') {
-    // ── MIDNIGHT TANJORE — Dramatic Asymmetric Split (Portrait LEFT, Right-Aligned Title RIGHT!) ──
-    const ng = ctx.createRadialGradient(pw * 0.25, ph * 0.35, 30, pw / 2, ph / 2, ph * 0.85);
+    const ng = ctx.createRadialGradient(pw * 0.5, ph * 0.4, 40, pw * 0.5, ph * 0.5, ph * 0.8);
     ng.addColorStop(0, '#1D3976'); ng.addColorStop(1, '#08132B');
     ctx.fillStyle = ng; ctx.fillRect(0, 0, pw, ph);
-    ctx.strokeStyle = '#E8C563'; ctx.lineWidth = 3; ctx.strokeRect(24, 24, pw - 48, ph - 48);
-
-    // Subtle golden starlight motes
-    [[0.12, 0.14, 14], [0.88, 0.15, 16], [0.84, 0.82, 12], [0.14, 0.86, 12], [0.64, 0.22, 8], [0.76, 0.68, 9]].forEach(([sx, sy, r]) => {
-      drawStar4(ctx, pw * sx, ph * sy, r, 'rgba(245,214,123,0.78)');
-    });
-
-    // Portrait cleanly on LEFT
-    const bw = pw * 0.41;
-    const bh = isSquare ? pw * 0.58 : pw * 0.68;
-    const bx = pw * 0.095;
-    const by = (ph - bh) / 2;
-    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 28;
-    ctx.fillStyle = '#E8C563'; ctx.fillRect(bx - 6, by - 6, bw + 12, bh + 12);
-    ctx.restore();
-    drawCoverImage(ctx, coupleImg, bx, by, bw, bh, 'rect', 0.15);
-
-    // Right-aligned elegant typography on RIGHT
-    const rx = pw * 0.905;
-    ctx.textAlign = 'right';
-    ctx.fillStyle = '#F5D67B';
-    ctx.font = `700 ${Math.round(pw * 0.048)}px "Cormorant Garamond", serif`;
-    ctx.fillText('Padmini &', rx, ph * 0.38);
-    ctx.fillText('Venkatramana', rx, ph * 0.445);
-    ctx.fillStyle = '#DCE6F8';
-    ctx.font = `italic 500 ${Math.round(pw * 0.032)}px "Cormorant Garamond", serif`;
-    ctx.fillText(ALBUM_SUBTITLE, rx, ph * 0.51);
-    ctx.fillStyle = '#E8C563';
-    ctx.fillRect(rx - 78, ph * 0.54, 78, 2);
-    ctx.fillStyle = '#FCEAB4';
-    ctx.font = `600 ${Math.round(pw * 0.0155)}px "Inter", sans-serif`;
-    ctx.fillText(displayDate, rx, ph * 0.60);
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = `italic 500 ${Math.round(pw * 0.025)}px "Cormorant Garamond", serif`;
-    ctx.fillText(curatedText, rx, ph * 0.65);
+    ctx.strokeStyle = tpl.accent; ctx.lineWidth = 3; ctx.strokeRect(24, 24, pw - 48, ph - 48);
+    [[0.12, 0.14, 16], [0.88, 0.16, 12], [0.18, 0.86, 11], [0.85, 0.84, 15]].forEach(([x, y, r]) => drawStar4(ctx, pw * x, ph * y, r, tpl.accent));
+    const portW = pw * (isSquare ? 0.38 : 0.42), portH = portW * 1.24, portX = pw * 0.095, portY = (ph - portH) / 2;
+    ctx.fillStyle = tpl.accent; ctx.fillRect(portX - 5, portY - 5, portW + 10, portH + 10);
+    drawCoverImage(ctx, coupleImg, portX, portY, portW, portH, 'rect', 0.14);
+    const tx = portX + portW + pw * 0.065;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#FCE8A4'; ctx.font = `700 ${Math.round(pw * 0.05)}px "Cormorant Garamond", serif`;
+    ctx.fillText('Padmini &', tx, ph * 0.42); ctx.fillText('Venkatramana', tx, ph * 0.48);
+    if (sub) {
+      ctx.fillStyle = '#D7E2F7'; ctx.font = `italic 600 ${Math.round(pw * 0.032)}px "Cormorant Garamond", serif`;
+      ctx.fillText(sub, tx, ph * 0.545);
+    }
+    ctx.fillStyle = tpl.accent; ctx.fillRect(tx, ph * 0.575, pw * 0.12, 2.5);
+    if (date) {
+      ctx.fillStyle = '#D7E2F7'; ctx.font = `600 ${Math.round(pw * 0.015)}px "Inter", sans-serif`;
+      ctx.fillText(date.toUpperCase(), tx, ph * 0.625);
+    }
+    if (curated) {
+      ctx.fillStyle = '#FCE8A4'; ctx.font = `italic 600 ${Math.round(pw * 0.026)}px "Cormorant Garamond", serif`;
+      ctx.fillText(curated, tx, ph * 0.675);
+    }
     return;
   }
 
-  if (tpl.id === 'peacock' || tpl.id === 'heirloom') {
-    const isPeacock = tpl.id === 'peacock';
+  if (tpl.id === 'peacock') {
     if (coverBg) drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', 0.5);
-    if (isPeacock) {
-      drawPeacockFeather(ctx, pw * 0.13, ph * 0.13, -0.78, 1.3);
-      drawPeacockFeather(ctx, pw * 0.87, ph * 0.13, 0.78, 1.3);
-    }
-    const ov = ctx.createRadialGradient(pw / 2, ph * 0.45, 50, pw / 2, ph / 2, ph * 0.78);
-    ov.addColorStop(0, 'rgba(10,10,10,0.04)'); ov.addColorStop(1, 'rgba(10,6,8,0.48)');
-    ctx.fillStyle = ov; ctx.fillRect(0, 0, pw, ph);
+    ctx.fillStyle = 'rgba(3,30,36,0.34)'; ctx.fillRect(0, 0, pw, ph);
+    drawPeacockFeather(ctx, pw * 0.13, ph * 0.15, -0.68, 1.35);
+    drawPeacockFeather(ctx, pw * 0.87, ph * 0.15, 0.68, 1.35);
     ctx.textAlign = 'center';
-    ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 16;
-    ctx.fillStyle = '#FFE8A3';
-    ctx.font = `700 ${Math.round(pw * (isPeacock ? 0.049 : 0.052))}px "Cormorant Garamond", serif`;
-    ctx.fillText(COUPLE_FULL_TITLE, pw / 2, ph * (isPeacock ? 0.205 : 0.18));
-    ctx.fillStyle = '#FCEFC8';
-    ctx.font = `italic 600 ${Math.round(pw * 0.035)}px "Cormorant Garamond", serif`;
-    ctx.fillText(ALBUM_SUBTITLE, pw / 2, ph * (isPeacock ? 0.25 : 0.228));
-    ctx.shadowBlur = 0;
-    const bw = isSquare ? pw * 0.36 : pw * 0.44;
-    const bh = bw * (isSquare ? 1.15 : 1.24);
-    const bx = (pw - bw) / 2, by = ph * (isSquare ? 0.295 : 0.29);
-    ctx.fillStyle = tpl.accent;
-    if (isPeacock) traceArch(ctx, bx - 9, by - 9, bw + 18, bh + 18);
-    else traceOctagon(ctx, bx - 10, by - 10, bw + 20, bh + 20, 0.13);
-    ctx.fill();
-    drawCoverImage(ctx, coupleImg, bx, by, bw, bh, isPeacock ? 'arch' : 'octagon', 0.15);
-    ctx.fillStyle = '#FCEFC8'; ctx.font = `600 ${Math.round(pw * 0.017)}px "Inter", sans-serif`;
-    ctx.fillText(displayDate, pw / 2, ph * 0.832);
-    ctx.fillStyle = '#FFE8A3'; ctx.font = `italic 500 ${Math.round(pw * 0.025)}px "Cormorant Garamond", serif`;
-    ctx.fillText(curatedText, pw / 2, ph * 0.868);
+    ctx.fillStyle = '#FCE8A4'; ctx.font = `700 ${Math.round(pw * 0.05)}px "Cormorant Garamond", serif`;
+    ctx.fillText(COUPLE_FULL_TITLE, pw / 2, ph * 0.2);
+    if (sub) {
+      ctx.fillStyle = '#DFF7F2'; ctx.font = `italic 600 ${Math.round(pw * 0.032)}px "Cormorant Garamond", serif`;
+      ctx.fillText(sub, pw / 2, ph * 0.25);
+    }
+    const aw = isSquare ? pw * 0.37 : pw * 0.44, ah = aw * 1.18, ax = (pw - aw) / 2, ay = ph * 0.31;
+    ctx.save(); ctx.fillStyle = tpl.accent; traceArch(ctx, ax - 8, ay - 8, aw + 16, ah + 16); ctx.fill(); ctx.restore();
+    drawCoverImage(ctx, coupleImg, ax, ay, aw, ah, 'arch', 0.14);
+    if (date) {
+      ctx.fillStyle = '#CBECE6'; ctx.font = `600 ${Math.round(pw * 0.017)}px "Inter", sans-serif`;
+      ctx.fillText(date.toUpperCase(), pw / 2, ph * (curated ? 0.825 : 0.865));
+    }
+    if (curated) {
+      ctx.fillStyle = '#FCE8A4'; ctx.font = `italic 600 ${Math.round(pw * 0.027)}px "Cormorant Garamond", serif`;
+      ctx.fillText(curated, pw / 2, ph * 0.868);
+    }
     return;
   }
 
   if (tpl.id === 'mallipoo') {
-    const cg = ctx.createRadialGradient(pw / 2, ph / 2, pw * 0.1, pw / 2, ph / 2, ph * 0.72);
-    cg.addColorStop(0, '#F1F6EE'); cg.addColorStop(1, '#DFE9DC');
-    ctx.fillStyle = cg; ctx.fillRect(0, 0, pw, ph);
-    const topBand = ph * 0.13, botBand = ph * 0.115;
-    const availH = ph - topBand - botBand, availW = pw * 0.9;
-    const ratio = coverBg ? coverBg.width / coverBg.height : 0.75;
-    let drawH = availH, drawW = drawH * ratio;
-    if (drawW > availW) { drawW = availW; drawH = drawW / ratio; }
-    const dx = (pw - drawW) / 2, dy = topBand + (availH - drawH) / 2;
-    if (coverBg) ctx.drawImage(coverBg, dx, dy, drawW, drawH);
-    drawCoverImage(ctx, coupleImg, dx + drawW * 0.223, dy + drawH * 0.22, drawW * 0.554, drawH * 0.562, 'rect', 0.15);
-    ctx.strokeStyle = '#C4A03E'; ctx.lineWidth = 2; ctx.strokeRect(24, 24, pw - 48, ph - 48);
+    fillRichPageBg(ctx, pw, ph, tpl);
+    ctx.strokeStyle = tpl.accent; ctx.lineWidth = 3; ctx.strokeRect(24, 24, pw - 48, ph - 48);
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#174A36'; ctx.font = `700 ${Math.round(pw * 0.052)}px "Cormorant Garamond", serif`;
-    ctx.fillText(COUPLE_FULL_TITLE, pw / 2, ph * 0.082);
-    ctx.fillStyle = '#2B684E'; ctx.font = `italic 600 ${Math.round(pw * 0.032)}px "Cormorant Garamond", serif`;
-    ctx.fillText(ALBUM_SUBTITLE, pw / 2, ph * 0.118);
-    ctx.fillStyle = '#4B6F5C'; ctx.font = `600 ${Math.round(pw * 0.017)}px "Inter", sans-serif`;
-    ctx.fillText(displayDate, pw / 2, ph * 0.922);
-    ctx.fillStyle = '#174A36'; ctx.font = `italic 600 ${Math.round(pw * 0.025)}px "Cormorant Garamond", serif`;
-    ctx.fillText(curatedText, pw / 2, ph * 0.955);
+    ctx.fillStyle = '#143E2D'; ctx.font = `700 ${Math.round(pw * 0.052)}px "Cormorant Garamond", serif`;
+    ctx.fillText(COUPLE_FULL_TITLE, pw / 2, ph * 0.12);
+    if (sub) {
+      ctx.fillStyle = '#255B43'; ctx.font = `italic 600 ${Math.round(pw * 0.034)}px "Cormorant Garamond", serif`;
+      ctx.fillText(sub, pw / 2, ph * 0.168);
+    }
+    const fw = isSquare ? pw * 0.44 : pw * 0.62, fh = fw * (1152 / 864), fx = (pw - fw) / 2, fy = (ph - fh) / 2 + ph * 0.015;
+    if (coverBg) ctx.drawImage(coverBg, fx, fy, fw, fh);
+    drawCoverImage(ctx, coupleImg, fx + fw * 0.223, fy + fh * 0.22, fw * 0.554, fh * 0.562, 'rect', 0.14);
+    if (date) {
+      ctx.fillStyle = '#355E4B'; ctx.font = `600 ${Math.round(pw * 0.017)}px "Inter", sans-serif`;
+      ctx.fillText(date.toUpperCase(), pw / 2, ph * (curated ? 0.885 : 0.92));
+    }
+    if (curated) {
+      ctx.fillStyle = '#143E2D'; ctx.font = `italic 600 ${Math.round(pw * 0.028)}px "Cormorant Garamond", serif`;
+      ctx.fillText(curated, pw / 2, ph * 0.928);
+    }
+    return;
+  }
+
+  if (tpl.id === 'heirloom') {
+    if (coverBg) drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', 0.5);
+    ctx.fillStyle = 'rgba(18,6,10,0.34)'; ctx.fillRect(0, 0, pw, ph);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#FFE8A3'; ctx.font = `700 ${Math.round(pw * 0.052)}px "Cormorant Garamond", serif`;
+    ctx.fillText(COUPLE_FULL_TITLE, pw / 2, ph * 0.21);
+    if (sub) {
+      ctx.fillStyle = '#FCEFC8'; ctx.font = `italic 600 ${Math.round(pw * 0.033)}px "Cormorant Garamond", serif`;
+      ctx.fillText(sub, pw / 2, ph * 0.258);
+    }
+    const ow = isSquare ? pw * 0.37 : pw * 0.44, oh = ow * 1.18, ox = (pw - ow) / 2, oy = ph * 0.32;
+    ctx.save(); ctx.fillStyle = tpl.accent; traceOctagon(ctx, ox - 8, oy - 8, ow + 16, oh + 16, 0.13); ctx.fill(); ctx.restore();
+    drawCoverImage(ctx, coupleImg, ox, oy, ow, oh, 'octagon', 0.15);
+    if (date) {
+      ctx.fillStyle = '#FCEFC8'; ctx.font = `600 ${Math.round(pw * 0.017)}px "Inter", sans-serif`;
+      ctx.fillText(date.toUpperCase(), pw / 2, ph * (curated ? 0.825 : 0.865));
+    }
+    if (curated) {
+      ctx.fillStyle = '#FFE8A3'; ctx.font = `italic 600 ${Math.round(pw * 0.027)}px "Cormorant Garamond", serif`;
+      ctx.fillText(curated, pw / 2, ph * 0.868);
+    }
     return;
   }
 
   if (tpl.id === 'rose') {
     if (coverBg) drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', 0.5);
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#5E1E32'; ctx.font = `700 ${Math.round(pw * 0.048)}px "Cormorant Garamond", serif`;
+    ctx.fillStyle = '#4E1528'; ctx.font = `700 ${Math.round(pw * 0.048)}px "Cormorant Garamond", serif`;
     ctx.fillText(COUPLE_FULL_TITLE, pw / 2, ph * 0.21);
-    ctx.fillStyle = '#9A3F5B'; ctx.font = `italic 600 ${Math.round(pw * 0.032)}px "Cormorant Garamond", serif`;
-    ctx.fillText(ALBUM_SUBTITLE, pw / 2, ph * 0.255);
+    if (sub) {
+      ctx.fillStyle = '#8E3550'; ctx.font = `italic 600 ${Math.round(pw * 0.032)}px "Cormorant Garamond", serif`;
+      ctx.fillText(sub, pw / 2, ph * 0.255);
+    }
     const ow = isSquare ? pw * 0.36 : pw * 0.43, oh = ow * 1.28;
-    ctx.fillStyle = '#C98E63'; ctx.beginPath(); ctx.ellipse(pw / 2, ph * 0.52, ow / 2 + 10, oh / 2 + 10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = tpl.accent; ctx.beginPath(); ctx.ellipse(pw / 2, ph * 0.52, ow / 2 + 10, oh / 2 + 10, 0, 0, Math.PI * 2); ctx.fill();
     drawCoverImage(ctx, coupleImg, pw / 2 - ow / 2, ph * 0.52 - oh / 2, ow, oh, 'oval', 0.15);
-    ctx.fillStyle = '#8E5868'; ctx.font = `600 ${Math.round(pw * 0.0165)}px "Inter", sans-serif`;
-    ctx.fillText(displayDate, pw / 2, ph * 0.825);
-    ctx.fillStyle = '#5E1E32'; ctx.font = `italic 600 ${Math.round(pw * 0.025)}px "Cormorant Garamond", serif`;
-    ctx.fillText(curatedText, pw / 2, ph * 0.865);
+    if (date) {
+      ctx.fillStyle = '#753B4E'; ctx.font = `600 ${Math.round(pw * 0.0165)}px "Inter", sans-serif`;
+      ctx.fillText(date.toUpperCase(), pw / 2, ph * (curated ? 0.825 : 0.865));
+    }
+    if (curated) {
+      ctx.fillStyle = '#4E1528'; ctx.font = `italic 600 ${Math.round(pw * 0.025)}px "Cormorant Garamond", serif`;
+      ctx.fillText(curated, pw / 2, ph * 0.865);
+    }
     return;
   }
 
   // Sunlit Linen Polaroid
   if (coverBg) drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', 0.5);
-  ctx.strokeStyle = '#8E624055'; ctx.lineWidth = 2; ctx.setLineDash([12, 9]);
+  ctx.strokeStyle = '#784E2C66'; ctx.lineWidth = 2.4; ctx.setLineDash([12, 9]);
   ctx.strokeRect(30, 30, pw - 60, ph - 60); ctx.setLineDash([]);
-  ctx.textAlign = 'left'; ctx.fillStyle = '#3B2318';
+  ctx.textAlign = 'left'; ctx.fillStyle = '#331C11';
   ctx.font = `700 ${Math.round(pw * 0.052)}px "Cormorant Garamond", serif`;
-  ctx.fillText('Padmini &', pw * 0.095, ph * 0.2);
-  ctx.fillText('Venkatramana', pw * 0.095, ph * 0.255);
-  ctx.fillStyle = '#8E6240'; ctx.font = `italic 600 ${Math.round(pw * 0.034)}px "Cormorant Garamond", serif`;
-  ctx.fillText(ALBUM_SUBTITLE, pw * 0.095, ph * 0.305);
+  ctx.fillText('Padmini &', pw * 0.095, ph * 0.2); ctx.fillText('Venkatramana', pw * 0.095, ph * 0.255);
+  if (sub) {
+    ctx.fillStyle = '#784E2C'; ctx.font = `italic 600 ${Math.round(pw * 0.034)}px "Cormorant Garamond", serif`;
+    ctx.fillText(sub, pw * 0.095, ph * 0.305);
+  }
   const pSize = isSquare ? pw * 0.42 : pw * 0.5;
   ctx.save(); ctx.translate(pw * 0.67, ph * 0.55); ctx.rotate(-0.04);
   ctx.fillStyle = '#FFFDF8'; ctx.shadowColor = 'rgba(42,24,12,0.28)'; ctx.shadowBlur = 30;
@@ -823,81 +893,71 @@ function renderCoverToCanvas(ctx, pw, ph, tpl, assets, compiledBy, formattedDate
   drawWashiTape(ctx, -pSize / 2 + 28, -pSize / 2 - 14, 108, 26, -0.38);
   drawWashiTape(ctx, pSize / 2 - 28, -pSize / 2 - 14, 108, 26, 0.36);
   ctx.restore();
-  ctx.fillStyle = '#7A5640'; ctx.font = `600 ${Math.round(pw * 0.0165)}px "Inter", sans-serif`;
-  ctx.fillText(displayDate, pw * 0.095, ph * 0.875);
-  ctx.fillStyle = '#3B2318'; ctx.font = `italic 600 ${Math.round(pw * 0.028)}px "Cormorant Garamond", serif`;
-  ctx.fillText(curatedText, pw * 0.095, ph * 0.915);
+  if (date) {
+    ctx.fillStyle = '#5F4130'; ctx.font = `600 ${Math.round(pw * 0.0165)}px "Inter", sans-serif`;
+    ctx.fillText(date.toUpperCase(), pw * 0.095, ph * (curated ? 0.875 : 0.915));
+  }
+  if (curated) {
+    ctx.fillStyle = '#331C11'; ctx.font = `italic 600 ${Math.round(pw * 0.028)}px "Cormorant Garamond", serif`;
+    ctx.fillText(curated, pw * 0.095, ph * 0.915);
+  }
 }
 
-/** Bespoke matching CLOSING BACK COVER for every single one of the 9 themes! */
-function renderClosingToCanvas(ctx, pw, ph, tpl, assets) {
+/** Matching CLOSING BACK COVER for every single theme + custom subtitle support! */
+function renderClosingToCanvas(ctx, pw, ph, tpl, assets, fields) {
   const { coverBg, kolamRound, kolamWhiteRound, kolamWhiteDiamond } = assets;
+  const { sub } = fields;
+
   if (tpl.id === 'gopuram') {
-    const bgGold = ctx.createLinearGradient(0, 0, pw, ph);
-    bgGold.addColorStop(0, '#FBE18D'); bgGold.addColorStop(0.5, '#D49A21'); bgGold.addColorStop(1, '#9E680C');
-    ctx.fillStyle = bgGold; ctx.fillRect(0, 0, pw, ph);
-    ctx.save(); ctx.globalAlpha = 0.32; ctx.filter = 'brightness(1.05) sepia(0.22)';
-    if (coverBg) drawCoverImage(ctx, coverBg, 36, 36, pw - 72, ph - 72, 'rect', 0.45);
+    ctx.save(); ctx.filter = 'sepia(0.24) saturate(1.25) brightness(0.75)';
+    if (coverBg) drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', 0.5);
     ctx.restore();
-    ctx.strokeStyle = '#9A630A'; ctx.lineWidth = 5; ctx.strokeRect(32, 32, pw - 64, ph - 64);
-    ctx.strokeStyle = 'rgba(122,75,6,0.55)'; ctx.lineWidth = 2; ctx.strokeRect(48, 48, pw - 96, ph - 96);
-  } else if (tpl.id === 'kolam') {
-    ctx.fillStyle = '#6F1F16'; ctx.fillRect(0, 0, pw, ph);
-    drawKolamScreened(ctx, kolamWhiteRound, pw * 0.14, (ph - pw * 0.72) / 2, pw * 0.72, 0.24);
-    drawKolamScreened(ctx, kolamWhiteDiamond, 34, 34, pw * 0.16, 0.8);
-    drawKolamScreened(ctx, kolamWhiteDiamond, pw - pw * 0.16 - 34, 34, pw * 0.16, 0.8);
-    drawKolamScreened(ctx, kolamWhiteDiamond, 34, ph - pw * 0.16 - 34, pw * 0.16, 0.8);
-    drawKolamScreened(ctx, kolamWhiteDiamond, pw - pw * 0.16 - 34, ph - pw * 0.16 - 34, pw * 0.16, 0.8);
-    ctx.strokeStyle = 'rgba(255,246,232,0.65)'; ctx.lineWidth = 3; ctx.setLineDash([5, 9]);
-    ctx.strokeRect(24, 24, pw - 48, ph - 48); ctx.setLineDash([]);
-  } else if (tpl.id === 'angavastram') {
-    ctx.fillStyle = '#F7F0DE'; ctx.fillRect(0, 0, pw, ph);
-    drawPaperGrain(ctx, pw, ph, 0.03, true);
-    drawKorvaiBand(ctx, 0, 0, Math.round(pw * 0.11), ph, false, '#7A1833', '#D9A732');
-    drawKorvaiBand(ctx, 0, Math.round(ph * 0.89), pw, Math.round(ph * 0.11), true, '#7A1833', '#D9A732');
-  } else if (tpl.id === 'indigo') {
-    const ng = ctx.createRadialGradient(pw / 2, ph / 2, 40, pw / 2, ph / 2, ph * 0.8);
-    ng.addColorStop(0, '#1D3976'); ng.addColorStop(1, '#08132B');
-    ctx.fillStyle = ng; ctx.fillRect(0, 0, pw, ph);
-    ctx.strokeStyle = '#E8C563'; ctx.lineWidth = 3; ctx.strokeRect(26, 26, pw - 52, ph - 52);
-    [[0.15, 0.18, 14], [0.85, 0.18, 14], [0.15, 0.82, 14], [0.85, 0.82, 14]].forEach(([x, y, r]) => drawStar4(ctx, pw * x, ph * y, r, '#F5D67B'));
+    const ov = ctx.createRadialGradient(pw / 2, ph / 2, 40, pw / 2, ph / 2, ph * 0.72);
+    ov.addColorStop(0, 'rgba(138,88,12,0.58)'); ov.addColorStop(1, 'rgba(54,28,4,0.82)');
+    ctx.fillStyle = ov; ctx.fillRect(0, 0, pw, ph);
+    ctx.strokeStyle = '#FCE392'; ctx.lineWidth = 5; ctx.strokeRect(24, 24, pw - 48, ph - 48);
+    ctx.strokeStyle = 'rgba(255,242,192,0.5)'; ctx.lineWidth = 2; ctx.strokeRect(38, 38, pw - 76, ph - 76);
   } else if (tpl.id === 'peacock' || tpl.id === 'heirloom') {
     if (coverBg) drawCoverImage(ctx, coverBg, 0, 0, pw, ph, 'rect', 0.45);
-    ctx.fillStyle = tpl.id === 'peacock' ? 'rgba(4,40,44,0.62)' : 'rgba(38,6,14,0.58)';
+    ctx.fillStyle = tpl.id === 'peacock' ? 'rgba(4,40,44,0.68)' : 'rgba(38,6,14,0.66)';
     ctx.fillRect(0, 0, pw, ph);
-    if (tpl.id === 'peacock') { drawPeacockFeather(ctx, pw * 0.15, ph * 0.15, -0.78, 1.2); drawPeacockFeather(ctx, pw * 0.85, ph * 0.15, 0.78, 1.2); }
+    ctx.strokeStyle = tpl.accent; ctx.lineWidth = 4; ctx.strokeRect(26, 26, pw - 52, ph - 52);
+    if (tpl.id === 'peacock') { drawPeacockFeather(ctx, pw * 0.14, ph * 0.15, -0.78, 1.2); drawPeacockFeather(ctx, pw * 0.86, ph * 0.15, 0.78, 1.2); }
   } else {
-    ctx.fillStyle = tpl.bg; ctx.fillRect(0, 0, pw, ph);
-    drawPaperGrain(ctx, pw, ph, 0.025, tpl.id === 'polaroid');
+    fillRichPageBg(ctx, pw, ph, tpl);
     drawInteriorThemeBorder(ctx, pw, ph, tpl, kolamRound, null, kolamWhiteRound, kolamWhiteDiamond);
   }
-  const endInk = tpl.id === 'gopuram' ? '#4A2504' : tpl.isDarkCover ? '#FFF0B8' : tpl.ink;
-  if (tpl.id === 'kolam') {
-    drawKolamScreened(ctx, kolamWhiteRound, (pw - 168) / 2, ph * 0.24, 168, 0.94);
+
+  const endInk = tpl.id === 'gopuram' || tpl.id === 'peacock' || tpl.id === 'heirloom' ? '#FFF2BE' : tpl.ink;
+  const cx = tpl.id === 'angavastram' ? pw * 0.545 : pw / 2;
+  if (tpl.id === 'kolam' && tpl.isDarkPage) {
+    drawKolamScreened(ctx, kolamWhiteRound, cx - 84, ph * 0.24, 168, 0.94);
   } else if (kolamRound) {
     const ks = Math.min(pw, ph) * 0.22;
-    ctx.drawImage(kolamRound, (pw - ks) / 2, ph * 0.22, ks, ks);
+    ctx.drawImage(kolamRound, cx - ks / 2, ph * 0.22, ks, ks);
   }
   ctx.save();
-  if (tpl.id === 'kolam') { ctx.shadowColor = 'rgba(42,8,4,0.85)'; ctx.shadowBlur = 12; }
-  ctx.textAlign = 'center';
-  ctx.fillStyle = endInk;
+  if (tpl.isDarkPage || tpl.id === 'gopuram') { ctx.shadowColor = 'rgba(20,8,4,0.85)'; ctx.shadowBlur = 12; }
+  ctx.textAlign = 'center'; ctx.fillStyle = endInk;
   ctx.font = `700 ${Math.round(pw * 0.056)}px "Noto Serif Tamil", "Cormorant Garamond", serif`;
-  ctx.fillText('வாழ்க வளமுடன்', pw / 2, ph * 0.56);
+  ctx.fillText('வாழ்க வளமுடன்', cx, ph * 0.56);
   ctx.font = `600 ${Math.round(pw * 0.038)}px "Cormorant Garamond", serif`;
-  ctx.fillText(COUPLE_FULL_TITLE, pw / 2, ph * 0.635);
-  ctx.font = `italic 500 ${Math.round(pw * 0.028)}px "Cormorant Garamond", serif`;
-  ctx.fillText(ALBUM_SUBTITLE, pw / 2, ph * 0.688);
+  ctx.fillText(COUPLE_FULL_TITLE, cx, ph * 0.635);
+  if (sub) {
+    ctx.font = `italic 500 ${Math.round(pw * 0.028)}px "Cormorant Garamond", serif`;
+    ctx.fillText(sub, cx, ph * 0.688);
+  }
   ctx.restore();
 }
 
 export async function buildWeddingAlbumFile({
-  photos, templateId = 'gopuram', paletteId = null, format = 'square',
-  compiledBy = 'Guest', lang = 'en', formattedDate = '', dedicationText = '', onProgress,
+  photos, templateId = 'gopuram', paletteId = 'default', pageBgId = 'default', frameStyle = 'default',
+  format = 'square', compiledBy = 'Guest', subtitle, dateText, curatedFor, lang = 'en', formattedDate = '', dedicationText = '', onProgress,
 }) {
   await ensureLanguageFontLoaded(lang);
   const { jsPDF } = await import('jspdf');
-  const tpl = resolvePalette(templateId, paletteId);
+  const tpl = resolvePalette(templateId, paletteId, pageBgId, frameStyle);
+  const fields = resolveTextFields({ subtitle, dateText, curatedFor, guestName: compiledBy, formattedDate });
   const isSquare = format !== 'a4';
   const pw = isSquare ? 1200 : 1240;
   const ph = isSquare ? 1200 : 1754;
@@ -917,28 +977,38 @@ export async function buildWeddingAlbumFile({
   ]);
   const assets = { coupleImg, coverBg, kolamRound, kolamDiamond, kolamWhiteRound, kolamWhiteDiamond };
 
-  renderCoverToCanvas(ctx, pw, ph, tpl, assets, compiledBy, formattedDate, isSquare);
+  renderCoverToCanvas(ctx, pw, ph, tpl, assets, fields, isSquare);
   pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, pw, ph);
   onProgress?.(10);
 
-  // Dedication page matching theme
-  ctx.fillStyle = tpl.bg; ctx.fillRect(0, 0, pw, ph);
-  drawPaperGrain(ctx, pw, ph, 0.025, tpl.id === 'polaroid');
+  // Rich theme-matched Dedication page
+  fillRichPageBg(ctx, pw, ph, tpl);
   drawInteriorThemeBorder(ctx, pw, ph, tpl, kolamRound, kolamDiamond, kolamWhiteRound, kolamWhiteDiamond);
-  if (kolamDiamond) { const ks = Math.min(pw, ph) * 0.22; ctx.drawImage(kolamDiamond, (pw - ks) / 2, ph * 0.16, ks, ks); }
+  const dcx = tpl.id === 'angavastram' ? pw * 0.545 : pw / 2;
+  if (tpl.id === 'kolam' && tpl.isDarkPage && kolamWhiteDiamond) {
+    drawKolamScreened(ctx, kolamWhiteDiamond, dcx - Math.min(pw, ph) * 0.11, ph * 0.16, Math.min(pw, ph) * 0.22, 0.9);
+  } else if (kolamDiamond) {
+    const ks = Math.min(pw, ph) * 0.22;
+    ctx.drawImage(kolamDiamond, dcx - ks / 2, ph * 0.16, ks, ks);
+  }
   ctx.textAlign = 'center';
-  ctx.fillStyle = tpl.border;
-  ctx.font = `700 ${Math.round(pw * 0.019)}px "Inter", sans-serif`;
-  ctx.fillText(`CURATED FOR ${(compiledBy || 'Guest').toUpperCase()}`, pw / 2, ph * 0.45);
+  if (fields.curated) {
+    ctx.fillStyle = tpl.accent;
+    ctx.font = `700 ${Math.round(pw * 0.019)}px "Inter", sans-serif`;
+    ctx.fillText(fields.curated.toUpperCase(), dcx, ph * 0.45);
+  }
   ctx.fillStyle = tpl.ink; ctx.font = `italic 600 ${Math.round(pw * 0.033)}px "Cormorant Garamond", serif`;
-  const words = (dedicationText || `Every photograph here holds a cherished moment from ${COUPLE_FULL_TITLE}'s ${ALBUM_SUBTITLE}.`).split(' ');
+  const defaultDed = fields.sub
+    ? `Every photograph here holds a cherished moment from ${COUPLE_FULL_TITLE}'s ${fields.sub}.`
+    : `Every photograph here holds a cherished moment from ${COUPLE_FULL_TITLE}'s celebration.`;
+  const words = (dedicationText || defaultDed).split(' ');
   let line = '', ty = ph * 0.525;
   for (const w of words) {
     const test = line ? `${line} ${w}` : w;
-    if (ctx.measureText(test).width > pw * 0.66) { ctx.fillText(line, pw / 2, ty); line = w; ty += isSquare ? 46 : 54; }
+    if (ctx.measureText(test).width > pw * 0.64) { ctx.fillText(line, dcx, ty); line = w; ty += isSquare ? 46 : 54; }
     else line = test;
   }
-  if (line) ctx.fillText(line, pw / 2, ty);
+  if (line) ctx.fillText(line, dcx, ty);
   drawPageFooter(ctx, pw, ph, tpl, 2, isSquare);
   pdf.addPage([pw, ph], 'portrait'); pdf.addImage(canvas.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, pw, ph);
 
@@ -946,54 +1016,55 @@ export async function buildWeddingAlbumFile({
   let pageNum = 3;
   for (let sIdx = 0; sIdx < spreads.length; sIdx++) {
     const { layout, items } = spreads[sIdx];
-    ctx.fillStyle = tpl.bg; ctx.fillRect(0, 0, pw, ph);
-    drawPaperGrain(ctx, pw, ph, 0.022, tpl.id === 'polaroid');
+    fillRichPageBg(ctx, pw, ph, tpl);
     drawInteriorThemeBorder(ctx, pw, ph, tpl, kolamRound, kolamDiamond, kolamWhiteRound, kolamWhiteDiamond);
-    drawPageHeader(ctx, pw, ph, tpl, isSquare);
+    drawPageHeader(ctx, pw, ph, tpl, isSquare, fields.sub);
     const imgs = await Promise.all(items.map((p) => loadImageSafe((p.fileId && b64Map[p.fileId]) || p.thumbUrl || p.url)));
-    const padL = tpl.id === 'angavastram' ? pw * 0.11 : pw * 0.09;
-    const padR = pw * 0.09;
-    const topY = ph * (tpl.id === 'kolam' ? (isSquare ? 0.165 : 0.145) : (isSquare ? 0.145 : 0.115));
-    const botPad = ph * (tpl.id === 'kolam' ? (isSquare ? 0.14 : 0.12) : (isSquare ? 0.115 : 0.095));
+    const padL = tpl.id === 'angavastram' ? pw * 0.145 : pw * 0.088;
+    const padR = pw * 0.088;
+    const topY = ph * (isSquare ? 0.135 : 0.11);
+    const botPad = ph * (tpl.id === 'angavastram' ? (isSquare ? 0.155 : 0.14) : (isSquare ? 0.11 : 0.095));
     const availW = pw - padL - padR, availH = ph - topY - botPad;
+    const isPol = tpl.frameMode === 'polaroid';
     if (layout === 'single') {
       const bw = availW * 0.88, bh = availH * 0.86;
-      drawFramedPhotoSlot(ctx, imgs[0], padL + (availW - bw) / 2, topY + (availH - bh) / 2, bw, bh, tpl, tpl.id === 'polaroid' ? -0.015 : 0);
+      drawFramedPhotoSlot(ctx, imgs[0], padL + (availW - bw) / 2, topY + (availH - bh) / 2, bw, bh, tpl, isPol ? -0.015 : 0);
     } else if (layout === 'pair') {
       if (isSquare) {
         const gap = 42, bw = (availW - gap) / 2, bh = availH * 0.82, by = topY + (availH - bh) / 2;
-        items.forEach((_, idx) => drawFramedPhotoSlot(ctx, imgs[idx], padL + idx * (bw + gap), by, bw, bh, tpl, tpl.id === 'polaroid' ? (idx === 0 ? -0.02 : 0.02) : 0));
+        items.forEach((_, idx) => drawFramedPhotoSlot(ctx, imgs[idx], padL + idx * (bw + gap), by, bw, bh, tpl, isPol ? (idx === 0 ? -0.02 : 0.02) : 0));
       } else {
         const gap = 48, bw = availW * 0.92, bx = padL + (availW - bw) / 2, bh = (availH - gap) / 2;
-        items.forEach((_, idx) => drawFramedPhotoSlot(ctx, imgs[idx], bx, topY + idx * (bh + gap), bw, bh, tpl, tpl.id === 'polaroid' ? (idx === 0 ? -0.015 : 0.015) : 0));
+        items.forEach((_, idx) => drawFramedPhotoSlot(ctx, imgs[idx], bx, topY + idx * (bh + gap), bw, bh, tpl, isPol ? (idx === 0 ? -0.015 : 0.015) : 0));
       }
     } else if (layout === 'trio') {
       const gap = 40, heroH = availH * 0.49;
       drawFramedPhotoSlot(ctx, imgs[0], padL, topY, availW, heroH, tpl, 0);
       const smW = (availW - gap) / 2, smH = availH - heroH - gap, smY = topY + heroH + gap;
-      drawFramedPhotoSlot(ctx, imgs[1], padL, smY, smW, smH, tpl, tpl.id === 'polaroid' ? -0.018 : 0);
-      drawFramedPhotoSlot(ctx, imgs[2], padL + smW + gap, smY, smW, smH, tpl, tpl.id === 'polaroid' ? 0.018 : 0);
+      drawFramedPhotoSlot(ctx, imgs[1], padL, smY, smW, smH, tpl, isPol ? -0.018 : 0);
+      drawFramedPhotoSlot(ctx, imgs[2], padL + smW + gap, smY, smW, smH, tpl, isPol ? 0.018 : 0);
     } else {
       const gap = 40, cw = (availW - gap) / 2, ch = (availH - gap) / 2;
-      items.forEach((_, idx) => drawFramedPhotoSlot(ctx, imgs[idx], padL + (idx % 2) * (cw + gap), topY + Math.floor(idx / 2) * (ch + gap), cw, ch, tpl, tpl.id === 'polaroid' ? (idx % 2 === 0 ? -0.015 : 0.015) : 0));
+      items.forEach((_, idx) => drawFramedPhotoSlot(ctx, imgs[idx], padL + (idx % 2) * (cw + gap), topY + Math.floor(idx / 2) * (ch + gap), cw, ch, tpl, isPol ? (idx % 2 === 0 ? -0.015 : 0.015) : 0));
     }
     drawPageFooter(ctx, pw, ph, tpl, pageNum++, isSquare);
     pdf.addPage([pw, ph], 'portrait'); pdf.addImage(canvas.toDataURL('image/jpeg', 0.89), 'JPEG', 0, 0, pw, ph);
     onProgress?.(Math.min(92, Math.round(14 + ((sIdx + 1) / Math.max(1, spreads.length)) * 78)));
   }
 
-  renderClosingToCanvas(ctx, pw, ph, tpl, assets);
+  renderClosingToCanvas(ctx, pw, ph, tpl, assets, fields);
   pdf.addPage([pw, ph], 'portrait'); pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, pw, ph);
   onProgress?.(100);
-  const safeName = (compiledBy || 'Guest').replace(/[^a-zA-Z0-9]+/g, '-');
+  const safeName = (fields.curated || compiledBy || 'Guest').replace(/[^a-zA-Z0-9]+/g, '-');
   return { blob: pdf.output('blob'), fileName: `${CONFIG.couplePdfPrefix}-${templateId}-${format}-${safeName}.pdf`, type: 'pdf' };
 }
 
 export async function buildWeddingFlipbookHtml({
-  photos, templateId = 'gopuram', paletteId = null, format = 'square',
-  compiledBy = 'Guest', formattedDate = '', onProgress,
+  photos, templateId = 'gopuram', paletteId = 'default', pageBgId = 'default', frameStyle = 'default',
+  format = 'square', compiledBy = 'Guest', subtitle, dateText, curatedFor, formattedDate = '', onProgress,
 }) {
-  const tpl = resolvePalette(templateId, paletteId);
+  const tpl = resolvePalette(templateId, paletteId, pageBgId, frameStyle);
+  const fields = resolveTextFields({ subtitle, dateText, curatedFor, guestName: compiledBy, formattedDate });
   const spreads = planSmartSpreads(photos);
   const isSquare = format !== 'a4';
   onProgress?.(25);
@@ -1003,89 +1074,90 @@ export async function buildWeddingFlipbookHtml({
   const kWhiteRound = `${origin}/opening/parts/kolam-round-white.webp`;
   const kWhiteDiamond = `${origin}/opening/parts/kolam-diamond-white.webp`;
   const kGoldRound = `${origin}/opening/parts/kolam-round-gold.webp`;
-  const dateStr = formattedDate || 'Wednesday, 20 January 2027';
+
+  const subHtml = fields.sub ? `<p class="sub">${fields.sub}</p>` : '';
+  const metaHtml = [fields.date, fields.curated ? `<em>${fields.curated}</em>` : ''].filter(Boolean).join('<br/>');
+  const headTxt = fields.sub ? `${COUPLE_FULL_TITLE} · ${fields.sub}` : COUPLE_FULL_TITLE;
 
   const coverHtml = tpl.id === 'gopuram'
     ? `<section class="page cover cover-gopuram">
-        <div class="gp-frame">
-          <div class="gp-vista"><img src="${coverSrc}" alt=""/><div class="gp-top"><h1 class="ttl">${COUPLE_FULL_TITLE}</h1><p class="sub">${ALBUM_SUBTITLE}</p></div></div>
-          <div class="gp-plinth"><div class="gp-arch"><img src="${coupleSrc}" alt=""/></div><div class="gp-meta"><div class="gp-date">${dateStr}</div><div class="gp-bar"></div><div class="gp-cur">Curated for ${compiledBy}</div></div></div>
+        <div class="gp-in">
+          <div class="gp-top"><h1 class="ttl">${COUPLE_FULL_TITLE}</h1>${subHtml}</div>
+          <img class="gp-couple" src="${coupleSrc}" alt=""/>
+          ${metaHtml ? `<p class="meta">${metaHtml}</p>` : ''}
         </div>
       </section>`
     : tpl.id === 'indigo' || tpl.id === 'polaroid'
     ? `<section class="page cover cover-${tpl.id}">
         <div class="split-wrap">
           ${tpl.id === 'indigo'
-            ? `<div class="split-port"><img src="${coupleSrc}" alt=""/></div><div class="split-text"><h1 class="ttl">Padmini &amp;<br/>Venkatramana</h1><p class="sub">${ALBUM_SUBTITLE}</p><div class="split-bar"></div><p class="meta">${dateStr}<br/><em>Curated for ${compiledBy}</em></p></div>`
-            : `<div class="split-text"><h1 class="ttl">Padmini &amp;<br/>Venkatramana</h1><p class="sub">${ALBUM_SUBTITLE}</p><div class="split-bar"></div><p class="meta">${dateStr}<br/><em>Curated for ${compiledBy}</em></p></div><div class="polaroid-card"><img src="${coupleSrc}" alt=""/></div>`}
+            ? `<div class="split-port"><img src="${coupleSrc}" alt=""/></div><div class="split-text"><h1 class="ttl">Padmini &amp;<br/>Venkatramana</h1>${subHtml}<div class="split-bar"></div>${metaHtml ? `<p class="meta">${metaHtml}</p>` : ''}</div>`
+            : `<div class="split-text"><h1 class="ttl">Padmini &amp;<br/>Venkatramana</h1>${subHtml}<div class="split-bar"></div>${metaHtml ? `<p class="meta">${metaHtml}</p>` : ''}</div><div class="polaroid-card"><img src="${coupleSrc}" alt=""/></div>`}
         </div>
       </section>`
     : `<section class="page cover cover-${tpl.id}">
         ${tpl.id === 'kolam' ? `<img class="k-bg" src="${kWhiteRound}" alt=""/><img class="k-c tl" src="${kWhiteDiamond}" alt=""/><img class="k-c tr" src="${kWhiteDiamond}" alt=""/><img class="k-c bl" src="${kWhiteDiamond}" alt=""/><img class="k-c br" src="${kWhiteDiamond}" alt=""/>` : ''}
         ${tpl.id === 'angavastram' ? `<div class="kv-l"></div><div class="kv-b"></div>` : ''}
         <div class="cover-inner">
-          <h1 class="ttl">${COUPLE_FULL_TITLE}</h1>
-          <p class="sub">${ALBUM_SUBTITLE}</p>
+          <h1 class="ttl">${COUPLE_FULL_TITLE}</h1>${subHtml}
           <div class="pframe pf-${tpl.id}">${tpl.id === 'mallipoo' ? `<img class="garland" src="${coverSrc}" alt=""/><img class="m-inner" src="${coupleSrc}" alt=""/>` : `<img src="${coupleSrc}" alt=""/>`}</div>
-          <p class="meta">${dateStr}<br/><em>Curated for ${compiledBy}</em></p>
+          ${metaHtml ? `<p class="meta">${metaHtml}</p>` : ''}
         </div>
       </section>`;
 
   const pages = [
     coverHtml,
-    ...spreads.map((sp, idx) => `<section class="page spread tpl-${tpl.id}">${tpl.id === 'kolam' ? `<div class="k-band top"><img src="${kWhiteDiamond}" alt=""/><img src="${kWhiteRound}" alt=""/><img src="${kWhiteDiamond}" alt=""/></div><div class="k-band bot"><img src="${kWhiteDiamond}" alt=""/><img src="${kWhiteRound}" alt=""/><img src="${kWhiteDiamond}" alt=""/></div>` : ''}${tpl.id === 'angavastram' ? '<div class="kv-strip"></div>' : ''}<div class="frame"><div class="head">${COUPLE_FULL_TITLE} · ${ALBUM_SUBTITLE}</div><div class="grid ${sp.layout} ${isSquare ? 'sq' : 'a4'}">${sp.items.map((p) => `<figure><img src="${p.url || p.thumbUrl}" alt=""/></figure>`).join('')}</div><div class="foot">— ${String(idx + 2).padStart(2, '0')} —</div></div></section>`),
-    `<section class="page closing tpl-${tpl.id}">${tpl.id === 'kolam' ? `<img class="k-bg" src="${kWhiteRound}" alt=""/>` : ''}${tpl.id === 'angavastram' ? `<div class="kv-l"></div><div class="kv-b"></div>` : ''}<div class="close-inner"><img class="kolam ${tpl.id === 'kolam' ? 'scr' : ''}" src="${tpl.id === 'kolam' ? kWhiteRound : kGoldRound}" alt=""/><h2>வாழ்க வளமுடன்</h2><p>${COUPLE_FULL_TITLE}</p><em>${ALBUM_SUBTITLE}</em></div></section>`,
+    ...spreads.map((sp, idx) => `<section class="page spread tpl-${tpl.id}">${tpl.id === 'kolam' && tpl.isDarkPage ? `<img class="k-bg" src="${kWhiteRound}" alt=""/>` : ''}${tpl.id === 'angavastram' ? `<div class="kv-l"></div><div class="kv-b"></div>` : ''}<div class="frame"><div class="head">${headTxt}</div><div class="grid ${sp.layout} ${isSquare ? 'sq' : 'a4'} fm-${tpl.frameMode}">${sp.items.map((p) => `<figure><img src="${p.url || p.thumbUrl}" alt=""/></figure>`).join('')}</div><div class="foot">— ${String(idx + 2).padStart(2, '0')} —</div></div></section>`),
+    `<section class="page closing tpl-${tpl.id}">${tpl.id === 'kolam' && tpl.isDarkPage ? `<img class="k-bg" src="${kWhiteRound}" alt=""/>` : ''}${tpl.id === 'angavastram' ? `<div class="kv-l"></div><div class="kv-b"></div>` : ''}<div class="close-inner"><img class="kolam ${tpl.id === 'kolam' && tpl.isDarkPage ? 'scr' : ''}" src="${tpl.id === 'kolam' && tpl.isDarkPage ? kWhiteRound : kGoldRound}" alt=""/><h2>வாழ்க வளமுடன்</h2><p>${COUPLE_FULL_TITLE}</p>${fields.sub ? `<em>${fields.sub}</em>` : ''}</div></section>`,
   ];
   onProgress?.(90);
   const sizeCss = isSquare ? 'min(90vw,620px);height:min(82vh,620px)' : 'min(88vw,540px);height:min(82vh,760px)';
-  const html = `<!doctype html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>${COUPLE_FULL_TITLE} — ${ALBUM_SUBTITLE}</title>
+  const html = `<!doctype html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>${COUPLE_FULL_TITLE}${fields.sub ? ` — ${fields.sub}` : ''}</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#1A0D10;font-family:Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:16px}
 .book{position:relative;width:${sizeCss};perspective:1800px}
-.page{position:absolute;inset:0;background:${tpl.bg};color:${tpl.ink};border:3px solid ${tpl.accent};border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);transition:all .45s;opacity:0;pointer-events:none;transform:rotateY(-14deg) scale(.97)}
+.page{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,${tpl.bg} 0%,${tpl.bgEnd || tpl.bg} 100%);color:${tpl.ink};border:3px solid ${tpl.accent};border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);transition:all .45s;opacity:0;pointer-events:none;transform:rotateY(-14deg) scale(.97)}
 .page.active{opacity:1;pointer-events:auto;transform:none}
-.cover{background:${tpl.coverColor};color:${tpl.coverInk};background-size:cover;background-position:center}
-.cover-gopuram{background:linear-gradient(155deg,#FCE392 0%,#D49A21 50%,#9E680C 100%);padding:4.5%}
-.gp-frame{height:100%;display:flex;flex-direction:column;border:2px solid #9A630A;overflow:hidden}
-.gp-vista{position:relative;height:66%;overflow:hidden}.gp-vista img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;filter:brightness(1.08) saturate(1.25) sepia(.16)}
-.gp-top{position:absolute;inset:0 0 auto 0;padding:5% 4% 12%;background:linear-gradient(180deg,rgba(82,42,6,.72) 0%,rgba(222,166,46,0) 100%);text-align:center;color:#FFF2BE;text-shadow:0 2px 10px rgba(42,18,2,.9)}
-.gp-plinth{flex:1;background:linear-gradient(135deg,#FFF2C6 0%,#F5D57C 52%,#E2B448 100%);border-top:2px solid #9A630A;display:flex;align-items:center;gap:6%;padding:0 7%}
-.gp-arch{height:76%;aspect-ratio:3/3.65;border:3px solid #9A630A;border-radius:999px 999px 4px 4px;overflow:hidden;box-shadow:0 8px 20px rgba(72,38,4,.32)}.gp-arch img{width:100%;height:100%;object-fit:cover;object-position:top}
-.gp-meta{text-align:left;color:#4A2504}.gp-date{font-family:sans-serif;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6E3E04}.gp-bar{width:46px;height:2px;background:#9A630A;margin:6px 0}.gp-cur{font-style:italic;font-weight:600;font-size:1rem}
-.cover-peacock{background-image:linear-gradient(rgba(3,30,36,.35),rgba(3,30,36,.42)),url('${coverSrc}')}
-.cover-heirloom{background-image:linear-gradient(rgba(16,6,8,.28),rgba(16,6,8,.42)),url('${coverSrc}')}
-.cover-rose{background-image:url('${coverSrc}')}
-.cover-polaroid{background-image:url('${coverSrc}')}
-.cover-kolam,.closing.tpl-kolam{background:radial-gradient(ellipse,#8A281E 0%,#58160F 100%);color:#FFF8EB;border-color:#FFF6E8}
-.cover-indigo,.closing.tpl-indigo{background:radial-gradient(ellipse,#1D3976 0%,#08132B 100%);color:#F5D67B;border-color:#E8C563}
-.cover-angavastram,.closing.tpl-angavastram{background:repeating-linear-gradient(0deg,rgba(168,136,88,.06) 0 1px,transparent 1px 4px),linear-gradient(135deg,#FDF8EC 0%,#F5EBCE 55%,#EDE0BC 100%);color:#6E132C}
-.kv-l{position:absolute;inset:0 auto 0 0;width:12%;background:linear-gradient(90deg,#7A1833 0%,#7A1833 46%,#D9A732 46%,#D9A732 54%,#7A1833 54%);border-right:4px solid #D9A732}
-.kv-b{position:absolute;inset:auto 0 0 0;height:12%;background:linear-gradient(180deg,#7A1833 0%,#7A1833 46%,#D9A732 46%,#D9A732 54%,#7A1833 54%);border-top:4px solid #D9A732}
-.kv-strip{position:absolute;inset:0 auto 0 0;width:22px;background:linear-gradient(90deg,#7A1833 0%,#7A1833 45%,#D9A732 45%,#D9A732 55%,#7A1833 55%);border-right:3px solid #D9A732}
-.k-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:76%;opacity:.26;mix-blend-mode:screen;pointer-events:none;filter:brightness(1.5)}
-.k-c{position:absolute;width:14%;mix-blend-mode:screen;opacity:.8;pointer-events:none;filter:brightness(1.7) contrast(1.4)}.k-c.tl{top:4%;left:4%}.k-c.tr{top:4%;right:4%}.k-c.bl{bottom:4%;left:4%}.k-c.br{bottom:4%;right:4%}
-.k-band{position:absolute;inset-inline:0;height:30px;background:#6F1F16;display:flex;align-items:center;justify-content:space-between;padding:0 16px;isolation:isolate;z-index:2}.k-band.top{top:0;border-bottom:1px dashed rgba(255,246,232,.65)}.k-band.bot{bottom:0;border-top:1px dashed rgba(255,246,232,.65)}.k-band img{width:22px;height:22px;object-fit:contain;mix-blend-mode:screen;filter:brightness(1.85) contrast(1.6)}
-.cover-inner,.close-inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9% 10%;text-align:center}
-.cover-angavastram .cover-inner{padding:8% 8% 18% 18%}
+.cover{background-size:cover;background-position:center;color:${tpl.coverInk}}
+.cover-gopuram{background:linear-gradient(180deg,rgba(66,24,6,.72) 0%,rgba(66,24,6,0) 32%,rgba(42,18,2,0) 70%,rgba(42,18,2,.82) 100%),url('${coverSrc}') center/cover;border-color:#FCE392}
+.gp-in{position:relative;height:100%;margin:12px;border:1.5px solid rgba(255,242,192,.7);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6% 5% 5%;text-align:center}
+.gp-top{color:#FFEFA8;text-shadow:0 2px 12px rgba(38,14,2,.95)}.gp-couple{height:58%;max-width:72%;object-fit:contain;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 72% 84% at 50% 54%,#000 62%,transparent 98%);mask-image:radial-gradient(ellipse 72% 84% at 50% 54%,#000 62%,transparent 98%)}
+.cover-peacock{background-image:linear-gradient(rgba(3,30,36,.34),rgba(3,30,36,.42)),url('${coverSrc}')}
+.cover-heirloom{background-image:linear-gradient(rgba(18,6,10,.34),rgba(18,6,10,.42)),url('${coverSrc}')}
+.cover-rose{background-image:url('${coverSrc}')}.cover-polaroid{background-image:url('${coverSrc}')}
+.cover-kolam{background:radial-gradient(ellipse,#8A281E 0%,#58160F 100%);color:#FFF8EB;border-color:#FFF6E8}
+.cover-indigo{background:radial-gradient(ellipse,#1D3976 0%,#08132B 100%);color:#F5D67B;border-color:#E8C563}
+.cover-angavastram{background:linear-gradient(135deg,#E9D8B4 0%,#D8C090 100%);color:#5D0E24}
+.cover-mallipoo{background:radial-gradient(circle,#CEE0CD 0%,#B2C8B2 100%);color:#143E2D}
+.kv-l{position:absolute;inset:0 auto 0 0;width:9%;background:linear-gradient(90deg,#74142E 0%,#74142E 44%,#DCA730 44%,#DCA730 56%,#74142E 56%);border-right:4px solid #DCA730;z-index:1}
+.kv-b{position:absolute;inset:auto 0 0 0;height:9%;background:linear-gradient(180deg,#74142E 0%,#74142E 44%,#DCA730 44%,#DCA730 56%,#74142E 56%);border-top:4px solid #DCA730;z-index:1}
+.k-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:74%;opacity:.22;mix-blend-mode:screen;pointer-events:none;filter:brightness(1.5)}
+.k-c{position:absolute;width:13%;mix-blend-mode:screen;opacity:.82;pointer-events:none;filter:brightness(1.7) contrast(1.4)}.k-c.tl{top:4%;left:4%}.k-c.tr{top:4%;right:4%}.k-c.bl{bottom:4%;left:4%}.k-c.br{bottom:4%;right:4%}
+.cover-inner,.close-inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8% 10%;text-align:center}
+.cover-angavastram .cover-inner{padding:7% 7% 14% 14%}
 .split-wrap{position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:space-between;gap:6%;padding:9%}.split-port{width:46%;aspect-ratio:3/4;border:3px solid #E8C563;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.4)}.split-port img{width:100%;height:100%;object-fit:cover;object-position:top}.split-text{flex:1;text-align:left}.split-bar{width:48px;height:2px;background:#C9953B;margin:10px 0}.polaroid-card{width:46%;background:#FFFDF8;padding:12px 12px 34px;transform:rotate(-3deg);box-shadow:0 14px 30px rgba(42,24,12,.28)}.polaroid-card img{width:100%;aspect-ratio:1/1.08;object-fit:cover;object-position:top;display:block}
 .close-inner{justify-content:center;gap:10px}
 .ttl{margin:0;font-size:clamp(1.2rem,3vw,1.8rem)}.sub{margin:2px 0;font-style:italic;opacity:.92}
 .pframe{position:relative;width:44%;aspect-ratio:3/3.6;border:4px solid ${tpl.accent};overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.3)}.pframe img{width:100%;height:100%;object-fit:cover;object-position:top}
-.pf-kolam{aspect-ratio:1/1;border-radius:999px;border-color:#FFF8EB}.pf-rose{border-radius:999px;border-color:#C98E63}.pf-peacock{border-radius:999px 999px 6px 6px;border-color:#E8C35D}.pf-mallipoo{border:0;width:54%;aspect-ratio:3/4;background:transparent}.pf-mallipoo .garland{object-fit:contain}.pf-mallipoo .m-inner{position:absolute;left:22.3%;top:22%;width:55.4%;height:56.2%;object-fit:cover;object-position:top}
+.pf-kolam{aspect-ratio:1/1;border-radius:999px;border-color:#FFF8EB}.pf-rose{border-radius:999px;border-color:#A86B4D}.pf-peacock{border-radius:999px 999px 6px 6px;border-color:#E5BF56}.pf-mallipoo{border:0;width:54%;aspect-ratio:3/4;background:transparent}.pf-mallipoo .garland{object-fit:contain}.pf-mallipoo .m-inner{position:absolute;left:22.3%;top:22%;width:55.4%;height:56.2%;object-fit:cover;object-position:top}.pf-angavastram{border:0;box-shadow:none;width:56%;aspect-ratio:4/5}.pf-angavastram img{object-fit:contain;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 72% 84% at 50% 54%,#000 62%,transparent 98%);mask-image:radial-gradient(ellipse 72% 84% at 50% 54%,#000 62%,transparent 98%)}
 .meta{font-size:.75rem;margin:0;letter-spacing:.08em}
-.frame{height:calc(100% - 28px);margin:14px;border:2px solid ${tpl.accent};padding:14px;display:flex;flex-direction:column}
-.tpl-kolam .frame{height:calc(100% - 76px);margin:38px 14px;border-style:dashed;border-color:#6F1F1688}
-.tpl-angavastram .frame{margin-left:32px}
+.frame{position:relative;z-index:2;height:calc(100% - 28px);margin:14px;border:2px solid ${tpl.accent};padding:14px;display:flex;flex-direction:column}
+.tpl-kolam .frame{border-style:dashed}.tpl-angavastram .frame{height:calc(100% - 72px);margin:14px 14px 58px 60px}
 .head,.foot{text-align:center;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:${tpl.subInk};margin:4px 0}
 .grid{flex:1;display:grid;gap:10px;min-height:0}.grid.pair.sq,.grid.quad{grid-template-columns:1fr 1fr}.grid.pair.a4{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.grid.trio{grid-template-columns:1fr 1fr}.grid.trio figure:first-child{grid-column:span 2}
-figure{margin:0;background:#fff;padding:7px;border:1px solid ${tpl.accent};display:flex;min-height:0}figure img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.closing.tpl-gopuram{background:linear-gradient(155deg,#FCE392 0%,#D49A21 50%,#9E680C 100%);color:#4A2504}
-.closing.tpl-peacock{background:linear-gradient(rgba(4,36,40,.66),rgba(4,36,40,.66)),url('${coverSrc}') center/cover;color:#FCE8A4}
-.closing.tpl-heirloom{background:linear-gradient(rgba(38,6,14,.62),rgba(38,6,14,.62)),url('${coverSrc}') center/cover;color:#FFE8A3}
+figure{margin:0;display:flex;min-height:0;overflow:hidden}figure img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.fm-gold figure{border:2px solid ${tpl.accent};box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.fm-none figure{box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.fm-rounded figure{border-radius:12px;border:2px solid ${tpl.accent}}
+.fm-mat figure{background:#FAF5EC;padding:6px;border:1.5px solid ${tpl.accent}}
+.fm-polaroid figure{background:#FFFDF7;padding:6px 6px 16px;box-shadow:0 8px 20px rgba(42,24,12,.24)}
+.closing.tpl-gopuram{background:linear-gradient(rgba(74,44,6,.68),rgba(46,24,4,.84)),url('${coverSrc}') center/cover;color:#FFF2BE}
+.closing.tpl-peacock{background:linear-gradient(rgba(4,36,40,.7),rgba(4,36,40,.7)),url('${coverSrc}') center/cover;color:#FCE8A4}
+.closing.tpl-heirloom{background:linear-gradient(rgba(38,6,14,.68),rgba(38,6,14,.68)),url('${coverSrc}') center/cover;color:#FFE8A3}
 .kolam{width:110px}.kolam.scr{mix-blend-mode:screen;filter:brightness(1.6) contrast(1.3)}
-.nav{margin-top:16px;display:flex;gap:16px;align-items:center;color:#FFE8A3}button{background:${tpl.border};color:#FFF8EB;border:1px solid ${tpl.accent};padding:10px 22px;border-radius:999px;font-weight:600;cursor:pointer}
+.nav{margin-top:16px;display:flex;gap:16px;align-items:center;color:#FFE8A3}button{background:${tpl.border};color:${tpl.isDarkCover ? '#FFF8EB' : '#FFF'};border:1px solid ${tpl.accent};padding:10px 22px;border-radius:999px;font-weight:600;cursor:pointer}
 </style></head><body><div class="book">${pages.join('')}</div><div class="nav"><button onclick="go(-1)">← Prev</button><span id="pg">1 / ${pages.length}</span><button onclick="go(1)">Next →</button></div><script>let i=0,ps=[...document.querySelectorAll('.page')];function show(){ps.forEach((p,k)=>p.classList.toggle('active',k===i));document.getElementById('pg').textContent=(i+1)+' / '+ps.length}function go(d){i=Math.max(0,Math.min(ps.length-1,i+d));show()}show();</script></body></html>`;
   onProgress?.(100);
-  const safeName = (compiledBy || 'Guest').replace(/[^a-zA-Z0-9]+/g, '-');
+  const safeName = (fields.curated || compiledBy || 'Guest').replace(/[^a-zA-Z0-9]+/g, '-');
   return { blob: new Blob([html], { type: 'text/html;charset=utf-8' }), fileName: `${CONFIG.couplePdfPrefix}-${templateId}-${format}-flipbook-${safeName}.html`, type: 'html' };
 }
