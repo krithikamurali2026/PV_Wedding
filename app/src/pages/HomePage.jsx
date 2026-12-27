@@ -12,10 +12,41 @@ import { AmbientPetalShower } from '../components/ui/AmbientPetalShower.jsx';
 import { sound } from '../utils/sound.js';
 import { haptic } from '../utils/haptics.js';
 
+const HERO_COUPLE_SLIDES = [
+  { src: CONFIG.coupleAssets.finalPortrait || '/couple/couple-final.jpg', alt: `${CONFIG.brideName} and ${CONFIG.groomName} in traditional Tamil wedding attire`, pos: 'object-top', fit: 'object-cover' },
+  { src: '/couple/story-8.webp', alt: `${CONFIG.brideName} and ${CONFIG.groomName} in teal silk saree and maroon kurta`, pos: 'object-top', fit: 'object-cover' },
+  { src: '/couple/story-6.webp', alt: `${CONFIG.brideName} and ${CONFIG.groomName} in golden yellow silk saree and maroon kurta`, pos: 'object-top', fit: 'object-cover' },
+  { src: '/couple/story-2.webp', alt: `${CONFIG.brideName} and ${CONFIG.groomName} with a sleeping orange cat`, pos: 'object-top', fit: 'object-cover' },
+  { src: '/couple/story-1.webp', alt: `${CONFIG.brideName} and ${CONFIG.groomName} monochrome photobooth strip`, pos: 'object-center', fit: 'object-contain bg-[#FAF4E8]' },
+  { src: '/couple/story-4.webp', alt: `${CONFIG.brideName} and ${CONFIG.groomName} playful elevator moment`, pos: 'object-top', fit: 'object-cover' },
+  { src: '/couple/story-3.webp', alt: `${CONFIG.brideName} and ${CONFIG.groomName} cute cafe selfie`, pos: 'object-top', fit: 'object-cover' },
+  { src: '/couple/story-7.webp', alt: `${CONFIG.brideName} and ${CONFIG.groomName} sunny cafe date`, pos: 'object-top', fit: 'object-cover' },
+  { src: '/couple/story-5.webp', alt: `${CONFIG.brideName} and ${CONFIG.groomName} cafe mirror selfie`, pos: 'object-top', fit: 'object-cover' },
+];
+
 export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
   const { t, formattedDate } = useI18n();
   const [eggTaps, setEggTaps] = useState(0);
   const [showEgg, setShowEgg] = useState(false);
+
+  // Hero animated couple portrait slideshow
+  const [heroIdx, setHeroIdx] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+
+  useEffect(() => {
+    HERO_COUPLE_SLIDES.forEach((s) => {
+      const img = new Image();
+      img.src = s.src;
+    });
+  }, []);
+
+  useEffect(() => {
+    if (heroPaused) return;
+    const id = setInterval(() => {
+      setHeroIdx((prev) => (prev + 1) % HERO_COUPLE_SLIDES.length);
+    }, 3400);
+    return () => clearInterval(id);
+  }, [heroPaused, heroIdx]);
 
   // Guest-uploaded photos slideshow (ONLY displays real photos people uploaded!)
   const [uploadedPhotos, setUploadedPhotos] = useState([]);
@@ -94,22 +125,98 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
           {/* Aligned 4-Column Live Countdown */}
           <LiveCountdown className="mt-5 w-full max-w-md" />
 
-          {/* Living Couple Portrait Arch — compact so Explore sits immediately below */}
-          <div className="relative mt-6 flex flex-col items-center">
+          {/* Living Animated Couple Portrait Arch Slideshow */}
+          <div
+            className="relative mt-6 flex flex-col items-center"
+            onMouseEnter={() => setHeroPaused(true)}
+            onMouseLeave={() => setHeroPaused(false)}
+          >
             <motion.div
-              className="relative z-10 w-[210px] sm:w-[238px] aspect-[3/4] rounded-t-[130px] rounded-b-3xl overflow-hidden border-[3px] border-[#E6C76B]/95 shadow-[0_16px_44px_rgba(18,6,8,0.68)] bg-[#FAF4E8]"
+              className="relative z-10 w-[216px] sm:w-[244px] aspect-[3/4] rounded-t-[130px] rounded-b-3xl overflow-hidden border-[3px] border-[#E6C76B]/95 shadow-[0_16px_44px_rgba(18,6,8,0.68)] bg-[#FAF4E8] cursor-pointer select-none"
               animate={{ y: [0, -4, 0] }}
               transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
+              onClick={() => {
+                haptic(8);
+                setHeroIdx((prev) => (prev + 1) % HERO_COUPLE_SLIDES.length);
+              }}
+              role="button"
+              tabIndex={0}
+              aria-label={`Next portrait (${heroIdx + 1} of ${HERO_COUPLE_SLIDES.length})`}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setHeroIdx((prev) => (prev + 1) % HERO_COUPLE_SLIDES.length);
+                }
+              }}
             >
-              <img
-                src={CONFIG.coupleAssets.finalPortrait || '/couple/couple-final.jpg'}
-                onError={(e) => {
-                  e.currentTarget.src = '/couple/couple-final.jpg';
-                }}
-                alt={`${CONFIG.brideName} and ${CONFIG.groomName} in traditional Tamil wedding attire`}
-                className="w-full h-full object-cover object-top"
-              />
+              <AnimatePresence mode="sync" initial={false}>
+                <motion.img
+                  key={HERO_COUPLE_SLIDES[heroIdx].src}
+                  src={HERO_COUPLE_SLIDES[heroIdx].src}
+                  onError={(e) => {
+                    e.currentTarget.src = '/couple/couple-final.jpg';
+                  }}
+                  alt={HERO_COUPLE_SLIDES[heroIdx].alt}
+                  initial={{ opacity: 0, scale: 1.0 }}
+                  animate={{ opacity: 1, scale: HERO_COUPLE_SLIDES[heroIdx].fit.includes('contain') ? 1.0 : 1.025 }}
+                  exit={{ opacity: 0 }}
+                  transition={{
+                    opacity: { duration: 0.7, ease: 'easeInOut' },
+                    scale: { duration: 4.0, ease: 'easeOut' },
+                  }}
+                  className={`absolute inset-0 w-full h-full ${HERO_COUPLE_SLIDES[heroIdx].fit} ${HERO_COUPLE_SLIDES[heroIdx].pos}`}
+                />
+              </AnimatePresence>
             </motion.div>
+
+            {/* Subtle compact slideshow controls below the arch */}
+            <div className="relative z-10 mt-3 flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Previous couple portrait"
+                onClick={() => {
+                  haptic(8);
+                  setHeroIdx((prev) => (prev - 1 + HERO_COUPLE_SLIDES.length) % HERO_COUPLE_SLIDES.length);
+                }}
+                className="w-6 h-6 rounded-full flex items-center justify-center text-[#FCE29B] border border-[#E6C76B]/55 transition hover:bg-white/15 active:scale-95"
+                style={{ backgroundColor: 'rgba(26, 8, 14, 0.58)' }}
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+              </button>
+
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#E6C76B]/35" style={{ backgroundColor: 'rgba(26, 8, 14, 0.48)' }}>
+                {HERO_COUPLE_SLIDES.map((s, idx) => {
+                  const active = idx === heroIdx;
+                  return (
+                    <button
+                      key={s.src}
+                      type="button"
+                      aria-label={`Show portrait ${idx + 1}`}
+                      onClick={() => {
+                        haptic(6);
+                        setHeroIdx(idx);
+                      }}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        active ? 'w-4 bg-[#FCE29B]' : 'w-1.5 bg-[#FFF6E5]/45 hover:bg-[#FFF6E5]/80'
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                aria-label="Next couple portrait"
+                onClick={() => {
+                  haptic(8);
+                  setHeroIdx((prev) => (prev + 1) % HERO_COUPLE_SLIDES.length);
+                }}
+                className="w-6 h-6 rounded-full flex items-center justify-center text-[#FCE29B] border border-[#E6C76B]/55 transition hover:bg-white/15 active:scale-95"
+                style={{ backgroundColor: 'rgba(26, 8, 14, 0.58)' }}
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
       </MandapamScene>
