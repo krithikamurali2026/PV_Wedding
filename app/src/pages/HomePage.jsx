@@ -460,9 +460,9 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
         <button
           type="button"
           onClick={handleBuilderTap}
-          className="block mx-auto mt-3 text-[11px] text-[#FAF3E3]/70 hover:text-[#FBE9B2] transition"
+          className="block mx-auto mt-3 text-[11px] text-[#FAF3E3]/75 hover:text-[#FBE9B2] transition"
         >
-          {t('hero.craftedWithLove')}
+          Made with ❤️ by Krithika
         </button>
       </footer>
 

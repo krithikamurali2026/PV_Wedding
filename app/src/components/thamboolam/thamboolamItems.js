@@ -12,6 +12,7 @@ export const BANGLE_COLORS = [
     tamil: 'பச்சை',
     chimeLabel: 'Dewy Emerald Chime',
     meaning: 'Prosperity, renewal & quiet growth',
+    significance: 'Worn in Tamil weddings to bless a lush, flourishing home filled with health and abundance.',
     blessing: 'May your days flourish like fresh green paddy fields after the first rain.',
     wishes: [
       'May your days flourish like fresh green paddy fields after the first rain.',
@@ -32,6 +33,7 @@ export const BANGLE_COLORS = [
     tamil: 'குங்குமம்',
     chimeLabel: 'Festive Kumkum Chime',
     meaning: 'Joy, warmth & heartfelt love',
+    significance: 'A timeless bridal colour symbolising sacred energy, deep affection, and auspicious beginnings.',
     blessing: 'May every doorway you enter welcome you with affection and festive joy.',
     wishes: [
       'May every doorway you enter welcome you with affection and festive joy.',
@@ -52,6 +54,7 @@ export const BANGLE_COLORS = [
     tamil: 'தங்கம்',
     chimeLabel: 'Golden Bell Chime',
     meaning: 'Radiance, grace & abundance',
+    significance: 'Echoes the warm glow of temple lamps, honouring lasting fortune, dignity, and divine grace.',
     blessing: 'May light, laughter, and golden blessings linger brightly in your home.',
     wishes: [
       'May light, laughter, and golden blessings linger brightly in your home.',
@@ -72,6 +75,7 @@ export const BANGLE_COLORS = [
     tamil: 'மயில்நீலம்',
     chimeLabel: 'Mayura Teal Chime',
     meaning: 'Peace, balance & serene courage',
+    significance: 'Inspired by the royal mayura feather — inviting calm resilience, grace, and poised strength.',
     blessing: 'May calm skies and steadfast peace walk beside you through every season.',
     wishes: [
       'May calm skies and steadfast peace walk beside you through every season.',
@@ -92,6 +96,7 @@ export const BANGLE_COLORS = [
     tamil: 'மஞ்சள்',
     chimeLabel: 'Sunrise Saffron Chime',
     meaning: 'Optimism, energy & new beginnings',
+    significance: 'Carries the cheerful radiance of morning turmeric and marigold garlands, welcoming bright days.',
     blessing: 'May every morning bring fresh hope, good health, and smiling moments.',
     wishes: [
       'May every morning bring fresh hope, good health, and smiling moments.',
@@ -112,6 +117,7 @@ export const BANGLE_COLORS = [
     tamil: 'ரோஜா',
     chimeLabel: 'Velvet Lotus Chime',
     meaning: 'Tenderness, harmony & devotion',
+    significance: 'Reflects the blooming sacred lotus — honouring gentle kindness, beauty, and pure affection.',
     blessing: 'May gentle affection and sweet harmony blossom effortlessly in your days.',
     wishes: [
       'May gentle affection and sweet harmony blossom effortlessly in your days.',
@@ -132,6 +138,7 @@ export const BANGLE_COLORS = [
     tamil: 'நீலம்',
     chimeLabel: 'Twilight Crystal Chime',
     meaning: 'Wisdom, stillness & enduring grace',
+    significance: 'Celebrates twilight serenity and timeless devotion — guiding every dream with quiet clarity.',
     blessing: 'May serene wisdom and timeless grace shine gently over all you undertake.',
     wishes: [
       'May serene wisdom and timeless grace shine gently over all you undertake.',
