@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { X, Download, Camera, Sparkles, RefreshCw, BookOpen } from 'lucide-react';
+import { X, Download, Camera, Sparkles, RefreshCw, BookOpen, Gift, Lock } from 'lucide-react';
 import { CONFIG, getIstDateParts } from '../config.js';
 import { useI18n } from '../i18n/index.jsx';
 import { getStored, setStored, getGuestProfile, saveGuestProfile } from '../utils/storage.js';
@@ -13,7 +13,13 @@ import { renderBlessingCard, renderDigiPolaroid, renderThamboolamCollage } from 
 import { compressImageFile } from '../utils/imageUtils.js';
 import { haptic } from '../utils/haptics.js';
 
-export function TakeHomePage({ guestName = '', guestGender = '', onChangeGender }) {
+export function TakeHomePage({
+  guestName = '',
+  guestGender = '',
+  signedIn = false,
+  onRequestSignIn,
+  onChangeGender,
+}) {
   const { t, lang, fontForCanvas, formattedDate } = useI18n();
   const profile = getGuestProfile();
   const displayName = guestName || profile.name || 'Dear Guest';
@@ -181,6 +187,63 @@ export function TakeHomePage({ guestName = '', guestGender = '', onChangeGender 
   };
 
   const activeGiftMeta = activeGifts.find((g) => g.id === activeGift) || null;
+
+  if (!signedIn && !profile.signedIn) {
+    return (
+      <div className="min-h-screen bg-transparent silk-bg-pattern pb-28">
+        <MandapamScene variant="takehome" showMotes={false} className="pt-8 pb-10 px-4 text-center">
+          <div className="max-w-md mx-auto">
+            <p className="text-[11px] uppercase tracking-[0.26em] text-[#9E6B13] font-semibold">
+              With Love · {CONFIG.brideName} &amp; {CONFIG.groomName}
+            </p>
+            <h1 className="mt-1.5 font-serif text-3xl sm:text-4xl font-bold text-[#3D0D1A]">
+              A Special Surprise Awaits
+            </h1>
+            <p className="mt-1.5 text-sm text-[#5A392C] font-medium">
+              Sign in with your name to unwrap your personalized wedding keepsake prepared just for you.
+            </p>
+          </div>
+        </MandapamScene>
+
+        <div className="max-w-md mx-auto px-4 mt-2">
+          <div
+            className="rounded-3xl border-2 border-[#E6C76B]/75 p-7 text-center shadow-[0_20px_50px_rgba(44,8,18,0.3)] relative overflow-hidden"
+            style={{
+              background:
+                'radial-gradient(ellipse 90% 80% at 50% 25%, #8D1536 0%, #570B22 55%, #2D0612 100%)',
+            }}
+          >
+            <div className="w-20 h-20 mx-auto rounded-full border-2 border-[#F4D473]/80 bg-[#F4D473]/15 flex items-center justify-center shadow-[0_0_32px_rgba(244,212,115,0.4)]">
+              <Gift className="w-10 h-10 text-[#FCE7A2]" />
+            </div>
+            <p className="mt-4 text-[10px] uppercase tracking-[0.28em] text-[#FCE7A2]/85 font-semibold">
+              Silk-Wrapped · Sealed
+            </p>
+            <h2 className="mt-1 font-serif text-2xl font-bold text-[#FFF8EB]">
+              Unlock Your Keepsake
+            </h2>
+            <p className="mt-2 text-xs leading-relaxed text-[#FCEBB9]/90 max-w-xs mx-auto">
+              Every guest receives a custom surprise tailored to them. Sign in to reveal what we&apos;ve lovingly packed inside.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                haptic(12);
+                onRequestSignIn?.();
+              }}
+              className="mt-6 min-h-[48px] px-7 rounded-full font-semibold text-sm text-[#3D0D1A] shadow-lg inline-flex items-center justify-center gap-2 transition hover:brightness-105 active:scale-95"
+              style={{
+                background: 'linear-gradient(135deg, #FCE7A2 0%, #E6BD53 55%, #C49123 100%)',
+              }}
+            >
+              <Lock className="w-4 h-4" />
+              Sign In to Unwrap
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-transparent silk-bg-pattern pb-28">

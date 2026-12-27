@@ -89,7 +89,7 @@ export function HomePage({ onNavigate, onReplayOpening, guestName = '' }) {
     { id: 'rsvp', num: '1', icon: Users, title: 'Are You Coming?', desc: 'Confirm attendance & view our visual guest wall', bg: 'linear-gradient(135deg, #0F6A73 0%, #0A3E44 100%)' },
     { id: 'album', num: '2', icon: Images, title: 'Share Photos', desc: 'Upload candid photos & videos to our album', bg: 'linear-gradient(135deg, #981538 0%, #5D0B22 100%)' },
     { id: 'wishes', num: '3', icon: MessageSquareHeart, title: 'Wishes Board', desc: 'Share a text, voice, or video blessing', bg: 'linear-gradient(135deg, #B97D14 0%, #744B07 100%)' },
-    { id: 'takehome', num: '4', icon: Gift, title: 'Thamboolam', desc: 'Open our digital silk-wrapped thamboolam', bg: 'linear-gradient(135deg, #62266D 0%, #3A1342 100%)' },
+    { id: 'takehome', num: '4', icon: Gift, title: 'Special Surprise', desc: 'Unwrap your keepsake gift waiting inside', bg: 'linear-gradient(135deg, #62266D 0%, #3A1342 100%)' },
     { id: 'video', num: '5', icon: PlayCircle, title: 'Invitation', desc: 'View our wedding invitation video for reference', bg: 'linear-gradient(135deg, #7C1E38 0%, #440E1E 100%)' },
   ];
 

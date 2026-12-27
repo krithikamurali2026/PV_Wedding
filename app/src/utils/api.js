@@ -193,3 +193,35 @@ export async function findGuestByName(name) {
   const data = await getJson('findGuest', { name: q });
   return data.ok ? data : { found: false };
 }
+
+/* ---------- CROSS-DEVICE JSON GUEST ACCOUNTS ---------- */
+export async function saveGuestAccountRemote(profile) {
+  if (!IS_LIVE_BACKEND || !profile?.accountId) return { ok: false, localOnly: true };
+  try {
+    return await postJson({
+      action: 'saveGuestAccount',
+      accountId: profile.accountId,
+      name: profile.name || '',
+      contact: profile.contact || profile.phone || '',
+      pin: profile.pin || '',
+      team: profile.team || 'bride',
+      gender: profile.gender || '',
+      themeAccent: profile.themeAccent || 'maroon',
+      profile,
+    }, 1);
+  } catch (err) {
+    logger.warn('saveGuestAccountRemote fallback to local JSON', err);
+    return { ok: false, localOnly: true };
+  }
+}
+
+export async function lookupGuestAccountRemote(query, pin = '') {
+  const q = String(query || '').trim();
+  if (!q || !IS_LIVE_BACKEND) return { ok: false, found: false };
+  try {
+    return await getJson('findGuestAccount', { query: q, pin });
+  } catch (err) {
+    logger.warn('lookupGuestAccountRemote error', err);
+    return { ok: false, found: false };
+  }
+}

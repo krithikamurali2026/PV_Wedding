@@ -70,7 +70,7 @@ export function GuestPassModal({ open, onClose, onChange }) {
             <div>
               <h2 className="font-display text-2xl font-bold text-kumkum">Guest Sign-In</h2>
               <p className="text-xs text-sandal-soft mt-1">
-                One simple name keeps your RSVPs, photos, wishes &amp; Thamboolam synced across all days.
+                One simple name keeps your RSVPs, photos &amp; wishes synced — and unlocks a special surprise inside.
               </p>
             </div>
 
@@ -92,8 +92,8 @@ export function GuestPassModal({ open, onClose, onChange }) {
 
             <div className="grid grid-cols-2 gap-2">
               {[
-                { id: 'girl', label: 'Girl', sub: 'Bangles & Mallipoo' },
-                { id: 'boy', label: 'Boy', sub: 'Velli Kasu & Silk' },
+                { id: 'girl', label: 'Girl', sub: 'Female guest' },
+                { id: 'boy', label: 'Boy', sub: 'Male guest' },
               ].map((opt) => {
                 const active = gender === opt.id;
                 return (

@@ -8,9 +8,15 @@ import {
   saveGuestProfile,
   signInOrRegisterAccount,
   findSavedAccount,
+  mergeRemoteAccountProfile,
   signOutGuest,
   getAccounts,
 } from '../../utils/storage.js';
+import {
+  saveGuestAccountRemote,
+  lookupGuestAccountRemote,
+  IS_LIVE_BACKEND,
+} from '../../utils/api.js';
 import { haptic } from '../../utils/haptics.js';
 
 const THEMES = [
@@ -87,11 +93,39 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
     haptic(8);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg('');
     setStatusMsg('');
     const resolvedGender = gender || 'girl';
+    const localExisting = findSavedAccount(contact || name);
+    // If not yet stored locally and backend is live, check cloud JSON account store first
+    if (!localExisting && IS_LIVE_BACKEND && (contact.trim() || name.trim())) {
+      const remote = await lookupGuestAccountRemote(contact.trim() || name.trim(), pin);
+      if (remote?.found) {
+        if (remote.requiresPin) {
+          setErrorMsg(
+            remote.pinInvalid
+              ? 'Incorrect 4-digit PIN for your saved profile.'
+              : 'Welcome back! Enter your 4-digit PIN to sign in.'
+          );
+          return;
+        }
+        if (remote.profile) {
+          const restored = mergeRemoteAccountProfile({
+            ...remote.profile,
+            gender: gender || remote.profile.gender || resolvedGender,
+            selfieData: selfieData || remote.profile.selfieData || '',
+            avatarUrl: selfieData ? '' : remote.profile.avatarUrl || selectedAvatarUrl,
+          });
+          haptic(15);
+          setStatusMsg('Welcome back! Your profile was restored.');
+          onSave?.(restored.name, restored);
+          return;
+        }
+      }
+    }
+
     const res = signInOrRegisterAccount({ name, contact, pin, team, gender: resolvedGender, themeAccent });
     if (!res.ok) {
       setErrorMsg(res.error);
@@ -102,6 +136,8 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
       selfieData: selfieData || '',
       avatarUrl: selfieData ? '' : selectedAvatarUrl,
     });
+    // Non-blocking sync to Google Sheets `Guests` JSON store when live
+    saveGuestAccountRemote(updated).catch(() => {});
     haptic(15);
     setStatusMsg(res.isReturning ? 'Welcome back! Your history is restored.' : 'Profile saved for future visits!');
     onSave?.(updated.name, updated);
@@ -137,18 +173,39 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
     }
   };
 
-  const handleLookup = () => {
-    const found = findSavedAccount(contact || name);
+  const handleLookup = async () => {
+    const query = (contact || name).trim();
+    if (!query) return;
+    setErrorMsg('');
+    const found = findSavedAccount(query);
     if (found) {
       setName(found.name || name);
       setContact(found.contact || contact);
       setTeam(found.team || team);
       setGender(found.gender || gender);
       setThemeAccent(found.themeAccent || themeAccent);
-      setStatusMsg(found.pin ? 'Account found! Enter your 4-digit passcode.' : 'Account found! Tap Save & Continue.');
-    } else {
-      setStatusMsg('No saved profile found yet — continue to create one.');
+      setStatusMsg(found.pin ? 'Account found! Enter your 4-digit PIN.' : 'Account found! Tap Save & Continue.');
+      return;
     }
+    if (IS_LIVE_BACKEND) {
+      const remote = await lookupGuestAccountRemote(query, pin);
+      if (remote?.found) {
+        if (remote.requiresPin) {
+          setName(remote.name || name);
+          setTeam(remote.team || team);
+          setStatusMsg('Profile found online! Enter your 4-digit PIN.');
+        } else if (remote.profile) {
+          setName(remote.profile.name || name);
+          setContact(remote.profile.contact || contact);
+          setTeam(remote.profile.team || team);
+          setGender(remote.profile.gender || gender);
+          setThemeAccent(remote.profile.themeAccent || themeAccent);
+          setStatusMsg('Profile found online! Tap Save & Continue.');
+        }
+        return;
+      }
+    }
+    setStatusMsg('No saved profile found yet — continue to create one.');
   };
 
   return (
@@ -224,12 +281,12 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
 
             <div className="rounded-2xl bg-white p-3.5 border border-[#D4AF37]/35">
               <div className="text-[10px] uppercase tracking-wider text-[#9E6B13] font-semibold mb-2">
-                My Thamboolam Gift Set
+                My Preference
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { id: 'girl', label: 'Girl · Bangles & Mallipoo' },
-                  { id: 'boy', label: 'Boy · Velli Kasu & Silk' },
+                  { id: 'girl', label: 'Girl' },
+                  { id: 'boy', label: 'Boy' },
                 ].map((opt) => {
                   const active = (gender || existingProfile.gender || 'girl') === opt.id;
                   return (
@@ -317,20 +374,20 @@ export function NameEntryModal({ initialName = '', onSave, onSkip, onSignOut }) 
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-4 space-y-3">
-            {/* Boy / Girl selection for personalized Thamboolam */}
+            {/* Girl / Boy selection — neutral copy so the gift stays a surprise inside */}
             <div className="rounded-2xl bg-white p-3 border border-[#D4AF37]/40">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5A392C]">
                   I am a
                 </span>
                 <span className="text-[10px] font-medium text-[#9E6B13]">
-                  Personalizes your Thamboolam
+                  Personalizes your avatar &amp; surprise
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { id: 'girl', label: 'Girl', hint: 'Bangles & Mallipoo' },
-                  { id: 'boy', label: 'Boy', hint: 'Velli Kasu & Silk Frame' },
+                  { id: 'girl', label: 'Girl', hint: 'Female guest' },
+                  { id: 'boy', label: 'Boy', hint: 'Male guest' },
                 ].map((opt) => {
                   const active = gender === opt.id;
                   return (

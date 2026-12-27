@@ -42,7 +42,7 @@
     "inputHint": "अपना नाम लिखें",
     "cta": "आगे बढ़ें"
   },
-  "nav": { "home": "होम", "rsvp": "RSVP", "album": "एल्बम", "wishes": "शुभकामना", "thamboolam": "ताम्बूलम" },
+  "nav": { "home": "होम", "rsvp": "RSVP", "album": "एल्बम", "wishes": "शुभकामना", "thamboolam": "उपहार" },
   "hero": {
     "welcomeLine": "{{bride}} और {{groom}} के विवाह में आपका स्वागत है",
     "blessingsLine": "बड़ों के आशीर्वाद से",

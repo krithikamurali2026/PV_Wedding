@@ -42,7 +42,7 @@
     "inputHint": "പേര് എഴുതുക",
     "cta": "തുടരുക"
   },
-  "nav": { "home": "ഹോം", "rsvp": "RSVP", "album": "ആൽബം", "wishes": "ആശംസകൾ", "thamboolam": "താമ്പൂലം" },
+  "nav": { "home": "ഹോം", "rsvp": "RSVP", "album": "ആൽബം", "wishes": "ആശംസകൾ", "thamboolam": "സമ്മാനം" },
   "hero": {
     "welcomeLine": "{{bride}} ഉം {{groom}} ഉം തമ്മിലുള്ള വിവാഹത്തിലേക്ക് സ്വാഗതം",
     "blessingsLine": "മുതിർന്നവരുടെ അനുഗ്രഹത്തോടെ",

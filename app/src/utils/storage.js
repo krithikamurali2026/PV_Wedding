@@ -103,8 +103,13 @@ export function signInOrRegisterAccount({ name, contact = '', pin = '', team = '
   const existing = all[key];
   const now = new Date().toISOString();
 
-  if (existing && existing.pin && cleanedPin && existing.pin !== cleanedPin) {
-    return { ok: false, error: 'Incorrect 4-digit passcode for this profile.' };
+  if (existing && existing.pin && existing.pin !== cleanedPin) {
+    return {
+      ok: false,
+      error: cleanedPin
+        ? 'Incorrect 4-digit passcode for this profile.'
+        : 'This profile is protected — please enter your 4-digit PIN.',
+    };
   }
 
   const history = Array.isArray(existing?.loginHistory) ? existing.loginHistory.slice(-14) : [];
@@ -179,4 +184,40 @@ export function upsertLocalRsvp(entry) {
 
 export function signOutGuest() {
   setStored('wedding_guest_profile', { ...DEFAULT_PROFILE });
+}
+
+/** Merge a remote JSON account profile into local storage cleanly */
+export function mergeRemoteAccountProfile(remoteProfile) {
+  if (!remoteProfile?.accountId && !remoteProfile?.name) return null;
+  const key = remoteProfile.accountId || makeAccountKey(remoteProfile.name, remoteProfile.contact || remoteProfile.phone);
+  const now = new Date().toISOString();
+  const prev = getAccounts()[key] || {};
+  const merged = {
+    ...DEFAULT_PROFILE,
+    ...prev,
+    ...remoteProfile,
+    accountId: key,
+    signedIn: true,
+    lastLoginAt: now,
+  };
+  setStored('wedding_guest_profile', merged);
+  persistAccount(merged);
+  return merged;
+}
+
+/** Export current guest login profile as formatted JSON string */
+export function exportGuestProfileJson() {
+  const profile = getGuestProfile();
+  return JSON.stringify(
+    {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      account: {
+        ...profile,
+        // Keep JSON clean and portable
+      },
+    },
+    null,
+    2
+  );
 }

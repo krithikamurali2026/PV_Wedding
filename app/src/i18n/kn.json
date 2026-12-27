@@ -42,7 +42,7 @@
     "inputHint": "ನಿಮ್ಮ ಹೆಸರನ್ನು ಬರೆಯಿರಿ",
     "cta": "ಮುಂದುವರಿಸಿ"
   },
-  "nav": { "home": "ಮನೆ", "rsvp": "RSVP", "album": "ಆಲ್ಬಂ", "wishes": "ಶುಭಾಶಯ", "thamboolam": "ತಾಂಬೂಲ" },
+  "nav": { "home": "ಮನೆ", "rsvp": "RSVP", "album": "ಆಲ್ಬಂ", "wishes": "ಶುಭಾಶಯ", "thamboolam": "ಉಡುಗೊರೆ" },
   "hero": {
     "welcomeLine": "{{bride}} ಮತ್ತು {{groom}} ವಿವಾಹಕ್ಕೆ ಸ್ವಾಗತ",
     "blessingsLine": "ಹಿರಿಯರ ಆಶೀರ್ವಾದದೊಂದಿಗೆ",

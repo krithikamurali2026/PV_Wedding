@@ -50,24 +50,24 @@ function paintRoundKolamReveal(ctx, img, size, progress) {
   ctx.restore();
 }
 
-/** Warm polished sandstone floor texture blending softly into dawn horizon */
+/** Warm polished terracotta red-oxide temple floor matching mandapam-dawn.jpg */
 function buildSandstoneFloorTexture() {
   const c = document.createElement('canvas');
   c.width = 512;
   c.height = 512;
   const ctx = c.getContext('2d');
   const grad = ctx.createRadialGradient(256, 256, 30, 256, 256, 290);
-  grad.addColorStop(0, '#E0A87A');
-  grad.addColorStop(0.5, '#C48358');
-  grad.addColorStop(0.85, '#995E3E');
-  grad.addColorStop(1, 'rgba(130, 74, 48, 0.0)');
+  grad.addColorStop(0, '#B86E4E');
+  grad.addColorStop(0.48, '#8E4B32');
+  grad.addColorStop(0.84, '#632F1E');
+  grad.addColorStop(1, 'rgba(92, 40, 24, 0.0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 512, 512);
 
-  // Subtle polished stone grain & faint specular sheen
+  // Subtle polished stone grain & faint warm golden sheen
   const rng = mulberry32(919);
   for (let i = 0; i < 1600; i++) {
-    ctx.fillStyle = rng() > 0.5 ? 'rgba(255,232,198,0.06)' : 'rgba(65,30,16,0.05)';
+    ctx.fillStyle = rng() > 0.5 ? 'rgba(255,216,162,0.06)' : 'rgba(42,14,8,0.06)';
     ctx.fillRect(rng() * 512, rng() * 512, 2 + rng() * 8, 1 + rng() * 2);
   }
   const tex = new THREE.CanvasTexture(c);
@@ -282,7 +282,7 @@ export function ThreeVarmalaStage({
         gFrontTex,
         kolamImg,
       ] = await Promise.all([
-        loadTex('/opening/parts/scene-mandapam.webp'),
+        loadTex('/mandapam/mandapam-dawn.jpg'),
         loadTex('/opening/parts/garland-strip.webp'),
         loadTex('/opening/parts/garland-tassel.webp'),
         loadTex(`/opening/3q/${m3q.bride.files.hold}`),
@@ -298,23 +298,78 @@ export function ThreeVarmalaStage({
 
       if (destroyed) return;
 
-      // 1. Deep dawn temple mandapam sky & blurred gopuram far plane
-      const bgPlane = new THREE.Mesh(
-        new THREE.PlaneGeometry(11.5, 11.2),
-        new THREE.MeshBasicMaterial({ map: sceneTex, depthWrite: false })
+      // 1. Photorealistic sunlit Tamil temple Kalyana Mandapam backdrop
+      // (silk canopy, mango-leaf toranam, brass bells, banana trees, kalasams, Kaveri & Raja Gopuram)
+      const bgZ = -5.6;
+      const imgAspect =
+        sceneTex.image && sceneTex.image.width && sceneTex.image.height
+          ? sceneTex.image.width / sceneTex.image.height
+          : 756 / 1344;
+
+      // Soft darkened temple fill plane behind crisp mandapam (only shows as cinematic wings on wide desktop!)
+      const bgFillPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(1, 1),
+        new THREE.MeshBasicMaterial({
+          map: sceneTex,
+          color: 0x3b1815,
+          depthWrite: false,
+          fog: false,
+        })
       );
-      bgPlane.position.set(0, 2.35, -5.6);
+      bgFillPlane.position.set(0, 1.2, bgZ - 0.15);
+      bgFillPlane.renderOrder = -22;
+      scene.add(bgFillPlane);
+
+      // Soft horizontal alpha mask used only on wide desktop wings so the archway blends seamlessly
+      const wingAlphaCanvas = document.createElement('canvas');
+      wingAlphaCanvas.width = 256;
+      wingAlphaCanvas.height = 16;
+      const wCtx = wingAlphaCanvas.getContext('2d');
+      const wGrad = wCtx.createLinearGradient(0, 0, 256, 0);
+      wGrad.addColorStop(0, '#000000');
+      wGrad.addColorStop(0.12, '#FFFFFF');
+      wGrad.addColorStop(0.88, '#FFFFFF');
+      wGrad.addColorStop(1, '#000000');
+      wCtx.fillStyle = wGrad;
+      wCtx.fillRect(0, 0, 256, 16);
+      const wingAlphaTex = new THREE.CanvasTexture(wingAlphaCanvas);
+
+      const bgPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(1, 1),
+        new THREE.MeshBasicMaterial({
+          map: sceneTex,
+          depthWrite: false,
+          fog: false,
+        })
+      );
+      bgPlane.position.set(0, 1.2, bgZ);
       bgPlane.renderOrder = -20;
       scene.add(bgPlane);
 
-      // 2. Soft polished sandstone courtyard floor (NO hard horizon line!)
+      const bgPlaneWide = new THREE.Mesh(
+        new THREE.PlaneGeometry(1, 1),
+        new THREE.MeshBasicMaterial({
+          map: sceneTex,
+          alphaMap: wingAlphaTex,
+          transparent: true,
+          depthWrite: false,
+          fog: false,
+        })
+      );
+      bgPlaneWide.position.set(0, 1.2, bgZ);
+      bgPlaneWide.renderOrder = -20;
+      bgPlaneWide.visible = false;
+      scene.add(bgPlaneWide);
+
+      // 2. Very soft feathered shadow pool directly underneath the Sikku Kolam
+      // (NO hard horizontal band so the real terracotta red-oxide floor in mandapam-dawn.jpg shines through!)
       const floorTex = buildSandstoneFloorTexture();
       const floor = new THREE.Mesh(
-        new THREE.PlaneGeometry(12, 10),
-        new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, opacity: 0.92, depthWrite: false })
+        new THREE.PlaneGeometry(4.4, 3.4),
+        new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, opacity: 0.16, depthWrite: false, fog: false })
       );
       floor.rotation.x = -Math.PI / 2;
-      floor.position.set(0, 0, -0.4);
+      floor.position.set(0, 0.002, 0.14);
       floor.renderOrder = -15;
       scene.add(floor);
 
@@ -336,16 +391,24 @@ export function ThreeVarmalaStage({
       kolamMesh.renderOrder = -10;
       scene.add(kolamMesh);
 
-      // 4. Brass lamp warm bloom halos on left & right foreground
+      // 4. Brass kalasam warm golden bloom halos framed beside the carved pillars
       const glowTex = buildGlowTexture();
       const lampGlowL = new THREE.Sprite(
-        new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.55, depthWrite: false })
+        new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.56, depthWrite: false, fog: false })
       );
-      lampGlowL.position.set(-1.62, 0.9, 0.55);
+      lampGlowL.position.set(-1.35, 0.85, -1.2);
       lampGlowL.scale.set(1.5, 1.5, 1);
       const lampGlowR = lampGlowL.clone();
-      lampGlowR.position.set(1.62, 0.9, 0.55);
+      lampGlowR.position.set(1.35, 0.85, -1.2);
       scene.add(lampGlowL, lampGlowR);
+
+      // Soft warm golden halo centered behind the Varmala couple
+      const centerHalo = new THREE.Sprite(
+        new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.24, depthWrite: false, fog: false })
+      );
+      centerHalo.position.set(0, 1.25, -1.6);
+      centerHalo.scale.set(3.8, 3.2, 1);
+      scene.add(centerHalo);
 
       // Volumetric soft-feathered golden dawn light shafts (zero hard edges!)
       const rayCanvas = document.createElement('canvas');
@@ -354,7 +417,7 @@ export function ThreeVarmalaStage({
       const rCtx = rayCanvas.getContext('2d');
       const rGrad = rCtx.createLinearGradient(0, 0, 128, 0);
       rGrad.addColorStop(0, 'rgba(255,220,160,0)');
-      rGrad.addColorStop(0.5, 'rgba(255,226,172,0.16)');
+      rGrad.addColorStop(0.5, 'rgba(255,232,178,0.22)');
       rGrad.addColorStop(1, 'rgba(255,220,160,0)');
       rCtx.fillStyle = rGrad;
       rCtx.fillRect(0, 0, 128, 256);
@@ -508,18 +571,21 @@ export function ThreeVarmalaStage({
       }
 
       const setCharPose = (char, wHold, wLift, wBow, wFront) => {
-        // Pick crisp dominant pose so overlapping translucent hands never ghost mid-beat!
+        // Always show the single crisp dominant pose so overlapping painted arms never ghost!
         const entries = [
           { mesh: char.hold, w: wHold },
           { mesh: char.lift, w: wLift },
           { mesh: char.bow, w: wBow },
           { mesh: char.front, w: wFront },
         ];
-        const maxW = Math.max(...entries.map((e) => e.w));
-        entries.forEach(({ mesh, w }) => {
-          const sharp = maxW > 0.72 ? (w === maxW ? 1 : 0) : w;
-          mesh.material.opacity = sharp;
-          mesh.visible = sharp > 0.02;
+        let best = entries[0];
+        for (let i = 1; i < entries.length; i++) {
+          if (entries[i].w > best.w) best = entries[i];
+        }
+        entries.forEach(({ mesh }) => {
+          const active = mesh === best.mesh;
+          mesh.material.opacity = active ? 1 : 0;
+          mesh.visible = active;
         });
         char.reflection.material.map = wFront > 0.5 ? char.front.material.map : char.hold.material.map;
       };
@@ -703,11 +769,47 @@ export function ThreeVarmalaStage({
         camera.position.set(cx, cy, cz);
         camera.lookAt(lx, ly, lz);
 
+        // Dynamically frame mandapam-dawn.jpg so the ENTIRE crimson silk canopy, mango leaves,
+        // brass bells, garlands, carved pillars, banana trees, brass kalasams, Kaveri & Gopuram
+        // are majestically visible around the couple on both mobile portrait and wide desktop!
+        const dist = Math.max(2, camera.position.z - bgZ);
+        const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * dist;
+        const frustumH = halfH * 2;
+        const frustumW = frustumH * camera.aspect;
+        // Intersect camera forward ray with bgZ plane so mandapam tracks gentle pans cleanly
+        const rayT = (bgZ - camera.position.z) / Math.min(-0.001, lz - camera.position.z);
+        const lookAtBgX = camera.position.x + (lx - camera.position.x) * rayT;
+        const lookAtBgY = camera.position.y + (ly - camera.position.y) * rayT;
+
+        if (camera.aspect <= 0.78) {
+          // Portrait mobile: contain-height slightly oversized so ZERO canopy/pillars are cropped off!
+          const bh = frustumH * 1.03;
+          const bw = bh * imgAspect;
+          bgPlane.visible = true;
+          bgPlane.scale.set(Math.max(bw, frustumW * 1.02), bh, 1);
+          bgPlane.position.set(lookAtBgX * 0.65, lookAtBgY + bh * 0.01, bgZ);
+          bgPlaneWide.visible = false;
+          bgFillPlane.visible = false;
+        } else {
+          // Desktop / landscape: keep full-height archway framed center with feathered edges over darkened temple fill wings
+          const bh = frustumH * 1.02;
+          const bw = bh * imgAspect;
+          bgPlane.visible = false;
+          bgPlaneWide.visible = true;
+          bgPlaneWide.scale.set(bw, bh, 1);
+          bgPlaneWide.position.set(lookAtBgX * 0.4, lookAtBgY + bh * 0.01, bgZ);
+          const fillW = Math.max(frustumW * 1.15, frustumH * 1.15 * imgAspect);
+          const fillH = fillW / imgAspect;
+          bgFillPlane.visible = true;
+          bgFillPlane.scale.set(fillW, fillH, 1);
+          bgFillPlane.position.set(lookAtBgX * 0.25, lookAtBgY, bgZ - 0.15);
+        }
+
         // Soft drifting dust motes & volumetric glow pulse
         motes.position.y = Math.sin(realSec * 0.35) * 0.14;
         motes.rotation.y = realSec * 0.02;
-        lampGlowL.material.opacity = 0.45 + Math.sin(realSec * 3.1) * 0.08;
-        lampGlowR.material.opacity = 0.45 + Math.cos(realSec * 2.7) * 0.08;
+        lampGlowL.material.opacity = 0.42 + Math.sin(realSec * 3.1) * 0.08;
+        lampGlowR.material.opacity = 0.42 + Math.cos(realSec * 2.7) * 0.08;
 
         // S5 petal shower
         const showPetals = t >= 9.6;

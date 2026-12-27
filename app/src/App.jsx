@@ -117,6 +117,8 @@ function WeddingApp() {
         <TakeHomePage
           guestName={guestName}
           guestGender={guestProfile.gender}
+          signedIn={Boolean(guestProfile.signedIn)}
+          onRequestSignIn={() => setShowNameModal(true)}
           onChangeGender={(gender) => setGuestProfile(saveGuestProfile({ gender }))}
         />
       );

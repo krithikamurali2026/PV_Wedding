@@ -23,6 +23,7 @@ const TABS = {
   TRIVIA: 'Trivia',
   FEEDBACK: 'Feedback',
   HEARTS: 'Hearts',
+  GUESTS: 'Guests',
   LOG: 'Log',
 };
 
@@ -122,6 +123,7 @@ function ensureTabs(ss) {
     [TABS.TRIVIA]: ['id', 'timestamp', 'name', 'score', 'total', 'team', 'deviceId'],
     [TABS.FEEDBACK]: ['id', 'timestamp', 'name', 'rating', 'moment', 'deviceId'],
     [TABS.HEARTS]: ['id', 'timestamp', 'photoId', 'deviceId'],
+    [TABS.GUESTS]: ['accountId', 'name', 'contact', 'pinHash', 'team', 'gender', 'themeAccent', 'profileJson', 'createdAt', 'lastLoginAt'],
     [TABS.LOG]: ['timestamp', 'type', 'payload'],
   };
   Object.keys(headers).forEach((name) => {
@@ -302,6 +304,39 @@ function doGet(e) {
           uploads: uploadsCount,
         },
       });
+    }
+
+    if (action === 'findGuestAccount') {
+      const q = String(e.parameter.query || e.parameter.contact || e.parameter.name || '').trim().toLowerCase();
+      if (!q) return jsonOut({ ok: true, found: false });
+      const pinCheck = String(e.parameter.pin || '').replace(/\D/g, '').slice(0, 4);
+      const rows = sheetToObjects(ss.getSheetByName(TABS.GUESTS));
+      const match = rows.find((r) => {
+        const c = String(r.contact || '').trim().toLowerCase();
+        const n = String(r.name || '').trim().toLowerCase();
+        const id = String(r.accountId || '').trim().toLowerCase();
+        return id === q || (c && c === q) || (n && n === q);
+      });
+      if (!match) return jsonOut({ ok: true, found: false });
+      const storedPin = String(match.pinHash || '').replace(/\D/g, '').slice(0, 4);
+      const hasPin = Boolean(storedPin);
+      if (hasPin && pinCheck && pinCheck !== storedPin) {
+        return jsonOut({ ok: true, found: true, requiresPin: true, pinInvalid: true, name: match.name });
+      }
+      if (hasPin && !pinCheck) {
+        return jsonOut({ ok: true, found: true, requiresPin: true, name: match.name, team: match.team });
+      }
+      const profile = safeParseJson(match.profileJson) || {
+        accountId: match.accountId,
+        name: match.name,
+        contact: match.contact,
+        team: match.team || 'bride',
+        gender: match.gender || '',
+        themeAccent: match.themeAccent || 'maroon',
+        createdAt: match.createdAt,
+        lastLoginAt: match.lastLoginAt,
+      };
+      return jsonOut({ ok: true, found: true, requiresPin: false, profile });
     }
 
     return jsonOut({ ok: false, error: 'Unknown action: ' + action });
@@ -531,6 +566,57 @@ function doPost(e) {
         sanitizeText(body.deviceId, 60),
       ]);
       return jsonOut({ ok: true });
+    }
+
+    // Upsert guest login profile JSON into `Guests` tab so returning guests can sign in across devices
+    if (action === 'saveGuestAccount') {
+      const sh = ss.getSheetByName(TABS.GUESTS);
+      const acctId = sanitizeText(body.accountId, 120);
+      if (!acctId) return jsonOut({ ok: false, error: 'Missing accountId.' });
+      const now = new Date().toISOString();
+      const nameClean = sanitizeText(body.name, 80);
+      const contactClean = sanitizeText(body.contact, 120);
+      const pinClean = String(body.pin || '').replace(/\D/g, '').slice(0, 4);
+      const teamClean = sanitizeText(body.team || 'bride', 20);
+      const genderClean = sanitizeText(body.gender || '', 12);
+      const themeClean = sanitizeText(body.themeAccent || 'maroon', 20);
+      const safeProfile = Object.assign({}, body.profile || {}, {
+        accountId: acctId,
+        name: nameClean,
+        contact: contactClean,
+        team: teamClean,
+        gender: genderClean,
+        themeAccent: themeClean,
+        lastLoginAt: now,
+      });
+      if (safeProfile.selfieData && safeProfile.selfieData.length > 25000) {
+        delete safeProfile.selfieData;
+      }
+      const jsonStr = JSON.stringify(safeProfile).slice(0, 45000);
+
+      const lock = LockService.getScriptLock();
+      lock.waitLock(8000);
+      try {
+        const values = sh.getDataRange().getValues();
+        let rowIdx = -1;
+        for (let i = 1; i < values.length; i++) {
+          if (String(values[i][0]) === acctId) { rowIdx = i + 1; break; }
+        }
+        if (rowIdx > 0) {
+          const existingCreated = values[rowIdx - 1][8] || now;
+          const existingPin = pinClean || String(values[rowIdx - 1][3] || '');
+          sh.getRange(rowIdx, 1, 1, 10).setValues([[
+            acctId, nameClean, contactClean, existingPin, teamClean, genderClean, themeClean, jsonStr, existingCreated, now,
+          ]]);
+        } else {
+          sh.appendRow([
+            acctId, nameClean, contactClean, pinClean, teamClean, genderClean, themeClean, jsonStr, now, now,
+          ]);
+        }
+      } finally {
+        lock.releaseLock();
+      }
+      return jsonOut({ ok: true, accountId: acctId });
     }
 
     return jsonOut({ ok: false, error: 'Unknown action: ' + action });

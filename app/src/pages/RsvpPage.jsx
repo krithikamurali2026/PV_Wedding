@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, Users, Sparkles, Camera, Heart, Filter, CheckCircle2, Clock } from 'lucide-react';
+import { Check, Users, Sparkles, Camera, Heart, Filter, CheckCircle2, Clock, Share2, LayoutGrid } from 'lucide-react';
 import { CONFIG, ENV, isWeddingDayActive } from '../config.js';
 import { useI18n } from '../i18n/index.jsx';
 import { fetchRsvps, submitRsvp, checkInGuest, IS_LIVE_BACKEND } from '../utils/api.js';
@@ -14,6 +14,7 @@ import {
 import { MandapamScene } from '../components/mandapam/MandapamScene.jsx';
 import { OonjalSwayVignette } from '../components/rituals/RitualVignettes.jsx';
 import { AvatarRenderer } from '../components/art/AvatarRenderer.jsx';
+import { RsvpNetworkView } from '../components/rsvp/RsvpNetworkView.jsx';
 import { compressImageFile } from '../utils/imageUtils.js';
 import { sound } from '../utils/sound.js';
 import { haptic } from '../utils/haptics.js';
@@ -48,6 +49,7 @@ export function RsvpPage({ guestName = '', onUpdateGuestName }) {
 
   const [rsvps, setRsvps] = useState(() => getSavedLocalRsvps());
   const [filter, setFilter] = useState('all'); // 'all' | 'bride' | 'groom' | 'reached' | 'yes' | 'blessings'
+  const [viewMode, setViewMode] = useState('network'); // 'network' | 'cards'
 
   const weddingDay = isWeddingDayActive();
 
@@ -408,14 +410,33 @@ export function RsvpPage({ guestName = '', onUpdateGuestName }) {
           </div>
         </div>
 
-        {/* Visual Photo / Avatar Celebration Wall (replaces India Map!) */}
+        {/* Interactive Linked Network & Visual Portrait Celebration Tracker */}
         <div className="rounded-3xl bg-white border-2 border-[#D4AF37]/45 p-4 shadow-xl space-y-4">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-serif text-xl font-bold text-[#3D0D1A]">Celebration Tracker</h2>
-              <p className="text-xs text-[#7A5B4B]">{stats.families} family response{stats.families === 1 ? '' : 's'} shown</p>
+              <p className="text-xs text-[#7A5B4B]">{stats.families} family response{stats.families === 1 ? '' : 's'} linked</p>
             </div>
-            <Filter className="w-4 h-4 text-[#9E6B13]" />
+            <div className="inline-flex items-center p-1 rounded-full bg-[#F6EBCE] border border-[#D4AF37]/45">
+              <button
+                type="button"
+                onClick={() => { setViewMode('network'); haptic(6); }}
+                className={`px-3 py-1.5 rounded-full text-[11px] font-semibold inline-flex items-center gap-1 transition ${
+                  viewMode === 'network' ? 'bg-[#7A1833] text-[#FFF8EB] shadow-sm' : 'text-[#5A392C]'
+                }`}
+              >
+                <Share2 className="w-3 h-3" /> Network
+              </button>
+              <button
+                type="button"
+                onClick={() => { setViewMode('cards'); haptic(6); }}
+                className={`px-3 py-1.5 rounded-full text-[11px] font-semibold inline-flex items-center gap-1 transition ${
+                  viewMode === 'cards' ? 'bg-[#7A1833] text-[#FFF8EB] shadow-sm' : 'text-[#5A392C]'
+                }`}
+              >
+                <LayoutGrid className="w-3 h-3" /> Cards
+              </button>
+            </div>
           </div>
 
           {/* Filter Pills */}
@@ -443,8 +464,10 @@ export function RsvpPage({ guestName = '', onUpdateGuestName }) {
             ))}
           </div>
 
-          {/* Visual Guest Portrait Cards */}
-          {filteredRsvps.length > 0 ? (
+          {/* Interactive Linked Network View OR Classic Cards Grid */}
+          {viewMode === 'network' ? (
+            <RsvpNetworkView rsvps={filteredRsvps} stats={stats} />
+          ) : filteredRsvps.length > 0 ? (
             <div className="grid grid-cols-2 gap-3">
               {filteredRsvps.map((g, idx) => {
                 const isReached = String(g.checkedIn) === 'true' || g.checkedIn === true;

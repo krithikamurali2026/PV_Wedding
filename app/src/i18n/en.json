@@ -49,9 +49,9 @@
     "rsvp": "Attend",
     "album": "Album",
     "wishes": "Wishes",
-    "thamboolam": "Thamboolam",
+    "thamboolam": "Gift",
     "coachTitle": "Everything is one tap away",
-    "coachBody": "Use this bar to jump between Home, Attend, Album, Wishes, and your Digital Thamboolam."
+    "coachBody": "Use this bar to jump between Home, Attend, Album, Wishes, and your special Surprise Gift."
   },
   "hero": {
     "welcomeLine": "Welcome to {{bride}} and {{groom}}'s wedding portal",
@@ -80,7 +80,7 @@
     "card2Desc": "Add memories to the album or privately",
     "card3Title": "Leave a wish",
     "card3Desc": "Pin a written, voice, or video blessing",
-    "card4Title": "Take a Thamboolam",
+    "card4Title": "Special Surprise",
     "card4Desc": "Unwrap 6 blessings & your Digi Polaroid"
   },
   "invite": {
